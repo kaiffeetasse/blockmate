@@ -146,6 +146,8 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   ([external blueprint plan](superpowers/plans/2026-12-18-schematics-and-blueprints.md)).
 - **Not planned again:** If a stage fails, the order ends with a reason. The model gets no second chance with the new
   state.
+- **Defenseless without an order:** while idle no chain runs, so he neither fights, flees nor eats. A phantom killed him that
+  way on `mc.kai.gg` on 18.12. He gets up again by himself since 20.12. (U5.3), but his items are lost.
 - **Wild orders that still fail at the body:** taming animals (B7), attacking a specific animal on command. Also
   equipping armor and sleeping: AltoClef can do both, the interface does not pass them through yet and does not report
   what it wears. The full list with starting points: [CAPABILITIES.md](CAPABILITIES.md#good-next-tasks).

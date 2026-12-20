@@ -64,6 +64,7 @@ public class AltoClef implements ModInitializer {
     private UserTaskChain userTaskChain;
     private FoodChain foodChain;
     private MobDefenseChain mobDefenseChain;
+    private DeathMenuChain deathMenuChain;
     private MLGBucketFallChain mlgBucketChain;
     // Trackers
     private ItemStorageTracker storageTracker;
@@ -148,7 +149,7 @@ public class AltoClef implements ModInitializer {
         // Task chains
         userTaskChain = new UserTaskChain(taskRunner);
         mobDefenseChain = new MobDefenseChain(taskRunner);
-        new DeathMenuChain(taskRunner);
+        deathMenuChain = new DeathMenuChain(taskRunner);
         new PlayerInteractionFixChain(taskRunner);
         mlgBucketChain = new MLGBucketFallChain(taskRunner);
         new UnstuckChain(taskRunner);
@@ -251,6 +252,8 @@ public class AltoClef implements ModInitializer {
         trackerManager.tick();
         blockScanner.tick();
         taskRunner.tick();
+        // U5.3: ohne laufenden Auftrag fragt der TaskRunner keine Kette, sonst bliebe er nach dem Tod liegen.
+        if (!taskRunner.isActive() && inGame()) deathMenuChain.watchScreen();
         Lab.tick(this);
 
         messageSender.tick();

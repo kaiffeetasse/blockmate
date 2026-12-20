@@ -39,6 +39,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | Lava and water flow into every freshly dug cell, including your own. Seal open sides immediately. This cost several full inventories | `U4.3` |
 | A place to stand needs solid ground. "Air" above lava is not | `U4.1` |
 | A retreat blocked eating: food was not recounted while defending, and he kept tearing down his wall at 1 health. And every second retreat never started, because both tasks counted as equal | `U2.2` |
+| He lay dead on the server for two days while the page said "playing": respawning was a chain, and without a running order no chain is asked. "On the server" is not "alive", check the health | `U5.3` |
 | The bot cannot get out of water with a steep bank on its own. Break or pile up bank blocks | `U11.4` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |

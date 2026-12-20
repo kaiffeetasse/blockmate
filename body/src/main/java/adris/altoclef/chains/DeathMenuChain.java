@@ -57,6 +57,12 @@ public class DeathMenuChain extends TaskChain {
 
     @Override
     public float getPriority() {
+        watchScreen();
+        return Float.NEGATIVE_INFINITY;
+    }
+
+    /** Steht nach dem Tod wieder auf. Laeuft auch ohne Auftrag, siehe AltoClef.onClientTick (U5.3). */
+    public void watchScreen() {
         //MinecraftClient.getInstance().getCurrentServerEntry().address;
 //        MinecraftClient.getInstance().
         Screen screen = MinecraftClient.getInstance().currentScreen;
@@ -139,7 +145,6 @@ public class DeathMenuChain extends TaskChain {
         }
         if (screen != null)
             prevScreen = screen.getClass();
-        return Float.NEGATIVE_INFINITY;
     }
 
     @Override

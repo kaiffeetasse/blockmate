@@ -489,7 +489,8 @@ function lage(s) {
 function zeigeDetail() {
   const s = stand, a = s.agent, z = s.zustand, da = s.koerper && z && z.imSpiel;
   $("d-name").textContent = a.name; $("d-server").textContent = a.server; $("d-rolle").textContent = a.rolle;
-  $("d-stand").textContent = STAND[s.stand] || s.stand; $("d-stand").className = "marke " + s.stand;
+  const tot = da && z.leben <= 0;  // auf dem Server, kann aber nichts tun
+  $("d-stand").textContent = tot ? "dead" : STAND[s.stand] || s.stand; $("d-stand").className = "marke " + (tot ? "fehler" : s.stand);
   $("d-kachel").replaceChildren(zeichen(ROLLE[a.rolle] || "alles"));
   const unterwegs = ["drin", "startet", "wartet"].includes(s.stand);
   $("d-beitreten").hidden = unterwegs || !liste.beitreten; $("d-verlassen").hidden = !unterwegs || !liste.beitreten;
