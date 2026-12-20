@@ -1,5 +1,5 @@
 # The body (body/, AltoClef fork): build and logic tests on every push.
-# The full lab suite (T2) runs daily on a schedule or manually, not on every push.
+# Lab tests (T2) run daily, but only those concerned by the last day. The full suite (all) only runs manually.
 # Separate workflow because the path filter should keep docs and run logs from starting Minecraft.
 
 name: body
@@ -9,13 +9,13 @@ on:
   pull_request:
     paths: ['body/**', '.github/workflows/body.yml']
   schedule:
-    - cron: '15 2 * * *'  # daily 02:15 UTC: all green lab tests, 3 runs each
+    - cron: '15 2 * * *'  # daily 02:15 UTC: lab tests concerned by the last day, 3 runs each
   workflow_dispatch:
     inputs:
       check:
-        description: 'all or a check like U1.2'
+        description: 'changed (last day), a check like U1.2, or all (about 3 hours)'
         required: false
-        default: all
+        default: changed
 
 permissions:
   contents: read
@@ -44,12 +44,14 @@ jobs:
     needs: build
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 300 # 56 lab tests at 3 runs: about 3 hours estimated, red ones are repeated 8 times
+    timeout-minutes: 300 # only "all" needs this long: about 3 hours estimated
     defaults:
       run:
         working-directory: body
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # for the comparison with the day before
       - uses: actions/setup-java@v5
         with:
           java-version: '21'
@@ -63,8 +65,11 @@ jobs:
         env:
           CHECK: ${{ github.event.inputs.check }}
         run: |
-          check="${CHECK:-all}"
-          if [ "$check" = "all" ]; then
+          check="${CHECK:-changed}"
+          if [ "$check" = "changed" ]; then
+            # 26 hours: scheduled runs start late at times
+            python3 lab/lab.py changed --runs 3 --from "$(git rev-list -1 --before='26 hours ago' HEAD)"
+          elif [ "$check" = "all" ]; then
             python3 lab/lab.py all --runs 3
           else
             python3 lab/lab.py "$check" --runs 8

@@ -40,8 +40,8 @@ It opens a Minecraft window, on Linux without a display an invisible one. Green 
 `--write` enters the result into the [skilltree](../docs/skilltree/survival.md). Logs: `run/client/lab.log` and
 `run/server/lab.log`.
 
-In CI, the build and logic tests (T1) run on every change to `body/`; the full lab suite runs daily or on demand
-through the `body` workflow, not on every push.
+In CI, the build and logic tests (T1) run on every change to `body/`; the lab tests concerned by the
+last day run daily (`lab.py changed`), the full suite only on demand through the `body` workflow.
 
 **Everyday wishes:** `python3 lab/survey.py` plays what an ordinary player would ask for, once each, and writes
 [CAPABILITIES.md](../docs/CAPABILITIES.md). An overview for finding gaps, not proof for the skilltree.
@@ -49,7 +49,7 @@ through the `body` workflow, not on every push.
 **Agent loop with a real model (costs tokens):**
 `BLOCKMATE_AGENT_LAB=1 python3 lab/lab.py A1 --runs 1` runs a real two-tool request (`bring_item` then `come_here`)
 and checks server state, the saved orders, and the agent token/cost metrics. Without `BLOCKMATE_AGENT_LAB=1` it
-aborts before starting anything, so normal CI and the daily lab suite stay at 0 tokens.
+aborts before starting anything, so normal CI and the daily lab run stay at 0 tokens.
 `BLOCKMATE_AGENT_LAB_BUDGET` (default `0.02` USD) caps the spend.
 
 **New test:** A scenario is a function `(lab) -> dict` with `ok`, model [lab/eat.py](lab/eat.py). Add it in

@@ -5,6 +5,7 @@
   python3 lab/lab.py U1.2              # 8 runs per scenario
   python3 lab/lab.py U1.2 --write      # enter the result in the skilltree (8 runs per scene)
   python3 lab/lab.py U1.2 --runs 1 --only eat   # quick check: one scene, one run
+  python3 lab/lab.py changed --runs 3  # only tests concerned by changes since origin/main (or --from REV)
   python3 lab/lab.py all --runs 3      # replay all previously green lab tests
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ import signal
 import subprocess
 import sys
 
+import affected
 import agentflow
 import animal
 import answers
@@ -87,6 +89,11 @@ def green(tests: dict) -> list[str]:
     return [check for check in CHECKS if check in tests and tests[check]["passed"] == tests[check]["of"]]
 
 
+def modules() -> dict[str, str]:
+    """Labortest -> Datei, in der seine Szenen stehen."""
+    return {check: next(iter(scenes.values())).__module__ for check, scenes in CHECKS.items()}
+
+
 def play(check: str, runs: int, only: list[str] | None = None) -> int:
     """Jeder Test bekommt eine frische Welt, sonst stoert der eine den naechsten."""
     scenes = {name: scene for name, scene in CHECKS[check].items()
@@ -127,7 +134,9 @@ def write(check: str, passed: int, total: int, scenes: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("check", choices=[*CHECKS, "all"])
+    parser.add_argument("check", choices=[*CHECKS, "all", "changed"])
+    parser.add_argument("--from", dest="base", default="origin/main", help="comparison base for changed")
+    parser.add_argument("--list", action="store_true", help="with all or changed: only show the selection")
     parser.add_argument("--runs", type=int, default=FULL)
     parser.add_argument("--only", action="append", default=None,
                         help="nur Szenen, deren Name diesen Text enthaelt (Teilwort, mehrfach erlaubt)")
@@ -135,14 +144,20 @@ def main() -> int:
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
-    if args.write and args.check == "all":
+    if args.write and args.check in ("all", "changed"):
         parser.error("--write only with a single test")
     if args.write and args.only:
         parser.error("--write needs all scenes; --only is for quick checks")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # damit Lab aufraeumt
     try:
-        if args.check == "all":
+        if args.check in ("all", "changed"):
             checks = green(json.loads(TESTS.read_text(encoding="utf-8")))
+            if args.check == "changed":
+                concerned = affected.affected(args.base, modules())
+                checks = [check for check in checks if check in concerned]
+            print(f"Selected: {', '.join(checks) or 'nothing'}", flush=True)
+            if args.list or not checks:
+                return 0
             red = [check for check in checks if not still_green(check, args.runs)]
             print(f"RED: {', '.join(red)}" if red else f"All green: {', '.join(checks)}")
             return 1 if red else 0

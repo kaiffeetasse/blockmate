@@ -114,10 +114,9 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 
 ## Open
 
-- **Daily lab run:** it was cancelled at its 2.5 hour limit on 19. and 20.12.2026, so the tests from `B4.2` on never ran there.
-  Causes: chat tests waited for German answers (fixed in `B16.2`, `B17.2`, `B18.2`, `B2.2`, `B4.2`, `B12.2`) and red tests are
-  repeated 8 times. The limit is now 5 hours. `B12.2` "nein" had been green although both answers were missing, because
-  `**still` overwrote `ok`; that is fixed too. Open: the first complete run.
+- **Daily lab run:** it was cancelled at its 2.5 hour limit on 19. and 20.12.2026 because it always played everything. Since
+  20.12.2026 it only plays the tests concerned by the last day (`lab.py changed`). The full suite (about 3 hours estimated)
+  only runs on demand and has not been complete since then. `U1.2` was flaky there once: 5 of 6, then 16 of 16.
 - **What an ordinary player asks for** was played through once in the real game, 128 wishes. What works, what does not and
   where to start is in [CAPABILITIES.md](CAPABILITIES.md). Good place to pick the next small task.
 - **Delivery to someone out of sight** (B20.3): the items go into a chest, a known one within 48 blocks or a new one, and the

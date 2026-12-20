@@ -5,12 +5,13 @@
 #   scripts/check.sh --all            all fast Python and Java unit tests
 #   scripts/check.sh --java           fast tests, build mod and logic tests (T1), needs Java 21
 #   scripts/check.sh --lab U1.2       also one test in the real game (T2)
+#   scripts/check.sh --lab changed    lab tests concerned by the change, 3 runs each
 #   scripts/check.sh --lab all        all green lab tests, 3 runs each
 #   scripts/check.sh --from REV       comparison base for selection (CI: state before the push)
 #   scripts/check.sh --no-java        skip Java tests (quick CI; body builds T1)
 #
 # All stages run so one call shows everything broken. Exit 1 as soon as one is red.
-# The full lab suite is no longer run on every push, only daily in CI or with --lab all.
+# The full lab suite is no longer run on every push, CI plays the tests concerned by the last day.
 # Sets up Git hooks (scripts/hooks.py) and author on first run.
 set -uo pipefail
 # Started from a Git hook, GIT_DIR and friends point at the real repo. Tests build their own repos
@@ -94,8 +95,9 @@ elif [ "$mode" = --java ] || [ "$mode" = --lab ]; then
   step "Mod and logic tests (T1)" ./body/gradlew -p body build labCommands --console=plain -q
 fi
 if [ "$mode" = --lab ]; then
-  runs=8; if [ "$labor" = all ]; then runs=3; fi
-  step "Lab $labor (T2)" python3 body/lab/lab.py "$labor" --runs "$runs"
+  runs=8; if [ "$labor" = all ] || [ "$labor" = changed ]; then runs=3; fi
+  lab_args=("$labor" --runs "$runs"); [ "$labor" = changed ] && [ -n "$base" ] && lab_args+=(--from "$base")
+  step "Lab $labor (T2)" python3 body/lab/lab.py "${lab_args[@]}"
 fi
 
 if [ "${#red[@]}" -gt 0 ]; then

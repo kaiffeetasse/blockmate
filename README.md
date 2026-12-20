@@ -129,8 +129,8 @@ Before pushing, check Ruff, the skilltree and only the tests affected by changed
 scripts/check.sh
 ```
 
-Run all fast Python and Java unit tests at once: `scripts/check.sh --all`. The full lab suite runs daily in CI
-or on demand with `scripts/check.sh --lab all`.
+Run all fast Python and Java unit tests at once: `scripts/check.sh --all`. CI replays the lab tests
+concerned by the last day; the full suite only runs on demand with `scripts/check.sh --lab all`.
 
 One test in the real game, where the bot eats under fire:
 

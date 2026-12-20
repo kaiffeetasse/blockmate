@@ -20,13 +20,14 @@ This also sets the author and the Git hooks (`.githooks`, [scripts/hooks.py](scr
 | `scripts/check.sh --all` | all fast Python and Java unit tests | 1 minute |
 | `scripts/check.sh --java` | also build the mod and run logic tests (T1) | 1 minute, 10 the first time |
 | `scripts/check.sh --lab U1.2` | also one test in the real game (T2) | 5 minutes |
+| `scripts/check.sh --lab changed` | only the lab tests concerned by the change, 3 runs each | minutes |
 | `scripts/check.sh --lab all` | explicitly all lab tests that were already green (not on every push) | about 3 hours |
 | `python3 body/lab/run.py --minutes 5` | short trial run in a fresh world, does not count | 8 minutes |
 | `python3 scripts/nightly.py` | full run (T3), entered and pushed, report in `docs/runs/` | up to 3 hours |
 
-The full lab suite no longer runs on every push. For changes to `body/`, CI builds the mod and runs logic tests
-(T1); the big lab suite (`all`) runs daily at 02:15 UTC or manually via `workflow_dispatch` (also a single test
-like `U1.2`). Locally, the targeted fast tests are enough after small changes.
+For changes to `body/`, CI builds the mod and runs logic tests (T1). Daily at 02:15 UTC it plays only the lab tests
+concerned by the last day ([affected.py](body/lab/affected.py)). The full suite (`all`) only runs manually via
+`workflow_dispatch`. So that the selection works, **every new Java file names its lab test in a comment** (`B2.6`). Locally, the targeted fast tests are enough after small changes.
 
 None of this needs an LLM. It needs Python 3.10 or newer, `ruff`, Java 21 and about 6 GB of free memory.
 On Linux without a display, additionally `xvfb`; the lab uses it automatically.
@@ -37,7 +38,7 @@ What is checked without asking:
 |---|---|
 | Commit | Author `kaiffeetasse`, no tokens, keys, `.env`, IP or email addresses, no company name |
 | Push | only `main`, `scripts/check.sh` green (targeted fast tests) |
-| CI | fast tests, T1 for `body/`, the big lab suite daily or on demand, commit rules for every pushed commit (even without hooks), and every entry in `tests.json` names a test that exists |
+| CI | fast tests, T1 for `body/`, daily the lab tests concerned by the last day, commit rules for every pushed commit (even without hooks), and every entry in `tests.json` names a test that exists |
 
 If a hook refuses, fix the reason. `--no-verify` only when a human explicitly allows it.
 
@@ -55,7 +56,7 @@ If a hook refuses, fix the reason. `--no-verify` only when a human explicitly al
 3. Change as little as possible until it is green. T2 means 8 of 8.
 4. Enter the result: T2 with `python3 body/lab/lab.py <number> --write`, T1 by hand in `docs/skilltree/tests.json`.
 5. Delete the line in `IN_PROGRESS.md`, run `git pull --rebase --autostash`, `scripts/check.sh` (for changed `body/`
-   additionally the matching `--lab` test), then commit and push. The full lab suite is handled by the daily CI.
+   additionally the matching `--lab` test), then commit and push. The daily CI replays the concerned lab tests.
 
 After three failed attempts, stop: revert the code, delete the line in `IN_PROGRESS.md`, note under "Open" in the
 ROADMAP what was observed, and finish.
@@ -77,8 +78,8 @@ ROADMAP what was observed, and finish.
 
 - Author is `kaiffeetasse <qyp@web.de>`; `scripts/check.sh` sets it in the clone.
 - Everyone works directly on `main`, without branches and pull requests.
-- **Before every push, `scripts/check.sh` runs with the targeted tests for changed files.** The full lab
-  test runs in CI daily (and on demand via `workflow_dispatch`), not on every push.
+- **Before every push, `scripts/check.sh` runs with the targeted tests for changed files.** The
+  concerned lab tests run in CI daily, the full suite only on demand via `workflow_dispatch`.
   If `WACKLIG` appears in the output, it belongs in the report even if everything is green in the end.
 - Before: `git pull --rebase`, after: `scripts/check.sh`. A merge without conflicts can still break code.
 - Only stage named files, **never `git add -A`**. No force push to `main`.

@@ -17,7 +17,7 @@ You work on Blockmate, a Minecraft companion: github.com/kaiffeetasse/blockmate.
 5. Game rules only from docs/GAME_KNOWLEDGE.md (Minecraft 1.21.1). Test first, red for the right reason.
    Do not change existing tests. If one is wrong, report it.
 6. Done: git pull --rebase --autostash, scripts/check.sh (targeted fast tests), for changes in body/ the matching
-   --lab test, stage files individually, commit, push. The full lab test runs in the daily CI.
+   --lab test, stage files individually, commit, push. The daily CI replays the concerned lab tests.
    If a git hook refuses, fix the reason. Never --no-verify.
 7. Look at CI. If it is red because of your commit and cannot be fixed quickly: git revert and push.
 At most three attempts, from logs only matching lines. In the end your clone is clean and your line in
