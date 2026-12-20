@@ -20,7 +20,9 @@ from collections.abc import Sequence
 from pathlib import Path
 
 BODY = Path(__file__).resolve().parent.parent
-PORT, RCON_PORT, API_PORT = 25571, 25572, 25573
+# A second run on the same machine (lab and full run side by side) moves to other ports: BLOCKMATE_LAB_PORT=25581.
+PORT = int(os.environ.get("BLOCKMATE_LAB_PORT", "25571"))
+RCON_PORT, API_PORT = PORT + 1, PORT + 2
 PROPERTIES = """server-ip=127.0.0.1
 server-port={port}
 enable-rcon=true
