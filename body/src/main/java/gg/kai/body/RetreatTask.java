@@ -112,7 +112,9 @@ public class RetreatTask extends Task {
                     finished = true;
                     yield null;
                 }
-                if (canWall && nearest(mod) > SAFE * SAFE) {
+                double nearest = Math.sqrt(nearest(mod));
+                if (canWall && (nearest > SAFE || Retreat.wallNow(mod.getPlayer().getHealth(), nearest,
+                        System.currentTimeMillis() - since))) {
                     // In die Mitte des Blocks ruecken, sonst haengt die Wand am eigenen Koerper.
                     BlockPos c = mod.getPlayer().getBlockPos();
                     mod.getPlayer().setVelocity(Vec3d.ZERO);

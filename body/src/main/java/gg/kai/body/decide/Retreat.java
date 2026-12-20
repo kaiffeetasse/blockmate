@@ -6,6 +6,12 @@ public final class Retreat {
     public static final float LOW = 10;
     /** Ab hier gilt ein Gegner als nah genug, um ernst zu sein. */
     public static final double NEAR = 8;
+    /** Ab hier ist genug Abstand zum Mauern (wie RetreatTask.SAFE). */
+    public static final double SAFE = 16;
+    /** So nah ist ein Gegner schon am Koerper: Mauern statt weiterlaufen. */
+    public static final double ON_TOP = 4;
+    /** Nach so langer Flucht ohne Abstand wird sofort eingemauert. */
+    public static final long FLEE_MS = 8_000L;
 
     private Retreat() {
     }
@@ -21,5 +27,17 @@ public final class Retreat {
         if (health <= 6) return true;          // drei Herzen: egal, was dabei ist
         if (!hasFood) return true;             // ohne Essen wird das nichts mehr
         return enemies >= 2;                   // mit Essen bleibt er bei einem Gegner
+    }
+
+    /**
+     * U2.2: Wann sofort an Ort und Stelle eingemauert wird, statt weiter wegzulaufen.
+     * Ein Schwarm holt ihn sonst ein (Run 10: Zombified Piglins); auch mit wenig Leben
+     * und nach zu langer Flucht ohne Abstand ist Mauern besser als Sterben.
+     */
+    public static boolean wallNow(float health, double nearest, long fleeingMs) {
+        if (nearest > SAFE) return false;              // schon sicher weg
+        if (nearest <= ON_TOP) return true;            // Gegner klebt schon am Koerper
+        if (health <= 6 && fleeingMs >= 2_000L) return true;
+        return fleeingMs >= FLEE_MS;                   // Flucht bringt keinen Abstand
     }
 }

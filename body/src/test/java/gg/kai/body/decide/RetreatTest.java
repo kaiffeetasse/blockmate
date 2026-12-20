@@ -34,4 +34,15 @@ class RetreatTest {
         assertFalse(Retreat.now(8.5f, 1, true), "einer, mit Essen");
         assertTrue(Retreat.now(8.5f, 2, true), "zwei Gegner");
     }
+
+    @Test
+    @DisplayName("Gegner am Koerper oder lange Flucht ohne Abstand: sofort mauern")
+    void wallInWhenCornered() {
+        assertTrue(Retreat.wallNow(9f, 3.5, 0L), "Gegner direkt daneben");
+        assertFalse(Retreat.wallNow(9f, 12.0, 1_000L), "noch Abstand, frisch");
+        assertTrue(Retreat.wallNow(9f, 12.0, Retreat.FLEE_MS), "Flucht bringt nichts");
+        assertTrue(Retreat.wallNow(6f, 12.0, 2_000L), "kritisch und schon kurz gelaufen");
+        assertFalse(Retreat.wallNow(8f, 12.0, 2_000L), "noch ok, erst kurz");
+        assertFalse(Retreat.wallNow(9f, 20.0, 20_000L), "lange weg, Gegner weit");
+    }
 }

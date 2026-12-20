@@ -76,7 +76,10 @@ health. `U2.3` is green: continue while hurt as long as no enemy is in sight.
 
 **Done:** `U2.1` (T1) is green: `decide/Retreat.java` decides when to retreat by health, enemies and food.
 `U2.2` (T2) is green: `RetreatTask` runs away, walls itself in with cobblestone, eats and heals, then breaks out and
-continues (lab scene "Rueckzug und heilen", 8 of 8). Real-game proof still open.
+continues (lab scene "Rueckzug und heilen", 8 of 8). After run 10 (Zombified Piglin swarm):
+`Retreat.wallNow` walls in immediately when an enemy is within 4 blocks, health is 6 or less, or
+8 s of fleeing brought no distance; covered by `RetreatTest` and re-run 8 of 8 on 2026-12-20.
+Real-game proof still open.
 
 ## Longer-term proposals
 
