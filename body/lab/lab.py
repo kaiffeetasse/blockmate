@@ -3,7 +3,8 @@
 
   cd body && ./gradlew labCommands
   python3 lab/lab.py U1.2              # 8 runs per scenario
-  python3 lab/lab.py U1.2 --write      # enter the result in the skilltree
+  python3 lab/lab.py U1.2 --write      # enter the result in the skilltree (8 runs per scene)
+  python3 lab/lab.py U1.2 --runs 1 --only eat   # quick check: one scene, one run
   python3 lab/lab.py all --runs 3      # replay all previously green lab tests
 """
 from __future__ import annotations
@@ -83,11 +84,15 @@ def green(tests: dict) -> list[str]:
     return [check for check in CHECKS if check in tests and tests[check]["passed"] == tests[check]["of"]]
 
 
-def play(check: str, runs: int) -> int:
+def play(check: str, runs: int, only: list[str] | None = None) -> int:
     """Jeder Test bekommt eine frische Welt, sonst stoert der eine den naechsten."""
+    scenes = {name: scene for name, scene in CHECKS[check].items()
+              if not only or any(word.lower() in name.lower() for word in only)}
+    if not scenes:
+        raise SystemExit(f"keine Szene passt zu {only} (vorhanden: {', '.join(CHECKS[check])})")
     passed = 0
     with Lab() as lab:
-        for name, scene in CHECKS[check].items():
+        for name, scene in scenes.items():
             for number in range(1, runs + 1):
                 result = scene(lab)
                 passed += result["ok"]
@@ -96,11 +101,11 @@ def play(check: str, runs: int) -> int:
     return passed
 
 
-def still_green(check: str, runs: int) -> bool:
+def still_green(check: str, runs: int, only: list[str] | None = None) -> bool:
     """Ein Kampf geht selten auch mal schief. Nach einem Ausfall muss der Test mit vollen 8 Durchgaengen sauber sein."""
     for number in (runs, FULL):
         total = number * len(CHECKS[check])
-        passed = play(check, number)
+        passed = play(check, number, only) if only else play(check, number)
         print(f"{check}: {passed} of {total}", flush=True)
         if passed == total:
             return True
@@ -121,12 +126,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("check", choices=[*CHECKS, "all"])
     parser.add_argument("--runs", type=int, default=FULL)
+    parser.add_argument("--only", action="append", default=None,
+                        help="nur Szenen, deren Name diesen Text enthaelt (Teilwort, mehrfach erlaubt)")
     parser.add_argument("--write", action="store_true", help="enter the result in docs/skilltree/tests.json")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
     if args.write and args.check == "all":
         parser.error("--write only with a single test")
+    if args.write and args.only:
+        parser.error("--write needs all scenes; --only is for quick checks")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # damit Lab aufraeumt
     try:
         if args.check == "all":
@@ -134,7 +143,12 @@ def main() -> int:
             red = [check for check in checks if not still_green(check, args.runs)]
             print(f"RED: {', '.join(red)}" if red else f"All green: {', '.join(checks)}")
             return 1 if red else 0
-        passed, total = play(args.check, args.runs), args.runs * len(CHECKS[args.check])
+        scenes = [name for name in CHECKS[args.check]
+                  if not args.only or any(word.lower() in name.lower() for word in args.only)]
+        if not scenes:
+            print(f"keine Szene passt zu {args.only} (vorhanden: {', '.join(CHECKS[args.check])})", file=sys.stderr)
+            return 2
+        passed, total = play(args.check, args.runs, args.only), args.runs * len(scenes)
     except LabError as error:
         print(f"Lab aborted: {error}", file=sys.stderr)
         return 2
