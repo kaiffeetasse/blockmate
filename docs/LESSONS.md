@@ -25,6 +25,8 @@ The old state is saved as a tag, see [below](#where-the-old-code-lives).
 | **Always fresh test world** | The old test world was felled empty and hollowed out. The bot's cached map must go too |
 | **Measure the delivery at the receiver too** | "Brought 5 dirt", but the player had 0: thrown too far and in the wrong direction |
 | **Count setup failures separately** | "Server was gone" is not a failure of the bot |
+| **Put `ok` last in a result** | `{"ok": ..., **still}`: `still` had its own `ok` and overwrote it. B12.2 "nein" stayed green with both answers missing |
+| **Drop, then look again** | "Give me everything": the bot threw its food down, noticed it had no provisions and picked it up again. It still reported "Completed" |
 | **Never let an agent phrase times and evidence** | An agent invented times and a commit. Both come from command output |
 
 ## Playing

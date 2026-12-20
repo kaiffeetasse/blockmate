@@ -98,8 +98,8 @@ def stop_digging(lab) -> dict:
     kai = prepare(lab)
     ask(kai, "hol 200 Erde", "On it")
     lab.wait(lambda: amount(lab, BOT, "dirt") >= 3, 60, "Der Bot graebt nicht")
-    doing = ask(kai, "was machst du?", "200 Erde holen", FAST)
-    stopped = ask(kai, "stopp", "Gestoppt", FAST)
+    doing = ask(kai, "was machst du?", "get 200 Dirt", FAST)
+    stopped = ask(kai, "stopp", "Stopped", FAST)
     time.sleep(FAST)
     before = amount(lab, BOT, "dirt"), place(lab)
     time.sleep(5)
@@ -109,7 +109,7 @@ def stop_digging(lab) -> dict:
 
 def out_of_sight(lab) -> dict:
     kai = prepare(lab, distance=900)
-    answer = ask(kai, "komm her", "Nicht geschafft: Ich sehe dich nicht")
+    answer = ask(kai, "komm her", "Failed: I cannot see you")
     return {"ok": answer is not None, "answer": answer}
 
 
@@ -153,7 +153,7 @@ def everything(lab) -> dict:
 
 def home(lab) -> dict:
     kai = prepare(lab)
-    saved = ask(kai, "merk dir das als zuhause", "Gemerkt")
+    saved = ask(kai, "merk dir das als zuhause", "Remembered")
     restart_brain(lab)
     lab.rc(f"tp {BOT} -15 -60 8", f"tp {KAI} 0 -60 -15")
     time.sleep(2)

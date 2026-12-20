@@ -20,7 +20,7 @@ This also sets the author and the Git hooks (`.githooks`, [scripts/hooks.py](scr
 | `scripts/check.sh --all` | all fast Python and Java unit tests | 1 minute |
 | `scripts/check.sh --java` | also build the mod and run logic tests (T1) | 1 minute, 10 the first time |
 | `scripts/check.sh --lab U1.2` | also one test in the real game (T2) | 5 minutes |
-| `scripts/check.sh --lab all` | explicitly all lab tests that were already green (not on every push) | 1 hour |
+| `scripts/check.sh --lab all` | explicitly all lab tests that were already green (not on every push) | about 3 hours |
 | `python3 body/lab/run.py --minutes 5` | short trial run in a fresh world, does not count | 8 minutes |
 | `python3 scripts/nightly.py` | full run (T3), entered and pushed, report in `docs/runs/` | up to 3 hours |
 

@@ -35,6 +35,13 @@ class ProvisionsTest {
     }
 
     @Test
+    @DisplayName("vor dem Uebergeben wird nicht gesammelt, sonst hebt er das eben hingeworfene Essen wieder auf")
+    void givingComesFirst() {
+        assertFalse(Provisions.fillUpFirst("give Kai iron_ingot 3", 0, 8)); // B15.4
+        assertFalse(Provisions.fillUpFirst("give Kai cooked_beef 2", 7, 8));
+    }
+
+    @Test
     @DisplayName("vor anderen Auftraegen wird der Vorrat aufgefuellt")
     void otherOrdersGetFoodFirst() {
         assertTrue(Provisions.fillUpFirst("get log 5", 0, 8));

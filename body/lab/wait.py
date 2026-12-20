@@ -68,7 +68,7 @@ def pushed(lab) -> dict:
 def from_far(lab) -> dict:
     kai = prepare(lab, distance=FAR)
     heard, start = len(kai.heard), time.time()
-    asked = ask(kai, "komm her", "Koordinaten")
+    asked = ask(kai, "komm her", "coordinates")
     answered = ask(kai, f"{FAR} -60 0", "On it")
     done = kai.wait_for("Completed", 180, heard)
     distance = round(math.dist(where(lab, BOT), where(lab, KAI)), 1)

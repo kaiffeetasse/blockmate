@@ -32,7 +32,7 @@ def wood(lab) -> dict:
     stumps = [(x, z) for x, z in TREES if is_log(lab, x, z)]
     try:
         heard, start = len(kai.heard), time.time()
-        accepted = ask(kai, "hol mir 64 Holz", "Bäume nachpflanzen")
+        accepted = ask(kai, "hol mir 64 Holz", "replant trees")
         done = kai.wait_for("Completed", LIMIT, heard)
         seconds = round(time.time() - start, 1)
         time.sleep(3)  # Geworfenes laesst sich erst nach 2 Sekunden aufheben

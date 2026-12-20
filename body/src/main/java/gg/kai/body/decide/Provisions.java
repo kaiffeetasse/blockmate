@@ -27,6 +27,7 @@ public final class Provisions {
         if (command == null) return false;
         if (command.equals("food") || command.startsWith("food ")) return false;
         if (command.startsWith("store ")) return false; // B20.3: erst die Sachen in Sicherheit bringen
+        if (command.startsWith("give ")) return false; // B15.4: sonst hebt er hingeworfenes Essen wieder auf
         if (command.equals("protect") || command.startsWith("protect ")) return false;
         return foodScore < need;
     }

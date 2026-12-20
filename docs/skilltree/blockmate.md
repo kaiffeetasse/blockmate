@@ -23,7 +23,7 @@ Proof in real game: stays put, comes when called from 200 blocks away
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B2.1` T2 wait without walking away (16 of 16, 2026-12-18)
-- ✅ `B2.2` T2 come here from 200 blocks away (8 of 8, 2026-12-18)
+- ✅ `B2.2` T2 come here from 200 blocks away (8 of 8, 2026-12-20)
 - ✅ `B2.3` T2 walk to a nearby animal by name (16 of 16, 2026-12-19)
 - ✅ `B2.4` T2 jump on request (16 of 16, 2026-12-19)
 - ✅ `B2.5` T2 explore the area and find a nearby village (16 of 16, 2026-12-19)
@@ -134,7 +134,7 @@ Proof in real game: shows the plan first, builds after yes, result matches the p
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B12.1` T1 description yields a valid blueprint (1 of 1, 2026-12-18)
-- ✅ `B12.2` T2 without yes nothing is built (24 of 24, 2026-12-18)
+- ✅ `B12.2` T2 without yes nothing is built (24 of 24, 2026-12-20)
 - ✅ `B12.3` T2 build a wall and a bridge over water on request (16 of 16, 2026-12-19)
 
 ### B13 Repair damage
@@ -166,7 +166,7 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 - ✅ `B15.1` T1 order is complete, otherwise ask (1 of 1, 2026-12-16)
 - ✅ `B15.2` T1 list of 20 example sentences (1 of 1, 2026-12-16)
 - ✅ `B15.3` T2 execute whispered order and deliver to the player (8 of 8, 2026-12-16)
-- ✅ `B15.4` T2 whole iron set, three things in one sentence, "give me everything" (24 of 24, 2026-12-16)
+- ✅ `B15.4` T2 whole iron set, three things in one sentence, "give me everything" (24 of 24, 2026-12-20)
 
 ### B16 React immediately
 
@@ -175,7 +175,7 @@ Proof in real game: "stop" and "what are you doing?" within 2 seconds, even mid-
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B16.1` T1 stop always takes priority (1 of 1, 2026-12-16)
-- ✅ `B16.2` T2 stop while digging (8 of 8, 2026-12-16)
+- ✅ `B16.2` T2 stop while digging (8 of 8, 2026-12-20)
 
 ### B17 Report honestly
 
@@ -184,7 +184,7 @@ Proof in real game: reports failures with reason, never success without proof
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B17.1` T1 no checkmark without proof (1 of 1, 2026-12-16)
-- ✅ `B17.2` T2 impossible order reported with reason (8 of 8, 2026-12-16)
+- ✅ `B17.2` T2 impossible order reported with reason (8 of 8, 2026-12-20)
 - ✅ `B17.3` T1 abort after 3 rounds without measurable change (1 of 1, 2026-12-16)
 
 ### B18 Remember
@@ -194,7 +194,7 @@ Proof in real game: knows home, storage and wishes after a restart
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B18.1` T1 save, load, replace stale entries (1 of 1, 2026-12-16)
-- ✅ `B18.2` T2 after restart "go home" (8 of 8, 2026-12-16)
+- ✅ `B18.2` T2 after restart "go home" (8 of 8, 2026-12-20)
 
 ## Respect
 

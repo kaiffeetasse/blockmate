@@ -114,10 +114,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 
 ## Open
 
-- **Most chat tests in the lab still wait for German answers** ("Mache ich", "Fertig", "Gestoppt"), the bot has answered
-  in English since 18.12.2026. They go red although the bot does the job: `B15.3` was red while Kai got the dirt every time.
-  The same holds for `B19.2`, `B20.2` and `B12.2`: red as written, all green on 19.12.2026 when only the expected chat texts
-  were translated (2 of 2, 4 of 4, 3 of 3). The expected texts in `body/lab/` need to be changed to English.
+- **Daily lab run:** it was cancelled at its 2.5 hour limit on 19. and 20.12.2026, so the tests from `B4.2` on never ran there.
+  Causes: chat tests waited for German answers (fixed in `B16.2`, `B17.2`, `B18.2`, `B2.2`, `B4.2`, `B12.2`) and red tests are
+  repeated 8 times. The limit is now 5 hours. `B12.2` "nein" had been green although both answers were missing, because
+  `**still` overwrote `ok`; that is fixed too. Open: the first complete run.
 - **What an ordinary player asks for** was played through once in the real game, 128 wishes. What works, what does not and
   where to start is in [CAPABILITIES.md](CAPABILITIES.md). Good place to pick the next small task.
 - **Delivery to someone out of sight** (B20.3): the items go into a chest, a known one within 48 blocks or a new one, and the
@@ -136,8 +136,8 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 - **Command palette** (⌘K: switch agent, stop) like in the old UI would be nice, not necessary.
 - **The UI only shows its own bot.** If it runs through `scripts/play.py` on another machine, the service
   reports "Not on the server."
-- **Minecraft account of the bot expired:** servers with authentication require `python3 scripts/ms_login.py` again.
-  Only a human can do that.
+- **Servers with authentication are postponed** (decided 20.12.2026): everything runs with `online-mode=false` for now. The bot's
+  Minecraft account has expired; `python3 scripts/ms_login.py` is only needed once such servers matter again.
 - **Night run is skipped if the bot plays at 01:30.** It could pause briefly by itself.
 - **House from chat** (B12) works: "build a house for 2 people" first shows the plan, builds after "yes". Still
   missing: **beds**: the body does not place them, it would need to do that by hand like doors. Without a number of

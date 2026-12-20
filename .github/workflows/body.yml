@@ -44,7 +44,7 @@ jobs:
     needs: build
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150 # all 21 lab tests take about 90 minutes, the houses (B11) alone 25
+    timeout-minutes: 300 # 56 lab tests at 3 runs: about 3 hours estimated, red ones are repeated 8 times
     defaults:
       run:
         working-directory: body

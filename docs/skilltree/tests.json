@@ -110,13 +110,13 @@
   "B16.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-16",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: while digging"
   },
   "B17.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-16",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: player too far away"
   },
   "E1.1": {
@@ -134,13 +134,13 @@
   "B18.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-16",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: home after restart"
   },
   "B15.4": {
     "passed": 24,
     "of": 24,
-    "date": "2026-12-16",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: iron set, three things in one sentence, give me everything"
   },
   "B19.2": {
@@ -188,7 +188,7 @@
   "B12.2": {
     "passed": 24,
     "of": 24,
-    "date": "2026-12-18",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: no answer, no, wait first then yes"
   },
   "B12.1": {
@@ -218,7 +218,7 @@
   "B2.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-18",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: from 200 blocks away"
   },
   "B3.2": {
@@ -272,7 +272,7 @@
   "U8.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-18",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: refill below 8"
   },
   "U8.1": {

@@ -45,18 +45,18 @@ def no_answer(lab) -> dict:
     kai, heard, answer = propose(lab)
     time.sleep(WAIT)
     still = untouched(lab)
-    return {"ok": answer is not None and still["ok"], "answer": answer, "plan": shown_plan(kai, heard), **still}
+    return {**still, "ok": answer is not None and still["ok"], "answer": answer, "plan": shown_plan(kai, heard)}
 
 
 def said_no(lab) -> dict:
     kai, _, answer = propose(lab)
-    no = ask(kai, "nein", "ich baue nicht")
+    no = ask(kai, "nein", "I won't build it")
     time.sleep(WAIT)
-    late = ask(kai, "ja", "nichts vorgeschlagen")
+    late = ask(kai, "ja", "did not suggest anything")
     time.sleep(5)
     still = untouched(lab)
-    return {"ok": answer is not None and no is not None and late is not None and still["ok"], "answer": answer,
-            "no": no, "late_yes": late, **still}
+    return {**still, "ok": answer is not None and no is not None and late is not None and still["ok"], "answer": answer,
+            "no": no, "late_yes": late}
 
 
 def plan_of(lab, name: str, wood: str) -> dict:
