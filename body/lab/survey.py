@@ -114,6 +114,10 @@ def check(lab, part: str, said: list[str], orders: list[dict], before: list[floa
         return any(slot >= 100 or slot < 0 or slot == selected for slot in slots), f"{words[0]} in slot {slots or 'none'}"
     if kind == "asleep":
         return "has the following" in lab.rc(f"data get entity {BOT} SleepingX")[0], "SleepingX on the server"
+    if kind == "riding":
+        data = lab.rc(f"data get entity {BOT} RootVehicle")[0]
+        ok = f'id: "minecraft:{words[0]}"' in data
+        return ok, f"riding {words[0]}"
     if kind == "repaired":
         data = lab.rc(f"data get entity {BOT} Inventory")[0]
         has_item = f'id: "minecraft:{words[0]}"' in data

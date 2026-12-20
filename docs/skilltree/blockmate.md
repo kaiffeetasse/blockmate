@@ -27,6 +27,7 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 - ✅ `B2.3` T2 walk to a nearby animal by name (16 of 16, 2026-12-19)
 - ✅ `B2.4` T2 jump on request (16 of 16, 2026-12-19)
 - ✅ `B2.5` T2 explore the area and find a nearby village (16 of 16, 2026-12-19)
+- ✅ `B2.6` T2 get into a boat on request (8 of 8, 2026-12-20)
 
 ### B3 Protect
 

@@ -1172,6 +1172,10 @@ class Arbeiter:
             ok = (count >= 1 and int(info.get("damage") or 0) < int(info.get("before") or 0)
                   and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
             return count if ok else 0, ok
+        if art == "boot":
+            info, koerper = self.zustand.get("boot") or {}, self.zustand["auftrag"]
+            return None, (bool(info.get("pos"))
+                          and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
         if art == "licht":
             koerper = self.zustand["auftrag"]
             return None, koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig"
@@ -1269,6 +1273,7 @@ class Arbeiter:
                   "verzaubern": lambda: f"enchant {etappe['was']}",
                   "brauen": lambda: f"brew {etappe['was']}",
                   "reparieren": lambda: f"repair {etappe['was']}",
+                  "boot": lambda: "boat",
                   "licht": lambda: f"light {int(etappe['anzahl'] or 16)}",
                   "truhe": lambda: " ".join(["take", *map(str, etappe["ziel"]), was,
                                              str(etappe["basis"] + etappe["anzahl"])])}[art]()
@@ -1336,6 +1341,8 @@ class Arbeiter:
         elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "reparieren":
             ding = auftrag["etappen"][0]["was"].replace("_", " ")
             text = f"Repaired the {ding}."
+        elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "boot":
+            text = "I am in the boat."
         else:
             text = f"Completed: {auftrag['text']}" if status == "fertig" else f"Failed: {grund}"
         self._sag(text, auftrag["von"], auftrag["weg"])

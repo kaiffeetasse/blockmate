@@ -496,5 +496,11 @@
     "of": 8,
     "date": "2026-12-20",
     "note": "body/lab, scenarios: Reparieren"
+  },
+  "B2.6": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-20",
+    "note": "body/lab, scenarios: Boot"
   }
 }

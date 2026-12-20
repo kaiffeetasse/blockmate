@@ -35,6 +35,7 @@ class Attrappe:
         self.verzaubert = None
         self.gebraut = None
         self.repariert = None
+        self.boot = None
         self.truhe_, self.truhe_frei, self.freigaben = [31, 64, 1], False, []
         self.ablage, self.abgelegt = None, 0
 
@@ -54,7 +55,7 @@ class Attrappe:
                 "gebaut": self.gebaut, "portal": self.portal, "benutzt": self.benutzt,
                 "dorf": self.dorf, "erkundet": self.erkundet, "tierarbeit": self.tierarbeit,
                 "geangelt": self.geangelt, "gehandelt": self.gehandelt, "verzaubert": self.verzaubert,
-                "gebraut": self.gebraut, "repariert": self.repariert,
+                "gebraut": self.gebraut, "repariert": self.repariert, "boot": self.boot,
                 "inventar": dict(self.inventar), "spieler": dict(self.spieler), "kette": ["Sammelt Holz"],
                 "ablage": self.ablage, "abgelegt": self.abgelegt}
 
@@ -807,6 +808,22 @@ class Reparieren(Fall):
         self.weiter(repariert={"item": "iron_pickaxe", "count": 1, "before": 200, "damage": 0, "pos": [5, 64, 5]})
         self.assertEqual("fertig", self.letzter["status"])
         self.assertIn("Repaired", self.k.gesagt[-1][1])
+
+
+class Boot(Fall):
+    """B2.6: Einsteigen zaehlt erst, wenn der Koerper im Boot sitzt."""
+
+    def test_boat_needs_measured_boat(self):
+        self.sagt("get in the boat")
+        self.weiter()
+        self.assertEqual(["boat"], self.k.befehle)
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter()
+        self.assertEqual("laeuft", self.letzter["status"])
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter(boot={"pos": [5, 64, 5]})
+        self.assertEqual("fertig", self.letzter["status"])
+        self.assertIn("in the boat", self.k.gesagt[-1][1])
 
 
 class Wege(Fall):

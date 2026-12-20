@@ -1977,20 +1977,23 @@
   "date": "2026-12-19"
  },
  "go-boat": {
-  "verdict": "no",
-  "rules": false,
-  "rules_de": false,
-  "by": "-",
-  "plan": [],
+  "verdict": "works",
+  "rules": true,
+  "rules_de": true,
+  "by": "rules",
+  "plan": [
+   "get in the boat"
+  ],
   "said": [
-   "Einsteigen in ein Boot kann ich noch nicht – dafür gibt es keine passende Aktion. Ich kann dir aber ein Boot craften und bringen oder zu Koordinaten laufen, wenn du mir welche gibs"
+   "I am in the boat."
   ],
   "why": [],
   "measured": [
+   "riding boat",
    "reply"
   ],
-  "seconds": 6,
-  "date": "2026-12-19"
+  "seconds": 5,
+  "date": "2026-12-20"
  },
  "go-horse": {
   "verdict": "works",
