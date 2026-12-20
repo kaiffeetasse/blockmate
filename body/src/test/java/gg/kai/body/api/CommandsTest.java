@@ -44,6 +44,11 @@ class CommandsTest {
     }
 
     @Test
+    void repairsATool() {
+        assertTrue(Commands.allowed("repair iron_pickaxe")); // B13.3
+    }
+
+    @Test
     void brewsAPotion() {
         assertTrue(Commands.allowed("brew healing_potion")); // M8.4
     }

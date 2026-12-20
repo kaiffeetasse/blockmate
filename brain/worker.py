@@ -1166,6 +1166,12 @@ class Arbeiter:
             count = int(info.get("count") or 0) if info.get("item") == etappe["was"] else 0
             return count, (count >= int(etappe.get("anzahl") or 1)
                            and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
+        if art == "reparieren":
+            info, koerper = self.zustand.get("repariert") or {}, self.zustand["auftrag"]
+            count = int(info.get("count") or 0) if info.get("item") == etappe["was"] else 0
+            ok = (count >= 1 and int(info.get("damage") or 0) < int(info.get("before") or 0)
+                  and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
+            return count if ok else 0, ok
         if art == "licht":
             koerper = self.zustand["auftrag"]
             return None, koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig"
@@ -1262,6 +1268,7 @@ class Arbeiter:
                   "handeln": lambda: "trade",
                   "verzaubern": lambda: f"enchant {etappe['was']}",
                   "brauen": lambda: f"brew {etappe['was']}",
+                  "reparieren": lambda: f"repair {etappe['was']}",
                   "licht": lambda: f"light {int(etappe['anzahl'] or 16)}",
                   "truhe": lambda: " ".join(["take", *map(str, etappe["ziel"]), was,
                                              str(etappe["basis"] + etappe["anzahl"])])}[art]()
@@ -1326,6 +1333,9 @@ class Arbeiter:
         elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "verzaubern":
             ding = auftrag["etappen"][0]["was"].replace("_", " ")
             text = f"Enchanted the {ding}."
+        elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "reparieren":
+            ding = auftrag["etappen"][0]["was"].replace("_", " ")
+            text = f"Repaired the {ding}."
         else:
             text = f"Completed: {auftrag['text']}" if status == "fertig" else f"Failed: {grund}"
         self._sag(text, auftrag["von"], auftrag["weg"])

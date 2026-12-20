@@ -2120,21 +2120,23 @@
   "date": "2026-12-19"
  },
  "late-repair": {
-  "verdict": "failed",
-  "rules": false,
-  "rules_de": false,
-  "by": "model",
+  "verdict": "works",
+  "rules": true,
+  "rules_de": true,
+  "by": "rules",
   "plan": [
-   "get 1 Iron pickaxe",
-   "bring 1 Iron pickaxe to Kai"
+   "repair iron_pickaxe"
   ],
-  "said": [],
+  "said": [
+   "Repaired the iron pickaxe."
+  ],
   "why": [],
   "measured": [
+   "iron_pickaxe damage 0",
    "reply"
   ],
-  "seconds": 80,
-  "date": "2026-12-19"
+  "seconds": 6,
+  "date": "2026-12-20"
  },
  "late-dragon": {
   "verdict": "works",

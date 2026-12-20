@@ -34,6 +34,7 @@ class Attrappe:
         self.gehandelt = None
         self.verzaubert = None
         self.gebraut = None
+        self.repariert = None
         self.truhe_, self.truhe_frei, self.freigaben = [31, 64, 1], False, []
         self.ablage, self.abgelegt = None, 0
 
@@ -53,7 +54,7 @@ class Attrappe:
                 "gebaut": self.gebaut, "portal": self.portal, "benutzt": self.benutzt,
                 "dorf": self.dorf, "erkundet": self.erkundet, "tierarbeit": self.tierarbeit,
                 "geangelt": self.geangelt, "gehandelt": self.gehandelt, "verzaubert": self.verzaubert,
-                "gebraut": self.gebraut,
+                "gebraut": self.gebraut, "repariert": self.repariert,
                 "inventar": dict(self.inventar), "spieler": dict(self.spieler), "kette": ["Sammelt Holz"],
                 "ablage": self.ablage, "abgelegt": self.abgelegt}
 
@@ -789,6 +790,23 @@ class Brauen(Fall):
         self.k.auftrag_["status"] = "fertig"
         self.weiter(gebraut={"item": "healing_potion", "count": 3, "pos": [5, 64, 5]})
         self.assertEqual("fertig", self.letzter["status"])
+
+
+class Reparieren(Fall):
+    """B13.3: Reparieren zaehlt erst, wenn der Koerper weniger Schaden gemessen hat."""
+
+    def test_repair_needs_less_damage(self):
+        self.k.inventar = {"iron_pickaxe": 1}
+        self.sagt("repair my pickaxe")
+        self.weiter()
+        self.assertEqual(["repair iron_pickaxe"], self.k.befehle)
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter(repariert={"item": "iron_pickaxe", "count": 1, "before": 200, "damage": 200, "pos": [5, 64, 5]})
+        self.assertEqual("laeuft", self.letzter["status"])
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter(repariert={"item": "iron_pickaxe", "count": 1, "before": 200, "damage": 0, "pos": [5, 64, 5]})
+        self.assertEqual("fertig", self.letzter["status"])
+        self.assertIn("Repaired", self.k.gesagt[-1][1])
 
 
 class Wege(Fall):

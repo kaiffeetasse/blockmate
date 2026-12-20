@@ -163,6 +163,8 @@ VERZAUBERN_ENDUNG = {"schwert": "sword", "spitzhacke": "pickaxe", "axt": "axe", 
                      "helm": "helmet", "brustplatte": "chestplate", "brustpanzer": "chestplate",
                      "hose": "leggings", "beinschutz": "leggings", "stiefel": "boots"}
 BRAUEN = re.compile(r"(?:brew|make|prepare) (?:a |an )?healing potion|brau(?:e)? (?:einen |ein )?heiltrank")
+REPARIEREN = re.compile(r"reparier(?:e)? (?:mein(?:e|en)? |das |die |den )?"
+                        r"(?P<was>spitzhacke|axt|schaufel|schwert|hacke|helm|brustplatte|brustpanzer|hose|beinschutz|stiefel)")
 MELKEN = re.compile(r"(?:milk|milch|melk|melke) (?:die |eine |den )?(?:kuh|kühe|kuehe|cow|cows)")
 ZU_TIER = re.compile(r"(?:geh|gehe|lauf|laufe|reise|renn) (?:zu|zum|zur|nach) "
                      r"(?:dem |der |den |die |das )?(?P<was>[a-zäöüß]+)")
@@ -509,6 +511,10 @@ def _en_clause(s: str) -> str:
         s = "handel mit dem dorfbewohner"
     elif re.fullmatch(r"(?:brew|make|prepare) (?:a |an )?healing potion", s):
         s = "brau einen heiltrank"
+    elif m := re.fullmatch(r"repair (?:my |the |a )?(pickaxe|axe|shovel|sword|hoe|helmet|chestplate|leggings|boots)", s):
+        deutsch = {"sword": "schwert", "pickaxe": "spitzhacke", "axe": "axt", "shovel": "schaufel", "hoe": "hacke",
+                   "helmet": "helm", "chestplate": "brustplatte", "leggings": "hose", "boots": "stiefel"}[m[1]]
+        s = f"reparier mein {deutsch}"
     elif m := re.fullmatch(r"(?:enchant|bewitch) (?:my |the |a )?(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)", s):
         deutsch = {"sword": "schwert", "pickaxe": "spitzhacke", "axe": "axt", "shovel": "schaufel", "hoe": "hacke",
                    "helmet": "helm", "chestplate": "brustplatte", "leggings": "hose", "boots": "stiefel"}[m[1]]
@@ -579,7 +585,7 @@ def _english_to_german(s: str) -> str:
 
 @dataclass
 class Etappe:
-    art: str  # holen, bringen, gehen, kommen, folgen, warten, schuetzen, essen, bauen, truhe, pflanzen, ablegen, schlafen, anziehen, ausziehen, halten, platzieren, toeten, hintier, springen, truhe_lesen, truhe_sortieren, ernten, saen, loch, wegraeumen, fuellen, mauer, bruecke, portal, benutzen, dorf, erkunden, zuechten, fuettern, zahmen, angeln, handeln, verzaubern, brauen
+    art: str  # holen, bringen, gehen, kommen, folgen, warten, schuetzen, essen, bauen, truhe, pflanzen, ablegen, schlafen, anziehen, ausziehen, halten, platzieren, toeten, hintier, springen, truhe_lesen, truhe_sortieren, ernten, saen, loch, wegraeumen, fuellen, mauer, bruecke, portal, benutzen, dorf, erkunden, zuechten, fuettern, zahmen, angeln, handeln, verzaubern, brauen, reparieren
     was: str = ""
     anzahl: int = 0
     ziel: str | list[int] | None = None
@@ -648,6 +654,8 @@ class Etappe:
             return f"enchant {self.was}"
         if self.art == "brauen":
             return "brew a healing potion"
+        if self.art == "reparieren":
+            return f"repair {self.was}"
         if self.art == "licht":
             return "light up the area"
         was = f"{self.anzahl} {wort(self.was)}"
@@ -1035,6 +1043,12 @@ def verstehe(satz: str, spieler: str, katalog: dict[str, list[str]], bekannte: I
         return Verstanden("auftrag", [Etappe("handeln", anzahl=1)])
     if BRAUEN.fullmatch(kurz):
         return Verstanden("auftrag", [Etappe("brauen", was="healing_potion", anzahl=1)])
+    if treffer := REPARIEREN.fullmatch(kurz):
+        endung = "_" + VERZAUBERN_ENDUNG[treffer["was"]]
+        ding = next((name for name, zahl in (inventar or {}).items() if zahl > 0 and name.endswith(endung)), "")
+        if not ding:
+            return Verstanden("antwort", antwort=f"I don't have a {treffer['was']} with me.")
+        return Verstanden("auftrag", [Etappe("reparieren", was=ding, anzahl=1)])
     if treffer := VERZAUBERN.fullmatch(kurz):
         endung = "_" + VERZAUBERN_ENDUNG[treffer["was"]]
         ding = next((name for name, zahl in (inventar or {}).items() if zahl > 0 and name.endswith(endung)), "")

@@ -76,6 +76,7 @@ The player may write in English or German. Only these kinds exist:
 {"art":"handeln"}  trade with a nearby villager
 {"art":"verzaubern","was":"iron_sword"}  enchant that tool at a nearby enchanting table
 {"art":"brauen","was":"healing_potion"}  brew a healing potion at a nearby brewing stand
+{"art":"reparieren","was":"iron_pickaxe"}  repair that damaged tool at a nearby anvil
 {"art":"licht"}  light up the area around the player with torches
 <item> is the English Minecraft ID without "minecraft:", for any wood "log", for planks "planks".
 Sets work in one stage: "iron_armor" (4 armor pieces), "iron_tools" (5 tools including sword), likewise with \
@@ -281,6 +282,11 @@ def _etappe(roh: dict, katalog: dict) -> Etappe:
         if roh.get("was") != "healing_potion":
             raise ValueError("was")
         return Etappe("brauen", "healing_potion", 1)
+    if art == "reparieren":
+        was = roh.get("was")
+        if was not in katalog:
+            raise Unbekannt(str(was))
+        return Etappe("reparieren", was, 1)
     if art == "licht":
         return Etappe("licht", anzahl=16)
     if art == "gehen" and not roh.get("ziel"):

@@ -513,6 +513,17 @@ public final class Api {
             brewMap.put("pos", List.of(brewPos.getX(), brewPos.getY(), brewPos.getZ()));
         }
         state.put("gebraut", brewMap);
+        Map<String, Object> repairMap = null;
+        net.minecraft.util.math.BlockPos repairPos = gg.kai.body.RepairLog.pos(); // B13.3
+        if (repairPos != null) {
+            repairMap = new LinkedHashMap<>();
+            repairMap.put("item", gg.kai.body.RepairLog.item());
+            repairMap.put("count", gg.kai.body.RepairLog.count());
+            repairMap.put("before", gg.kai.body.RepairLog.before());
+            repairMap.put("damage", gg.kai.body.RepairLog.damage());
+            repairMap.put("pos", List.of(repairPos.getX(), repairPos.getY(), repairPos.getZ()));
+        }
+        state.put("repariert", repairMap);
         state.put("zeit", (int) (mod.getWorld().getTimeOfDay() % 24000)); // B21.3: Tageszeit
         List<String> online = new ArrayList<>();
         if (MinecraftClient.getInstance().getNetworkHandler() != null) {

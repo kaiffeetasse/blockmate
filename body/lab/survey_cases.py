@@ -190,7 +190,8 @@ CASES = [
       ("setblock 5 -60 5 minecraft:brewing_stand",
        'give LabBot minecraft:potion[potion_contents={potion:"minecraft:water"}] 3',
        *give("nether_wart 1", "glistering_melon_slice 1", "blaze_powder 1"))),
-    C("late-repair", "Later game", "repair my pickaxe", "reparier meine spitzhacke", "reply (?i)repaired", ("setblock 5 -60 5 minecraft:anvil", *give("iron_pickaxe[damage=200]", "iron_ingot 4"))),
+    C("late-repair", "Later game", "repair my pickaxe", "reparier meine spitzhacke", "repaired iron_pickaxe;reply (?i)repaired",
+      ("setblock 5 -60 5 minecraft:anvil", "xp set LabBot 30 levels", *give("iron_pickaxe[damage=200]", "iron_ingot 4"))),
     C("late-dragon", "Later game", "beat the ender dragon", "besieg den enderdrachen", "reply (?i)(dragon|on it)"),
     # ---------------------------------------------------------------- control
     C("ctl-stop", "Control", "get 300 dirt", "hol 300 erde", "reply Stopped;reply (?i)not doing", then=("stop", "what are you doing?"), gap=8),

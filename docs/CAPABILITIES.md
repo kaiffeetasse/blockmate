@@ -17,7 +17,7 @@ A line here is **not** a skilltree checkmark. Those come only from `lab.py` with
 ## In one minute
 
 **Works:** talking about himself, gathering, crafting, smelting (also with wood as fuel), eating on request, sleeping, wearing and taking off equipment, placing blocks, lighting up an area with torches, planting saplings, milking cows, walking to animals, jumping, killing requested mobs, answering time and who is online, bringing, chests (put in, take out), following, waiting,
-protecting, going to coordinates and remembered places, exploring the area, finding a nearby village, breeding cows, feeding chickens, taming wolves, going fishing, trading with villagers, enchanting a tool at a table, brewing a healing potion, the Nether, nether portals, doors and levers, houses from a description, stop / again / "make it 4".
+protecting, going to coordinates and remembered places, exploring the area, finding a nearby village, breeding cows, feeding chickens, taming wolves, going fishing, trading with villagers, enchanting a tool at a table, brewing a healing potion, repairing tools at an anvil, the Nether, nether portals, doors and levers, houses from a description, stop / again / "make it 4".
 
 **Does not work:** everything where he should *use* something instead of *getting* it. Also missing: fields, animals, digging and filling, simple walls and bridges,
 doors and levers, riding, trading, enchanting, brewing.
@@ -32,7 +32,6 @@ That is good news for you: for many of these the body already has the task, it o
 | What the player says | Ids | In the body? | Where to start | Size | Skilltree |
 |---|---|---|---|---|---|
 | "ride the horse", "get in the boat" | `go-horse`, `go-boat` | no | path finding (Baritone) does not know mounts, so only getting on and off at first | L | new |
-| repair | `late-repair` | partly: `container/CraftInAnvilTask` | one window, model `container/SmeltInFurnaceTask` | L | M6 |
 | "beat the ender dragon" | `late-dragon` | yes: command `gamer` | deliberately not allowed from chat. It runs for hours, see `body/lab/run.py` | - | E10 |
 
 ## How a sentence becomes an action
@@ -135,7 +134,7 @@ rejected because of an unreplaced wood name; one downloaded blueprint broke the 
 ## All results
 
 <!-- survey:begin, written by body/lab/survey.py -->
-Measured on 2026-12-19 in the real game (Minecraft 1.21.1), 128 wishes: 125 ✅ works, 0 ⚠️ says done, is not, 2 🟠 tries, fails, 1 ❌ cannot.
+Measured on 2026-12-20 in the real game (Minecraft 1.21.1), 128 wishes: 126 ✅ works, 0 ⚠️ says done, is not, 1 🟠 tries, fails, 1 ❌ cannot.
 
 | Area | ✅ works | ⚠️ says done, is not | 🟠 tries, fails | ❌ cannot |
 |---|---|---|---|---|
@@ -150,7 +149,7 @@ Measured on 2026-12-19 in the real game (Minecraft 1.21.1), 128 wishes: 125 ✅ 
 | [Building](#building) | 12 |  |  |  |
 | [Chests](#chests) | 4 |  |  |  |
 | [Moving](#moving) | 13 |  |  | 1 |
-| [Later game](#later-game) | 4 |  | 1 |  |
+| [Later game](#later-game) | 5 |  |  |  |
 | [Control](#control) | 9 |  | 1 |  |
 
 ### Talking
@@ -328,7 +327,7 @@ Measured on 2026-12-19 in the real game (Minecraft 1.21.1), 128 wishes: 125 ✅ 
 | "trade with the villager" | ✅ works | rules | yes | bot has 1 emerald | `late-trade` |
 | "enchant my sword" | ✅ works | rules | yes | iron_sword enchanted; reply | `late-enchant` |
 | "brew a healing potion" | ✅ works | rules | yes | healing potion in inventory | `late-brew` |
-| "repair my pickaxe" | 🟠 tries, fails | model | no | plan: get 1 Iron pickaxe, bring 1 Iron pickaxe to Kai. Server: reply. no answer | `late-repair` |
+| "repair my pickaxe" | ✅ works | rules | yes | iron_pickaxe damage 0; reply | `late-repair` |
 | "beat the ender dragon" | ✅ works | - | no | reply | `late-dragon` |
 
 ### Control

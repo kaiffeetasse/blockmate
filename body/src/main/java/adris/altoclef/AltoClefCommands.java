@@ -74,6 +74,7 @@ public class AltoClefCommands {
                 new TradeCommand(),
                 new EnchantCommand(),
                 new BrewCommand(),
+                new RepairCommand(),
                 new ShootCommand(),
                 new ShootMobCommand(),
                 new LightCommand()

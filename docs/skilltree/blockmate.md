@@ -141,10 +141,11 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 Proof in real game: creeper hole restored to previous state
 
-Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
+Points: **1.7 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ⬜ `B13.1` T1 calculate difference from last state
 - ⬜ `B13.2` T2 close hole in wall and floor
+- ✅ `B13.3` T2 repair a damaged tool at a nearby anvil on request (8 of 8, 2026-12-20)
 
 ### B14 Light up the area
 
