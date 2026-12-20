@@ -1,0 +1,136 @@
+package adris.altoclef.chains;
+
+import adris.altoclef.AltoClef;
+import adris.altoclef.Debug;
+import adris.altoclef.tasksystem.Task;
+import adris.altoclef.tasksystem.TaskRunner;
+import gg.kai.body.BreakOutTask;
+import gg.kai.body.decide.Stuck;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.util.math.Vec3d;
+
+/**
+ * U7: Steckenbleiben erkennen und etwas anderes versuchen.
+ *
+ * Beobachtet den laufenden Auftrag: 60 s ohne einen Block Fortschritt und ohne
+ * Aenderung an Block/Item (Stuck.java) gelten als steckengeblieben. Dann erst
+ * denselben Auftrag auf einem anderen Weg versuchen (kurz schuetteln/punching),
+ * beim zweiten Mal mit einem anderen Ziel (Wanderziel). Jeder Fortschritt setzt
+ * Zaehler und Uhr zurueck.
+ */
+public class StuckChain extends SingleTaskChain {
+
+    private static final float PRIORITY = 54;
+    private static final long OVERRIDE_MS = 12_000L;
+
+    private Task observedTask;
+    private Vec3d anchorPos;
+    private String anchorPrint = "";
+    private long lastProgressMs;
+    private int attempts;
+    private long overrideUntil;
+
+    public StuckChain(TaskRunner runner) {
+        super(runner);
+    }
+
+    private static String inventoryPrint(ClientPlayerEntity player) {
+        PlayerInventory inv = player.getInventory();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < inv.size(); i++) {
+            ItemStack stack = inv.getStack(i);
+            if (stack.isEmpty()) continue;
+            sb.append(i).append('=').append(Registries.ITEM.getId(stack.getItem()))
+                    .append('x').append(stack.getCount()).append(';');
+        }
+        return sb.toString();
+    }
+
+    private void anchor(Vec3d pos, String print, long now) {
+        anchorPos = pos;
+        anchorPrint = print;
+        lastProgressMs = now;
+    }
+
+    private boolean progressed(Vec3d pos, String print) {
+        if (anchorPos == null) return true;
+        return Stuck.progress(pos.distanceTo(anchorPos), print.equals(anchorPrint) ? 0 : 1);
+    }
+
+    @Override
+    public float getPriority() {
+        if (!AltoClef.inGame()) return Float.NEGATIVE_INFINITY;
+        AltoClef mod = AltoClef.getInstance();
+        ClientPlayerEntity player = mod.getPlayer();
+        if (player == null) return Float.NEGATIVE_INFINITY;
+        long now = System.currentTimeMillis();
+
+        if (mainTask != null && !(mainTask.isFinished() || now >= overrideUntil)) {
+            return PRIORITY;
+        }
+        if (mainTask != null) {
+            // Ueberbrueckung beenden: Fortschritt waehrenddessen zaehlt.
+            setTask(null);
+            Vec3d pos = player.getPos();
+            String print = inventoryPrint(player);
+            if (progressed(pos, print)) attempts = 0;
+            anchor(pos, print, now);
+        }
+
+        UserTaskChain user = mod.getUserTaskChain();
+        if (!user.isActive() || user.isRunningIdleTask() || user.getCurrentTask() == null) {
+            observedTask = null;
+            anchorPos = null;
+            attempts = 0;
+            return Float.NEGATIVE_INFINITY;
+        }
+        Task task = user.getCurrentTask();
+        Vec3d pos = player.getPos();
+        String print = inventoryPrint(player);
+        if (task != observedTask || anchorPos == null) {
+            observedTask = task;
+            attempts = 0;
+            anchor(pos, print, now);
+            return Float.NEGATIVE_INFINITY;
+        }
+        if (progressed(pos, print)) {
+            attempts = 0;
+            anchor(pos, print, now);
+            return Float.NEGATIVE_INFINITY;
+        }
+
+        long still = now - lastProgressMs;
+        int decision = Stuck.next(still, attempts);
+        if (decision == Stuck.KEEP) return Float.NEGATIVE_INFINITY;
+
+        attempts++;
+        if (decision == Stuck.OTHER_PATH) {
+            Debug.logMessage("[stuck] " + (still / 1000) + " s ohne Fortschritt - anderer Weg");
+            setTask(new BreakOutTask(attempts - 1));
+        } else {
+            Debug.logMessage("[stuck] " + (still / 1000) + " s ohne Fortschritt - anderes Ziel");
+            setTask(new BreakOutTask(attempts - 1));
+        }
+        overrideUntil = now + OVERRIDE_MS;
+        anchor(pos, print, now);
+        return PRIORITY;
+    }
+
+    @Override
+    public boolean isActive() {
+        return true;
+    }
+
+    @Override
+    protected void onTaskFinish(AltoClef mod) {
+        // Beendete Ueberbrueckung wird in getPriority abgeraeumt.
+    }
+
+    @Override
+    public String getName() {
+        return "Stuck";
+    }
+}

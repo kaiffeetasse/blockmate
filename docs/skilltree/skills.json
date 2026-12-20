@@ -1,5 +1,5 @@
 {
-  "next": ["U7"],
+  "next": ["U4"],
   "stages": [
     {"id": "E1", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Wood", "proof": "Wooden pickaxe in the inventory", "checks": {"E1.1": "T1 choose the next reachable tree", "E1.2": "T2 fell a whole tree, nothing left floating", "E1.3": "T2 craft planks, sticks, crafting table and wooden pickaxe", "E1.4": "T2 chop down a tree on request without asking for a count"}},
     {"id": "E2", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Stone", "proof": "Stone pickaxe in the inventory", "checks": {"E2.1": "T2 mine stone without digging straight down", "E2.2": "T2 craft stone pickaxe, sword and axe", "E2.3": "T2 build a furnace and smelt something", "E2.4": "T2 smelt charcoal with wood as fuel when there is no coal", "E2.5": "T2 craft red dye from a poppy"}},

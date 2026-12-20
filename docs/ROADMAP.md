@@ -48,11 +48,21 @@ Reasons are in the [design](superpowers/specs/2026-12-15-skilltree-design.md).
 
 Also see the generated **Next up** line in the [README](../README.md#progress) from `docs/skilltree/skills.json`.
 
-### U7 Recognize being stuck (started, Hermes)
+### U4 Avoid lava, even in combat (open)
+
+**Problem:** Death 2 in run 1, all eyes of ender lost. `U4.1` (T1) escape route never runs along lava;
+`U4.2` (T2) fight on an island in a lava lake without falling; `U4.3` (T2) mine a block next to lava:
+seal the hole immediately, no damage.
+
+### U7 Recognize being stuck (done in tests)
 
 **Problem:** Runs 2, 9 and 10 stood still until the run ended (run 10: standstill after 63 min).
-`U7.1` (T1) is green: `decide/Stuck.java` decides when the run counts as stuck (60 s without progress) and whether
-to try another path first, then another goal. `U7.2` (T2) is still open: start walled in and get out.
+
+**Done:** `U7.1` (T1) is green: `decide/Stuck.java` decides when the run counts as stuck (60 s without progress)
+and whether to try another path first, then another goal. `U7.2` (T2) is green: `StuckChain` watches position
+and inventory; after 60 s without progress it interrupts the stuck task and `BreakOutTask` breaks feet- and
+head-high blocks toward open air and walks out, the second time trying another direction (lab scene
+"Eingemauert", 8 of 8, 2026-12-20). Real-game proof still open.
 
 ### B14 Light up the area (done in tests)
 

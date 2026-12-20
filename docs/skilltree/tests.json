@@ -484,5 +484,11 @@
     "of": 8,
     "date": "2026-12-19",
     "note": "body/lab, scenarios: Brauen"
+  },
+  "U7.2": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-20",
+    "note": "body/lab, scenarios: Eingemauert"
   }
 }
