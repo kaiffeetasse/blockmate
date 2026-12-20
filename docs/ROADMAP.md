@@ -48,10 +48,16 @@ Reasons are in the [design](superpowers/specs/2026-12-15-skilltree-design.md).
 
 Also see the generated **Next up** line in the [README](../README.md#progress) from `docs/skilltree/skills.json`.
 
-### B14 Light up the area (in progress, Hermes)
+### U7 Recognize being stuck (started, Hermes)
 
-`B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is still open: find dark spots and
-light them.
+**Problem:** Runs 2, 9 and 10 stood still until the run ended (run 10: standstill after 63 min).
+`U7.1` (T1) is green: `decide/Stuck.java` decides when the run counts as stuck (60 s without progress) and whether
+to try another path first, then another goal. `U7.2` (T2) is still open: start walled in and get out.
+
+### B14 Light up the area (done in tests)
+
+`B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light
+them (8 of 8, 2026-12-19). Real-game proof still open.
 
 ### U2 Get to safety at low health (done in tests)
 

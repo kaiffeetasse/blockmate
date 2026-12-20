@@ -1,4 +1,10 @@
 {
+  "U7.1": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-20",
+    "note": "body, StuckTest, no progress for 60 s: other path first, then other goal"
+  },
   "U1.1": {
     "passed": 1,
     "of": 1,

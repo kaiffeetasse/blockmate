@@ -1,0 +1,40 @@
+package gg.kai.body.decide;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** U7.1: kein Fortschritt fuer 60 Sekunden: erst ein anderer Weg, dann ein anderes Ziel. */
+class StuckTest {
+    @Test
+    @DisplayName("bewegt oder aendert er sich, ist er nicht steckengeblieben")
+    void progress() {
+        assertTrue(Stuck.progress(1.0, 0), "einen Block weiter");
+        assertTrue(Stuck.progress(0.0, 1), "einen Block oder ein Item geaendert");
+        assertFalse(Stuck.progress(0.4, 0), "nur ein bisschen gewackelt");
+    }
+
+    @Test
+    @DisplayName("unter 60 Sekunden ohne Fortschritt: weiter wie bisher")
+    void keepsGoing() {
+        assertFalse(Stuck.stuck(59_999L));
+        assertEquals(Stuck.KEEP, Stuck.next(59_999L, 3));
+    }
+
+    @Test
+    @DisplayName("60 Sekunden ohne Fortschritt: erst einen anderen Weg versuchen")
+    void otherPathFirst() {
+        assertTrue(Stuck.stuck(60_000L));
+        assertEquals(Stuck.OTHER_PATH, Stuck.next(60_000L, 0));
+    }
+
+    @Test
+    @DisplayName("auch der andere Weg haengt: anderes Ziel statt wieder derselbe Weg")
+    void otherGoalAfterwards() {
+        assertEquals(Stuck.OTHER_GOAL, Stuck.next(60_000L, 1));
+        assertEquals(Stuck.OTHER_GOAL, Stuck.next(120_000L, 2));
+    }
+}

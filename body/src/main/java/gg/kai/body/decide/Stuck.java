@@ -1,0 +1,35 @@
+package gg.kai.body.decide;
+
+/**
+ * U7.1: Steckenbleiben erkennen. Wer 60 Sekunden lang weder einen Block weiterkommt noch einen Block oder ein
+ * Item veraendert, haengt fest. Dann erst denselben Auftrag auf einem anderen Weg versuchen, beim zweiten Mal
+ * mit einem anderen Ziel.
+ */
+public final class Stuck {
+    /** So lange ohne jeden Fortschritt, dann gilt der Lauf als haengend. */
+    public static final long LIMIT_MS = 60_000L;
+
+    /** Was er jetzt tun soll. */
+    public static final int KEEP = 0;
+    public static final int OTHER_PATH = 1;
+    public static final int OTHER_GOAL = 2;
+
+    private Stuck() {}
+
+    /** Fortschritt ist mindestens ein Block Abstand vom letzten Fortschrittspunkt oder eine Aenderung. */
+    public static boolean progress(double distance, int changes) {
+        return distance >= 1.0 || changes > 0;
+    }
+
+    public static boolean stuck(long millisWithoutProgress) {
+        return millisWithoutProgress >= LIMIT_MS;
+    }
+
+    /** 0 weiter, 1 anderer Weg (erstes Haengen), 2 anderes Ziel (ab dem zweiten Haengen). */
+    public static int next(long millisWithoutProgress, int failedAttempts) {
+        if (!stuck(millisWithoutProgress)) {
+            return KEEP;
+        }
+        return failedAttempts <= 0 ? OTHER_PATH : OTHER_GOAL;
+    }
+}

@@ -55,7 +55,7 @@ Why: Run 1: 14 eyes of ender lost in lava
 
 Why: Run 2: 10 minutes of standing still at 5 health
 
-- ⬜ `U7.1` T1 no progress for 60 seconds: different path, different goal
+- ✅ `U7.1` T1 no progress for 60 seconds: different path, different goal (1 of 1, 2026-12-20)
 - ⬜ `U7.2` T2 start walled in and get out
 
 ### U8 Have enough food with you
