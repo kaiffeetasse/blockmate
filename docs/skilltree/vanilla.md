@@ -63,7 +63,7 @@ Points: **5.8 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **3.8 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **4.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -295,3 +295,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-7 | 2026-12-17 | 1.21.1, body e0a99af | E1, E2, E3, E4, E5, E6, E7, E8, E9, E10 | none | yes | dragon defeated after 71 min |
 | run-8 | 2026-12-18 | 1.21.1, body 7e161e6 | E1, E2, E3, E4, E5 | none | yes | stuck after 31 min |
 | run-9 | 2026-12-19 | 1.21.1, body c48f6c6 | E1, E2 | none | yes | standstill after 27 min |
+| run-10 | 2026-12-20 | 1.21.1, body baba123 | E1, E2, E3, E4, E5, E6 | was slain by Zombified Piglin | yes | standstill after 63 min |
