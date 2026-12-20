@@ -531,6 +531,13 @@ public final class Api {
             boatMap.put("pos", List.of(boatPos.getX(), boatPos.getY(), boatPos.getZ()));
         }
         state.put("boot", boatMap);
+        Map<String, Object> horseMap = null;
+        net.minecraft.util.math.BlockPos horsePos = gg.kai.body.HorseLog.pos(); // B2.7
+        if (horsePos != null) {
+            horseMap = new LinkedHashMap<>();
+            horseMap.put("pos", List.of(horsePos.getX(), horsePos.getY(), horsePos.getZ()));
+        }
+        state.put("pferd", horseMap);
         state.put("zeit", (int) (mod.getWorld().getTimeOfDay() % 24000)); // B21.3: Tageszeit
         List<String> online = new ArrayList<>();
         if (MinecraftClient.getInstance().getNetworkHandler() != null) {

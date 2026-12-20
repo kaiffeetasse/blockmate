@@ -502,5 +502,11 @@
     "of": 8,
     "date": "2026-12-20",
     "note": "body/lab, scenarios: Boot"
+  },
+  "B2.7": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-20",
+    "note": "body/lab, scenarios: Pferd"
   }
 }

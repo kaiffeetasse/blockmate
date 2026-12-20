@@ -17,7 +17,7 @@ A line here is **not** a skilltree checkmark. Those come only from `lab.py` with
 ## In one minute
 
 **Works:** talking about himself, gathering, crafting, smelting (also with wood as fuel), eating on request, sleeping, wearing and taking off equipment, placing blocks, lighting up an area with torches, planting saplings, milking cows, walking to animals, jumping, killing requested mobs, answering time and who is online, bringing, chests (put in, take out), following, waiting,
-protecting, going to coordinates and remembered places, exploring the area, finding a nearby village, breeding cows, feeding chickens, taming wolves, going fishing, trading with villagers, enchanting a tool at a table, brewing a healing potion, repairing tools at an anvil, getting into a boat, the Nether, nether portals, doors and levers, houses from a description, stop / again / "make it 4".
+protecting, going to coordinates and remembered places, exploring the area, finding a nearby village, breeding cows, feeding chickens, taming wolves, going fishing, trading with villagers, enchanting a tool at a table, brewing a healing potion, repairing tools at an anvil, getting into a boat, riding a horse, the Nether, nether portals, doors and levers, houses from a description, stop / again / "make it 4".
 
 **Does not work:** everything where he should *use* something instead of *getting* it. Also missing: fields, animals, digging and filling, simple walls and bridges,
 doors and levers, riding, trading, enchanting, brewing.
@@ -31,7 +31,6 @@ That is good news for you: for many of these the body already has the task, it o
 
 | What the player says | Ids | In the body? | Where to start | Size | Skilltree |
 |---|---|---|---|---|---|
-| "ride the horse" | `go-horse` | no | path finding (Baritone) does not know mounts, so only getting on and off at first | L | new |
 | "beat the ender dragon" | `late-dragon` | yes: command `gamer` | deliberately not allowed from chat. It runs for hours, see `body/lab/run.py` | - | E10 |
 
 ## How a sentence becomes an action
@@ -315,7 +314,7 @@ Measured on 2026-12-20 in the real game (Minecraft 1.21.1), 128 wishes: 127 ✅ 
 | "jump" | ✅ works | rules | yes | jumped 1x; reply | `go-jump` |
 | "go to the cow" | ✅ works | rules | yes | bot at -7 8 | `go-animal` |
 | "get in the boat" | ✅ works | rules | yes | riding boat; reply | `go-boat` |
-| "ride the horse" | ✅ works | - | no | reply | `go-horse` |
+| "ride the horse" | ✅ works | rules | yes | riding horse; reply | `go-horse` |
 | "find a village" | ✅ works | rules | yes | bot at 14 8; reply | `go-village` |
 | "explore the area" | ✅ works | rules | yes | bot moved 20 blocks; reply | `go-explore` |
 | "go to the nether" | ✅ works | rules | yes | in the_nether | `go-nether` |

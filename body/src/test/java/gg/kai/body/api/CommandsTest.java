@@ -44,6 +44,11 @@ class CommandsTest {
     }
 
     @Test
+    void ridesAHorse() {
+        assertTrue(Commands.allowed("horse")); // B2.7
+    }
+
+    @Test
     void getsIntoABoat() {
         assertTrue(Commands.allowed("boat")); // B2.6
     }

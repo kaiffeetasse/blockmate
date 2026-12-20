@@ -1997,19 +1997,22 @@
  },
  "go-horse": {
   "verdict": "works",
-  "rules": false,
-  "rules_de": false,
-  "by": "-",
-  "plan": [],
+  "rules": true,
+  "rules_de": true,
+  "by": "rules",
+  "plan": [
+   "ride the horse"
+  ],
   "said": [
-   "I can't ride a horse yet—riding isn't one of my available actions."
+   "I am riding the horse."
   ],
   "why": [],
   "measured": [
+   "riding horse",
    "reply"
   ],
-  "seconds": 6,
-  "date": "2026-12-19"
+  "seconds": 5,
+  "date": "2026-12-20"
  },
  "go-village": {
   "verdict": "works",

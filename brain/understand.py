@@ -167,6 +167,7 @@ REPARIEREN = re.compile(r"reparier(?:e)? (?:mein(?:e|en)? |das |die |den )?"
                         r"(?P<was>spitzhacke|axt|schaufel|schwert|hacke|helm|brustplatte|brustpanzer|hose|beinschutz|stiefel)")
 BOOT = re.compile(r"(?:get|step|hop) (?:in|into) (?:the |that |a )?boat|board (?:the |a )?boat|"
                   r"steig(?:e)? (?:ins|in das|in dem) boot")
+PFERD = re.compile(r"(?:ride|mount) (?:the |a |that )?horse|reit(?:e)? (?:auf dem |das |den )?pferd")
 MELKEN = re.compile(r"(?:milk|milch|melk|melke) (?:die |eine |den )?(?:kuh|kühe|kuehe|cow|cows)")
 ZU_TIER = re.compile(r"(?:geh|gehe|lauf|laufe|reise|renn) (?:zu|zum|zur|nach) "
                      r"(?:dem |der |den |die |das )?(?P<was>[a-zäöüß]+)")
@@ -511,6 +512,8 @@ def _en_clause(s: str) -> str:
         s = "geh angeln"
     elif re.fullmatch(r"(?:trade|barter) with (?:the |a |that )?villager", s):
         s = "handel mit dem dorfbewohner"
+    elif re.fullmatch(r"(?:ride|mount) (?:the |a |that )?horse", s):
+        s = "reite auf dem pferd"
     elif re.fullmatch(r"(?:get|step|hop) (?:in|into) (?:the |that |a )?boat|board (?:the |a )?boat", s):
         s = "steig ins boot"
     elif re.fullmatch(r"(?:brew|make|prepare) (?:a |an )?healing potion", s):
@@ -589,7 +592,7 @@ def _english_to_german(s: str) -> str:
 
 @dataclass
 class Etappe:
-    art: str  # holen, bringen, gehen, kommen, folgen, warten, schuetzen, essen, bauen, truhe, pflanzen, ablegen, schlafen, anziehen, ausziehen, halten, platzieren, toeten, hintier, springen, truhe_lesen, truhe_sortieren, ernten, saen, loch, wegraeumen, fuellen, mauer, bruecke, portal, benutzen, dorf, erkunden, zuechten, fuettern, zahmen, angeln, handeln, verzaubern, brauen, reparieren, boot
+    art: str  # holen, bringen, gehen, kommen, folgen, warten, schuetzen, essen, bauen, truhe, pflanzen, ablegen, schlafen, anziehen, ausziehen, halten, platzieren, toeten, hintier, springen, truhe_lesen, truhe_sortieren, ernten, saen, loch, wegraeumen, fuellen, mauer, bruecke, portal, benutzen, dorf, erkunden, zuechten, fuettern, zahmen, angeln, handeln, verzaubern, brauen, reparieren, boot, pferd
     was: str = ""
     anzahl: int = 0
     ziel: str | list[int] | None = None
@@ -662,6 +665,8 @@ class Etappe:
             return f"repair {self.was}"
         if self.art == "boot":
             return "get in the boat"
+        if self.art == "pferd":
+            return "ride the horse"
         if self.art == "licht":
             return "light up the area"
         was = f"{self.anzahl} {wort(self.was)}"
@@ -1051,6 +1056,8 @@ def verstehe(satz: str, spieler: str, katalog: dict[str, list[str]], bekannte: I
         return Verstanden("auftrag", [Etappe("brauen", was="healing_potion", anzahl=1)])
     if BOOT.fullmatch(kurz):
         return Verstanden("auftrag", [Etappe("boot", anzahl=1)])
+    if PFERD.fullmatch(kurz):
+        return Verstanden("auftrag", [Etappe("pferd", anzahl=1)])
     if treffer := REPARIEREN.fullmatch(kurz):
         endung = "_" + VERZAUBERN_ENDUNG[treffer["was"]]
         ding = next((name for name, zahl in (inventar or {}).items() if zahl > 0 and name.endswith(endung)), "")

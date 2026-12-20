@@ -36,6 +36,7 @@ class Attrappe:
         self.gebraut = None
         self.repariert = None
         self.boot = None
+        self.pferd = None
         self.truhe_, self.truhe_frei, self.freigaben = [31, 64, 1], False, []
         self.ablage, self.abgelegt = None, 0
 
@@ -56,6 +57,7 @@ class Attrappe:
                 "dorf": self.dorf, "erkundet": self.erkundet, "tierarbeit": self.tierarbeit,
                 "geangelt": self.geangelt, "gehandelt": self.gehandelt, "verzaubert": self.verzaubert,
                 "gebraut": self.gebraut, "repariert": self.repariert, "boot": self.boot,
+                "pferd": self.pferd,
                 "inventar": dict(self.inventar), "spieler": dict(self.spieler), "kette": ["Sammelt Holz"],
                 "ablage": self.ablage, "abgelegt": self.abgelegt}
 
@@ -824,6 +826,22 @@ class Boot(Fall):
         self.weiter(boot={"pos": [5, 64, 5]})
         self.assertEqual("fertig", self.letzter["status"])
         self.assertIn("in the boat", self.k.gesagt[-1][1])
+
+
+class Pferd(Fall):
+    """B2.7: Reiten zaehlt erst, wenn der Koerper wirklich auf dem Pferd sitzt."""
+
+    def test_horse_needs_measured_horse(self):
+        self.sagt("ride the horse")
+        self.weiter()
+        self.assertEqual(["horse"], self.k.befehle)
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter()
+        self.assertEqual("laeuft", self.letzter["status"])
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter(pferd={"pos": [5, 64, 5]})
+        self.assertEqual("fertig", self.letzter["status"])
+        self.assertIn("riding the horse", self.k.gesagt[-1][1])
 
 
 class Wege(Fall):

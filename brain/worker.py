@@ -1176,6 +1176,10 @@ class Arbeiter:
             info, koerper = self.zustand.get("boot") or {}, self.zustand["auftrag"]
             return None, (bool(info.get("pos"))
                           and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
+        if art == "pferd":
+            info, koerper = self.zustand.get("pferd") or {}, self.zustand["auftrag"]
+            return None, (bool(info.get("pos"))
+                          and koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig")
         if art == "licht":
             koerper = self.zustand["auftrag"]
             return None, koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig"
@@ -1274,6 +1278,7 @@ class Arbeiter:
                   "brauen": lambda: f"brew {etappe['was']}",
                   "reparieren": lambda: f"repair {etappe['was']}",
                   "boot": lambda: "boat",
+                  "pferd": lambda: "horse",
                   "licht": lambda: f"light {int(etappe['anzahl'] or 16)}",
                   "truhe": lambda: " ".join(["take", *map(str, etappe["ziel"]), was,
                                              str(etappe["basis"] + etappe["anzahl"])])}[art]()
@@ -1343,6 +1348,8 @@ class Arbeiter:
             text = f"Repaired the {ding}."
         elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "boot":
             text = "I am in the boat."
+        elif status == "fertig" and len(auftrag["etappen"]) == 1 and auftrag["etappen"][0].get("art") == "pferd":
+            text = "I am riding the horse."
         else:
             text = f"Completed: {auftrag['text']}" if status == "fertig" else f"Failed: {grund}"
         self._sag(text, auftrag["von"], auftrag["weg"])
