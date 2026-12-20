@@ -100,6 +100,12 @@ public class FoodChain extends SingleTaskChain {
     public float getPriority() {
         AltoClef mod = AltoClef.getInstance();
 
+        // U2.2: Vor jedem Abbruch zaehlen. Sonst glaubt er waehrend der ganzen Verteidigung, er haette kein Essen.
+        Pair<Integer, Optional<Item>> calculation = calculateFood(mod);
+        int cachedFoodScore = calculation.getLeft();
+        cachedPerfectFood = calculation.getRight();
+        hasFood = cachedFoodScore > 0;
+
         if (WorldHelper.isInNetherPortal()) {
             stopEat();
             return Float.NEGATIVE_INFINITY;
@@ -145,10 +151,6 @@ public class FoodChain extends SingleTaskChain {
             stopEat();
             return Float.NEGATIVE_INFINITY;
         }
-        Pair<Integer, Optional<Item>> calculation = calculateFood(mod);
-        int cachedFoodScore = calculation.getLeft();
-        cachedPerfectFood = calculation.getRight();
-        hasFood = cachedFoodScore > 0;
         // If we requested a fillup but we're full, stop.
         if (requestFillup && mod.getPlayer().getHungerManager().getFoodLevel() >= 20) {
             requestFillup = false;

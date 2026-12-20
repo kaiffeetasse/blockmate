@@ -170,6 +170,10 @@ public class RetreatTask extends Task {
                 yield null;
             }
             case OUT -> {
+                if (Retreat.startOver(mod.getPlayer().getHealth(), mod.getEntityTracker().getHostiles().size())) {
+                    finished = true;
+                    yield null;
+                }
                 for (BlockPos pos : wall) {
                     BlockState state = mod.getWorld().getBlockState(pos);
                     if (!state.isAir() && state.isSolidBlock(mod.getWorld(), pos)) {
@@ -194,14 +198,17 @@ public class RetreatTask extends Task {
         return finished;
     }
 
-    /** Hinter der Mauer: jetzt darf er in Ruhe essen und heilen. */
+    /**
+     * Hinter der Mauer: jetzt darf er in Ruhe essen und heilen. Auch beim Abbauen: das wartet, bis er satt ist,
+     * und das Essen wuerde sonst auf das Ende des Rueckzugs warten.
+     */
     public boolean isWalled() {
-        return phase == Phase.HEAL;
+        return phase == Phase.HEAL || phase == Phase.OUT;
     }
 
     @Override
     protected boolean isEqual(Task other) {
-        return other instanceof RetreatTask;
+        return this == other; // sonst behaelt die Verteidigung den alten, fertigen Rueckzug und der neue laeuft nie
     }
 
     @Override

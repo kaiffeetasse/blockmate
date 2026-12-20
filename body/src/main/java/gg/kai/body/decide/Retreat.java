@@ -40,4 +40,12 @@ public final class Retreat {
         if (health <= 6 && fleeingMs >= 2_000L) return true;
         return fleeingMs >= FLEE_MS;                   // Flucht bringt keinen Abstand
     }
+
+    /**
+     * U2.2: Geheilt baut er die Mauer ab. Trifft ihn dabei wieder jemand, ist dieser Rueckzug vorbei und er entscheidet
+     * neu (essen oder wieder weg). Sonst graebt er weiter, bis er tot ist, trotz Essen im Inventar.
+     */
+    public static boolean startOver(float health, int enemies) {
+        return enemies > 0 && health <= LOW;
+    }
 }

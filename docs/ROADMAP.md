@@ -116,7 +116,7 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 
 - **Daily lab run:** it was cancelled at its 2.5 hour limit on 19. and 20.12.2026 because it always played everything. Since
   20.12.2026 it only plays the tests concerned by the last day (`lab.py changed`). The full suite (about 3 hours estimated)
-  only runs on demand and has not been complete since then. `U1.2` was flaky there once: 5 of 6, then 16 of 16.
+  only runs on demand and has not been complete since then.
 - **What an ordinary player asks for** was played through once in the real game, 128 wishes. What works, what does not and
   where to start is in [CAPABILITIES.md](CAPABILITIES.md). Good place to pick the next small task.
 - **Delivery to someone out of sight** (B20.3): the items go into a chest, a known one within 48 blocks or a new one, and the
@@ -165,6 +165,6 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   island.
 - **Hits through walls:** While climbing, the bot hits crystals through obsidian and iron bars. A human cannot do that.
 - **Eating under fire, rare death** (U1.2, "2 archers"): died once on 16.12., then 30 of 30; with the state before
-  also 30 of 30. Cause unknown.
+  also 30 of 30. Cause unknown. The deaths on 20.12. ("1 archer") were a different bug in the retreat, which is fixed.
 - **X-Ray:** The bot finds ores through walls. Runs are marked; it will be switched off after the first dragon.
 - **Little data:** The bar is based on a handful of runs. Every night run makes it more reliable.

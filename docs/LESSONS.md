@@ -27,6 +27,7 @@ The old state is saved as a tag, see [below](#where-the-old-code-lives).
 | **Count setup failures separately** | "Server was gone" is not a failure of the bot |
 | **Put `ok` last in a result** | `{"ok": ..., **still}`: `still` had its own `ok` and overwrote it. B12.2 "nein" stayed green with both answers missing |
 | **Drop, then look again** | "Give me everything": the bot threw its food down, noticed it had no provisions and picked it up again. It still reported "Completed" |
+| **"Flaky" can be a real bug** | `U1.2` died rarely and was green on the repeat. Only the second run was ever hit: the retreat from the first one was still running. Log the state, do not just repeat |
 | **Never let an agent phrase times and evidence** | An agent invented times and a commit. Both come from command output |
 
 ## Playing
@@ -37,6 +38,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 |---|---|
 | Lava and water flow into every freshly dug cell, including your own. Seal open sides immediately. This cost several full inventories | `U4.3` |
 | A place to stand needs solid ground. "Air" above lava is not | `U4.1` |
+| A retreat blocked eating: food was not recounted while defending, and he kept tearing down his wall at 1 health. And every second retreat never started, because both tasks counted as equal | `U2.2` |
 | The bot cannot get out of water with a steep bank on its own. Break or pile up bank blocks | `U11.4` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |

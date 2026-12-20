@@ -45,4 +45,12 @@ class RetreatTest {
         assertFalse(Retreat.wallNow(8f, 12.0, 2_000L), "noch ok, erst kurz");
         assertFalse(Retreat.wallNow(9f, 20.0, 20_000L), "lange weg, Gegner weit");
     }
+
+    @Test
+    @DisplayName("beim Herauskommen wieder verletzt: neu entscheiden statt weiter die Mauer abbauen")
+    void hurtWhileLeaving() {
+        assertTrue(Retreat.startOver(7f, 1), "U1.2: Schuetze trifft ihn beim Abbauen");
+        assertFalse(Retreat.startOver(7f, 0), "kein Gegner, in Ruhe heraus");
+        assertFalse(Retreat.startOver(12f, 1), "noch gesund genug");
+    }
 }

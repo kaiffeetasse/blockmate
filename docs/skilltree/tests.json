@@ -14,7 +14,7 @@
   "U1.2": {
     "passed": 16,
     "of": 16,
-    "date": "2026-12-16",
+    "date": "2026-12-20",
     "note": "body/lab, scenarios: 1 archer, 2 archers"
   },
   "B21.1": {
@@ -474,10 +474,10 @@
     "note": "body, RetreatTest, health, enemies and food"
   },
   "U2.2": {
-    "passed": 8,
-    "of": 8,
+    "passed": 16,
+    "of": 16,
     "date": "2026-12-20",
-    "note": "body/lab, scenarios: Rueckzug und heilen"
+    "note": "body/lab, scenarios: Rueckzug und heilen, beim Herauskommen getroffen"
   },
   "M8.4": {
     "passed": 8,
