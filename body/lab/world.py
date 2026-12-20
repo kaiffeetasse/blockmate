@@ -164,7 +164,9 @@ class Lab:
             if self.flat:
                 self.rc("gamerule doMobSpawning false", "gamerule doDaylightCycle false",
                         "gamerule keepInventory true", "setworldspawn 0 -60 0")
-            self._start({**commands["client"], "command": headless(commands["client"]["command"])}, self.client_log,
+            # The build sets the join address; with BLOCKMATE_LAB_PORT the client must join this server, not the other run's.
+            client = [re.sub(r"^127\.0\.0\.1:\d+$", f"127.0.0.1:{PORT}", arg) for arg in commands["client"]["command"]]
+            self._start({**commands["client"], "command": headless(client)}, self.client_log,
                         {"BODY_API_PORT": str(API_PORT), "BODY_API_TOKEN": self.api_token})
             self.wait(lambda: "[lab] Befehl @idle" in self.client_log.read_text(errors="replace"), 300,
                       "Client kommt nicht ins Spiel")
