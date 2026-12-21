@@ -61,6 +61,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.3` T2 walled in on a bridge: break out only onto solid ground (8 of 8, 2026-12-21)
 - ✅ `U7.4` T1 the search goal follows the bot: new origin when far away or after a failed try (1 of 1, 2026-12-21)
 - ✅ `U7.5` T2 stuck in a one-block-wide crevice: dig out towards the air (8 of 8, 2026-12-21)
+- ✅ `U7.6` T1 after a failed break-out: short wait, then another direction (1 of 1, 2026-12-21)
 
 ### U8 Have enough food with you
 
@@ -99,7 +100,7 @@ Why: Run 2: 8 damage from lava and falls in the End
 
 Why: after death in run 2 only stone tools were left
 
-- ⬜ `U12.1` T1 replace when less than 10 % durability remains
+- ✅ `U12.1` T1 replace when less than 10 % durability remains (1 of 1, 2026-12-21)
 - ⬜ `U12.2` T2 always wear the best armor
 - ⬜ `U12.3` T1 calculate tool needs before digging
 - ✅ `U12.4` T2 keep playing with a second identical armor piece in the inventory (16 of 16, 2026-12-16)

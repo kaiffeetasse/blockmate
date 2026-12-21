@@ -1187,9 +1187,35 @@ public class BeatMinecraftTask extends Task {
         }
     }
 
+    /** U12.1: traegt er eine Diamanthacke unter 10 % Haltbarkeit? */
+    private static boolean wornPickaxe(AltoClef mod) {
+        PlayerInventory inv = mod.getPlayer().getInventory();
+        for (int i = 0; i < inv.size(); i++) {
+            ItemStack stack = inv.getStack(i);
+            if (stack.getItem().equals(Items.DIAMOND_PICKAXE)
+                    && gg.kai.body.decide.ToolWear.wornOut(stack.getDamage(), stack.getMaxDamage())) return true;
+        }
+        return false;
+    }
+
+    /** U12.1: Planken jeder Sorte, inklusive der Nether-Bretter. */
+    private static int plankCount(ItemStorageTracker storage) {
+        int total = storage.getItemCount(ItemHelper.PLANKS);
+        return total + storage.getItemCount(Items.CRIMSON_PLANKS, Items.WARPED_PLANKS);
+    }
+
     @Override
     protected Task onTick() {
         ItemStorageTracker itemStorage = mod.getItemStorage();
+
+        // U12.1: Ersatzhacke bauen, solange die alte noch steht und das Material schon beisammen liegt.
+        if (itemStorage.getItemCount(Items.DIAMOND_PICKAXE) < 2 && wornPickaxe(mod)
+                && gg.kai.body.decide.ToolWear.replaceNow(true, itemStorage.getItemCount(Items.DIAMOND),
+                itemStorage.getItemCount(Items.STICK), plankCount(itemStorage),
+                itemStorage.hasItem(Items.CRAFTING_TABLE))) {
+            setDebugState("Pickaxe is nearly worn out: making a spare first");
+            return TaskCatalogue.getItemTask(Items.DIAMOND_PICKAXE, 2);
+        }
 
         double blockPlacementPenalty = 10;
         if (StorageHelper.getNumberOfThrowawayBlocks(mod) > 128) {

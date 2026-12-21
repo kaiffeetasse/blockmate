@@ -81,8 +81,11 @@ public class StuckChain extends SingleTaskChain {
             setTask(null);
             Vec3d pos = player.getPos();
             String print = inventoryPrint(player);
-            if (progressed(pos, print)) attempts = 0;
+            boolean moved = progressed(pos, print);
+            if (moved) attempts = 0;
             anchor(pos, print, now);
+            // U7.6: nichts geschafft -> nach kurzer Frist mit anderem Ziel weiter, nicht wieder die volle Frist.
+            lastProgressMs = now - (Stuck.LIMIT_MS - Stuck.waitAfterAttempt(moved));
         }
 
         UserTaskChain user = mod.getUserTaskChain();

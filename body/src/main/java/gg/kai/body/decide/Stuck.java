@@ -9,6 +9,9 @@ public final class Stuck {
     /** So lange ohne jeden Fortschritt, dann gilt der Lauf als haengend. */
     public static final long LIMIT_MS = 60_000L;
 
+    /** U7.6: Wartezeit bis zum naechsten Versuch, wenn ein Ausbruchsversuch nichts gebracht hat. */
+    public static final long RETRY_MS = 5_000L;
+
     /** Was er jetzt tun soll. */
     public static final int KEEP = 0;
     public static final int OTHER_PATH = 1;
@@ -23,6 +26,15 @@ public final class Stuck {
 
     public static boolean stuck(long millisWithoutProgress) {
         return millisWithoutProgress >= LIMIT_MS;
+    }
+
+    /**
+     * U7.6: Wie lange nach dem Ende eines Ausbruchsversuchs gewartet wird. Mit Fortschritt die normale
+     * Frist von vorn; ohne Fortschritt nur kurz, dann geht es mit anderem Ziel weiter (Run 15: nach dem
+     * ersten Versuch kam 11 Minuten lang kein zweiter).
+     */
+    public static long waitAfterAttempt(boolean progressed) {
+        return progressed ? LIMIT_MS : RETRY_MS;
     }
 
     /** 0 weiter, 1 anderer Weg (erstes Haengen), 2 anderes Ziel (ab dem zweiten Haengen). */
