@@ -73,7 +73,7 @@ Points: **6.6 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **3.6 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **4.6 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E7.1` T2 get pearls from endermen
 - ⬜ `E7.2` T2 trade pearls with piglins for gold
@@ -300,3 +300,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-12 | 2026-12-21 | 1.21.1, body cd4b1d9 | E1, E2, E3, E4, E5, E6, E7, E8, E9 | none | yes | standstill after 85 min |
 | run-13 | 2026-12-21 | 1.21.1, body 73608d8 | E1, E2, E3, E4, E5 | was slain by Wither Skeleton; was slain by Hoglin | yes | standstill after 60 min |
 | run-14 | 2026-12-21 | 1.21.1, body e84fc73 | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 77 min |
+| run-15 | 2026-12-21 | 1.21.1, body c88e9ca | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 95 min |
