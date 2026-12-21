@@ -298,3 +298,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-10 | 2026-12-20 | 1.21.1, body baba123 | E1, E2, E3, E4, E5, E6 | was slain by Zombified Piglin | yes | standstill after 63 min |
 | run-11 | 2026-12-20 | 1.21.1, body a2920e3 | E1, E2, E3, E4, E5, E6 | fell from a high place; tried to swim in lava | yes | standstill after 51 min |
 | run-12 | 2026-12-21 | 1.21.1, body cd4b1d9 | E1, E2, E3, E4, E5, E6, E7, E8, E9 | none | yes | standstill after 85 min |
+| run-13 | 2026-12-21 | 1.21.1, body 73608d8 | E1, E2, E3, E4, E5 | was slain by Wither Skeleton; was slain by Hoglin | yes | standstill after 60 min |
