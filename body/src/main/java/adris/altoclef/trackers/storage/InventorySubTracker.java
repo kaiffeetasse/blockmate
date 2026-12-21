@@ -19,6 +19,8 @@ import net.minecraft.screen.ScreenHandler;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.List;
 
 /**
@@ -26,10 +28,13 @@ import java.util.List;
  */
 public class InventorySubTracker extends Tracker {
 
-    private final HashMap<Item, List<Slot>> itemToSlotPlayer = new HashMap<>();
-    private final HashMap<Item, List<Slot>> itemToSlotContainer = new HashMap<>();
-    private final HashMap<Item, Integer> itemCountsPlayer = new HashMap<>();
-    private final HashMap<Item, Integer> itemCountsContainer = new HashMap<>();
+    // ConcurrentHashMap + synchronized: baritone rechnet in eigenen Threads und fragt ueber shouldSaveStack
+    // hier nach (Absturz in run-15: NullPointerException in registerItem, nachdem ein anderer Thread
+    // updateState zwischen containsKey und get geleert hatte).
+    private final ConcurrentHashMap<Item, List<Slot>> itemToSlotPlayer = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Item, List<Slot>> itemToSlotContainer = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Item, Integer> itemCountsPlayer = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Item, Integer> itemCountsContainer = new ConcurrentHashMap<>();
 
     private ScreenHandler _prevScreenHandler;
 
@@ -56,7 +61,7 @@ public class InventorySubTracker extends Tracker {
         return false;
     }
 
-    public int getItemCount(boolean playerInventory, boolean containerInventory, Item... items) {
+    public synchronized int getItemCount(boolean playerInventory, boolean containerInventory, Item... items) {
         ensureUpdated();
         int result = 0;
         ItemStack cursorStack = StorageHelper.getItemStackInCursorSlot();
@@ -71,7 +76,7 @@ public class InventorySubTracker extends Tracker {
         return result;
     }
 
-    public boolean hasItem(boolean playerInventoryOnly, Item... items) {
+    public synchronized boolean hasItem(boolean playerInventoryOnly, Item... items) {
         ensureUpdated();
         ItemStack cursorStack = StorageHelper.getItemStackInCursorSlot();
         for (Item item : items) {
@@ -85,7 +90,7 @@ public class InventorySubTracker extends Tracker {
         return false;
     }
 
-    public List<Slot> getSlotsWithItems(boolean playerInventory, boolean containerInventory, Item... items) {
+    public synchronized List<Slot> getSlotsWithItems(boolean playerInventory, boolean containerInventory, Item... items) {
         ensureUpdated();
         List<Slot> result = new ArrayList<>();
         ItemStack cursorStack = StorageHelper.getItemStackInCursorSlot();
@@ -100,7 +105,7 @@ public class InventorySubTracker extends Tracker {
         return result;
     }
 
-    public List<ItemStack> getInventoryStacks(boolean includeCursor) {
+    public synchronized List<ItemStack> getInventoryStacks(boolean includeCursor) {
         ClientPlayerEntity player = MinecraftClient.getInstance().player;
         if (player == null || player.getInventory() == null)
             return Collections.emptyList();
@@ -116,7 +121,7 @@ public class InventorySubTracker extends Tracker {
         return result;
     }
 
-    private List<Slot> getSlotsThatCanFit(HashMap<Item, List<Slot>> list, ItemStack item, boolean acceptPartial) {
+    private List<Slot> getSlotsThatCanFit(Map<Item, List<Slot>> list, ItemStack item, boolean acceptPartial) {
         List<Slot> result = new ArrayList<>();
         // First add fillable slots
         for (Slot toCheckStackable : list.getOrDefault(item.getItem(), Collections.emptyList())) {
@@ -149,7 +154,7 @@ public class InventorySubTracker extends Tracker {
         return result;
     }
 
-    public List<Slot> getSlotsThatCanFit(boolean includePlayer, boolean includeContainer, ItemStack item, boolean acceptPartial) {
+    public synchronized List<Slot> getSlotsThatCanFit(boolean includePlayer, boolean includeContainer, ItemStack item, boolean acceptPartial) {
         ensureUpdated();
         final List<Slot> result = new ArrayList<>();
         if (includePlayer)
@@ -159,11 +164,11 @@ public class InventorySubTracker extends Tracker {
         return result;
     }
 
-    public boolean hasEmptySlot(boolean playerInventoryOnly) {
+    public synchronized boolean hasEmptySlot(boolean playerInventoryOnly) {
         return hasItem(playerInventoryOnly, Items.AIR);
     }
 
-    private void registerItem(ItemStack stack, Slot slot, boolean isSlotPlayerInventory) {
+    private synchronized void registerItem(ItemStack stack, Slot slot, boolean isSlotPlayerInventory) {
         Item item = stack.getItem();
         int count = stack.getCount();
         if (stack.isEmpty()) {
@@ -173,21 +178,19 @@ public class InventorySubTracker extends Tracker {
         }
 
         if (isSlotPlayerInventory) {
-            itemCountsPlayer.put(item, itemCountsPlayer.getOrDefault(item, 0) + count);
+            itemCountsPlayer.merge(item, count, Integer::sum);
         } else {
-            itemCountsContainer.put(item, itemCountsContainer.getOrDefault(item, 0) + count);
+            itemCountsContainer.merge(item, count, Integer::sum);
         }
 
         if (slot != null) {
-            HashMap<Item, List<Slot>> toAdd = isSlotPlayerInventory ? itemToSlotPlayer : itemToSlotContainer;
-            if (!toAdd.containsKey(item))
-                toAdd.put(item, new ArrayList<>());
-            toAdd.get(item).add(slot);
+            Map<Item, List<Slot>> toAdd = isSlotPlayerInventory ? itemToSlotPlayer : itemToSlotContainer;
+            toAdd.computeIfAbsent(item, k -> new ArrayList<>()).add(slot);
         }
     }
 
     @Override
-    protected void updateState() {
+    protected synchronized void updateState() {
         _prevScreenHandler = MinecraftClient.getInstance().player != null ? MinecraftClient.getInstance().player.currentScreenHandler : null;
 
         itemToSlotPlayer.clear();
@@ -213,7 +216,7 @@ public class InventorySubTracker extends Tracker {
     }
 
     @Override
-    protected void reset() {
+    protected synchronized void reset() {
         itemToSlotPlayer.clear();
         itemToSlotContainer.clear();
         itemCountsPlayer.clear();
@@ -221,7 +224,7 @@ public class InventorySubTracker extends Tracker {
     }
 
     @Override
-    protected boolean isDirty() {
+    protected synchronized boolean isDirty() {
         ScreenHandler handler = MinecraftClient.getInstance().player != null ? MinecraftClient.getInstance().player.currentScreenHandler : null;
         return super.isDirty() || handler != _prevScreenHandler;
     }

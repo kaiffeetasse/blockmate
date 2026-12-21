@@ -6,7 +6,7 @@ public abstract class Tracker {
 
     protected AltoClef mod;
     // Needs to update
-    private boolean dirty = true;
+    private volatile boolean dirty = true;
 
     public Tracker(TrackerManager manager) {
         manager.addTracker(this);
