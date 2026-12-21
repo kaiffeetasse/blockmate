@@ -10,9 +10,12 @@ Exit 1: working tree not clean, build or push failed. Exit 2: server or client d
 from __future__ import annotations
 
 import fcntl
+import json
+import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import models
@@ -21,6 +24,10 @@ REPO = Path(__file__).resolve().parent.parent
 LOCK = Path.home() / ".cache/blockmate/run.lock"
 REPORT = REPO / "body/run/full/report.md"
 RESULT = ("README.md", "docs/skilltree")
+DIENST = "blockmate.service"
+BUCH = Path(os.environ.get("BLOCKMATE_BOOK", Path.home() / ".local/share/blockmate/book.json"))
+OFFEN = ("plant", "wartet", "laeuft")
+GEDULD = 60  # Sekunden, die der Dienst zum Beenden braucht
 
 
 class Stop(Exception):
@@ -34,6 +41,33 @@ def run(*command: str, code: int = 1) -> str:
     if done.returncode:
         raise Stop(f"{' '.join(command[:4])} failed:\n{(done.stdout + done.stderr)[-1500:]}", code)
     return done.stdout.strip()
+
+
+def systemctl(*args: str) -> bool:
+    return subprocess.run(["systemctl", "--user", *args], capture_output=True).returncode == 0
+
+
+def offene_auftraege() -> int:
+    try:
+        buch = json.loads(BUCH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    return sum(1 for a in buch.get("auftraege") or [] if a.get("status") in OFFEN)
+
+
+def freigeben() -> bool:
+    """Haelt der Dienst den Lock, ohne einen Auftrag zu haben: anhalten und den Lock selbst nehmen."""
+    if not systemctl("is-active", "--quiet", DIENST) or offene_auftraege():
+        return False
+    systemctl("stop", DIENST)
+    for _ in range(GEDULD):
+        try:
+            with lock():
+                return True
+        except Stop:
+            time.sleep(1)
+    systemctl("start", DIENST)
+    return False
 
 
 def lock():
@@ -98,14 +132,25 @@ def main(argv: list[str]) -> int:
     if argv not in ([], ["--free"]):
         print(__doc__, file=sys.stderr)
         return 2
+    freigegeben = False
     try:
-        with lock():
+        try:
+            sperre = lock()
+        except Stop as error:
+            if error.code != 3 or argv == ["--free"] or not freigeben():
+                raise
+            freigegeben = True
+            sperre = lock()
+        with sperre:
             if argv == ["--free"]:
                 return 0
             print(night())
     except Stop as error:
         print(error, file=sys.stderr)
         return error.code
+    finally:
+        if freigegeben:
+            systemctl("start", DIENST)
     return 0
 
 

@@ -7,7 +7,8 @@ daily coding task at 09:00. The same [working rules](../AGENTS.md) apply to it a
 longer join. Whoever wants the bot to play there uses [`scripts/play.py`](../README.md#join-in).
 
 The `blockmate` service from `~/workspace/blockmate-service` runs the UI and brain continuously
-([continuous operation](OPERATIONS.md)). If the bot is playing at 01:30, the nightly run is skipped.
+([continuous operation](OPERATIONS.md)). If the bot is playing at 01:30 without an open order, the nightly run stops
+the service, plays, and starts the service again. With an open order it is skipped.
 
 ## Nightly run
 

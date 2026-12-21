@@ -39,6 +39,10 @@ class Auftragsbuch:
         for auftrag in self.auftraege:  # die Antwort des Modells kommt nach einem Neustart nicht mehr
             if auftrag["status"] == "plant":
                 auftrag.update(status="abgebrochen", grund="Restarted while planning")
+            if auftrag["status"] not in OFFEN:  # a stopped/failed order from an older version can still show a running stage
+                for etappe in auftrag.get("etappen") or []:
+                    if etappe.get("status") == "laeuft":
+                        etappe["status"] = "gescheitert"
 
     @property
     def selbst(self) -> bool:
@@ -118,6 +122,9 @@ class Auftragsbuch:
             offene = [a for a in self.auftraege if a["status"] in OFFEN and von in (None, a["von"])]
             for auftrag in offene:
                 auftrag.update(status="abgebrochen", grund=grund)
+                for etappe in auftrag.get("etappen") or []:
+                    if etappe.get("status") == "laeuft":  # sonst bleibt die Stufe ewig "laeuft"
+                        etappe["status"] = "gescheitert"
             self.sichern()
             return len(offene)
 

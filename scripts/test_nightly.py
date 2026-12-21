@@ -2,6 +2,8 @@
 """Tests fuer den Nachtrun. Git und Minecraft werden ersetzt."""
 from __future__ import annotations
 
+import fcntl
+import io
 import json
 import shutil
 import subprocess
@@ -75,6 +77,62 @@ class Night(unittest.TestCase):
         with nightly.lock():
             self.assertEqual(nightly.main(["--free"]), 3)
         self.assertEqual(nightly.main(["--free"]), 0)
+
+
+class DienstUebergabe(unittest.TestCase):
+    """Der laufende Dienst spielt nur herum: der Nachtlauf holt sich den Lock und startet ihn danach wieder."""
+
+    def setUp(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.buch = folder / "book.json"
+        self.enterContext(mock.patch.object(nightly, "LOCK", folder / "lock"))
+        self.enterContext(mock.patch.object(nightly, "BUCH", self.buch))
+        self.laeuft = True
+        self.befehle = []
+        self.sperre = None
+        self.addCleanup(lambda: self.sperre and self.sperre.close())
+
+        def systemctl(*args: str) -> bool:
+            self.befehle.append(" ".join(args))
+            if "stop" in args:
+                self.laeuft = False
+                if self.sperre is not None:
+                    self.sperre.close()  # der Dienst stirbt und gibt den Lock frei
+                    self.sperre = None
+            elif "start" in args:
+                self.laeuft = True
+            return self.laeuft
+        self.enterContext(mock.patch.object(nightly, "systemctl", systemctl))
+        self.enterContext(mock.patch.object(nightly, "night", lambda: "run-13: 1.0"))
+        self.enterContext(mock.patch("sys.stdout", new_callable=io.StringIO))
+
+    def besetzt(self, auftraege=()):
+        self.buch.write_text(json.dumps({"auftraege": list(auftraege), "orte": [], "truhen": []}), encoding="utf-8")
+        self.sperre = nightly.LOCK.open("w")
+        fcntl.flock(self.sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_sleeping_service_is_stopped_for_the_run_and_started_again(self):
+        self.besetzt()
+        self.assertEqual(nightly.main([]), 0)
+        self.assertEqual(["is-active --quiet blockmate.service", "stop blockmate.service", "start blockmate.service"],
+                         self.befehle)
+        self.assertTrue(self.laeuft)
+
+    def test_an_open_order_keeps_the_service_and_the_run_waits(self):
+        self.besetzt([{"nr": 1, "status": "laeuft", "etappen": []}])
+        self.assertEqual(nightly.main([]), 3)
+        self.assertEqual(["is-active --quiet blockmate.service"], self.befehle)
+        self.assertTrue(self.laeuft)
+
+    def test_a_lock_without_the_service_is_not_taken(self):
+        self.besetzt()
+        self.enterContext(mock.patch.object(nightly, "systemctl", lambda *a: False))
+        self.assertEqual(nightly.main([]), 3)
+
+    def test_free_only_checks_and_never_touches_the_service(self):
+        self.besetzt()
+        self.assertEqual(nightly.main(["--free"]), 3)
+        self.assertEqual([], self.befehle)
 
 
 class TwoMachines(unittest.TestCase):

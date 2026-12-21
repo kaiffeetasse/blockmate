@@ -55,7 +55,9 @@ cd ~/workspace/blockmate-service/body && JAVA_HOME=~/.local/jdk-21 ./gradlew lab
 
 ## Good to know
 
-- **Bot and night run at the same time do not work**, memory is not enough. Whoever gets there first wins: if the bot
-  plays at 01:30, the night run is skipped. If the night run is active, "Join" refuses with a reason.
+- **Bot and night run at the same time do not work**, memory is not enough. Whoever gets there first wins: the bot
+  plays at 01:30, the night run stops `blockmate.service` and starts it again afterwards — but only while the bot has
+  no open order (`plant`/`wartet`/`laeuft` in `book.json`). With an open order the night run is skipped. If the night
+  run is active, "Join" refuses with a reason.
 - **One account, one server.** If the same name logs in a second time, the first one is kicked.
 - Logs: `journalctl --user -u blockmate` and `~/.local/share/blockmate/game/minecraft.log`

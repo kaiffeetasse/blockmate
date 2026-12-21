@@ -119,6 +119,21 @@ class Buch(unittest.TestCase):
         buch.abbrechen("Stop from Kai")
         self.assertEqual(["gescheitert", "gescheitert"], [t["status"] for t in buch.liste()[-1]["todos"]])
 
+    def test_abort_ends_the_running_stage_and_an_old_book_is_repaired_on_load(self):
+        buch = Auftragsbuch(self.pfad)
+        auftrag = buch.neu("get me 64 wood", "karottenbunker", "web",
+                           [Etappe("holen", "log", 64), Etappe("bringen", "log", 64, "karottenbunker"), Etappe("pflanzen")])
+        auftrag["status"] = "laeuft"
+        auftrag["etappen"][0]["status"] = "fertig"
+        auftrag["etappen"][1]["status"] = "laeuft"
+        buch.abbrechen("Stop from Web")
+        self.assertEqual(["fertig", "gescheitert", "offen"], [e["status"] for e in buch.liste()[-1]["etappen"]])
+        # Books written before the fix still show a stopped order with a running stage.
+        inhalt = json.loads(self.pfad.read_text(encoding="utf-8"))
+        inhalt["auftraege"][-1]["etappen"][1]["status"] = "laeuft"
+        self.pfad.write_text(json.dumps(inhalt), encoding="utf-8")
+        self.assertEqual("gescheitert", Auftragsbuch(self.pfad).liste()[-1]["etappen"][1]["status"])
+
 
 class PlannerTodos(unittest.TestCase):
     KATALOG = {"log": ["oak_log"], "dirt": ["dirt"], "torch": ["torch"]}
