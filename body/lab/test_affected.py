@@ -16,7 +16,7 @@ class Concerned(unittest.TestCase):
         self.assertEqual(self.chosen(JAVA + "BoatTask.java", "/** B2.6: ins Boot */"), {"B2.6"})
 
     def test_ability_or_logic_number_means_its_lab_tests(self):
-        self.assertEqual(self.chosen(JAVA + "Forester.java", "/** B4: Setzlinge */"), {"B4.2", "B4.3"})
+        self.assertEqual(self.chosen(JAVA + "Forester.java", "/** B4: Setzlinge */"), {"B4.2", "B4.3", "B4.4", "B4.5"})
         self.assertEqual(self.chosen(JAVA + "decide/Torches.java", "// B14.1"), {"B14.2"})
 
     def test_shared_file_counts_only_changed_lines(self):

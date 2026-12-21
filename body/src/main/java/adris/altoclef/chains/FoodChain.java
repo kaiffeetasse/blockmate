@@ -39,6 +39,8 @@ public class FoodChain extends SingleTaskChain {
     private boolean needsFood = false;
     private Optional<Item> cachedPerfectFood = Optional.empty();
     private boolean shouldStop = false;
+    /** U8.4: warum er gerade nicht isst, fuers Protokoll. Leer: nichts haelt ihn auf. */
+    private String held = "";
 
     public FoodChain(TaskRunner runner) {
         super(runner);
@@ -84,6 +86,10 @@ public class FoodChain extends SingleTaskChain {
         }
     }
 
+    public String held() {
+        return held;
+    }
+
     public boolean isTryingToEat() {
         return isTryingToEat;
     }
@@ -99,6 +105,7 @@ public class FoodChain extends SingleTaskChain {
     @Override
     public float getPriority() {
         AltoClef mod = AltoClef.getInstance();
+        held = "";
 
         // U2.2: Vor jedem Abbruch zaehlen. Sonst glaubt er waehrend der ganzen Verteidigung, er haette kein Essen.
         Pair<Integer, Optional<Item>> calculation = calculateFood(mod);
@@ -108,6 +115,7 @@ public class FoodChain extends SingleTaskChain {
 
         if (WorldHelper.isInNetherPortal()) {
             stopEat();
+            held = "portal";
             return Float.NEGATIVE_INFINITY;
         }
         // do not interrupt defending from mobs by eating
@@ -117,6 +125,7 @@ public class FoodChain extends SingleTaskChain {
                 || mod.getMobDefenseChain().isDoingAcrobatics()
                 || (mod.getMobDefenseChain().isDefending() && !mod.getMobDefenseChain().isWalledIn())
         ) {
+            held = "defence";
             stopEat();
             return Float.NEGATIVE_INFINITY;
         }
@@ -124,17 +133,20 @@ public class FoodChain extends SingleTaskChain {
         for (BlockPos playerIn : WorldHelper.getBlocksTouchingPlayer()) {
             if (dragonBreathTracker.isTouchingDragonBreath(playerIn)) {
                 stopEat();
+                held = "dragon breath";
                 return Float.NEGATIVE_INFINITY;
             }
         }
         if (!mod.getModSettings().isAutoEat()) {
             stopEat();
+            held = "auto eat off";
             return Float.NEGATIVE_INFINITY;
         }
 
         // do NOT eat while in lava if we are escaping it (spaghetti code dependencies go brrrr)
         if (mod.getPlayer().isInLava()) {
             stopEat();
+            held = "lava";
             return Float.NEGATIVE_INFINITY;
         }
 
@@ -149,6 +161,7 @@ public class FoodChain extends SingleTaskChain {
         if (!mod.getMLGBucketChain().doneMLG() || mod.getMLGBucketChain().isFalling(mod) ||
                 mod.getPlayer().isBlocking() || shouldStop) {
             stopEat();
+            held = "falling, blocking or stopped";
             return Float.NEGATIVE_INFINITY;
         }
         // If we requested a fillup but we're full, stop.
@@ -169,6 +182,7 @@ public class FoodChain extends SingleTaskChain {
 
             // Make sure we're not facing a container
             if (!LookHelper.tryAvoidingInteractable(mod)) {
+                held = "facing a container";
                 return Float.NEGATIVE_INFINITY;
             }
             startEat(mod, toUse);

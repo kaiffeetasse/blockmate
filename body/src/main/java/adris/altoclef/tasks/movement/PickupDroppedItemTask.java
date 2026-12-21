@@ -13,6 +13,7 @@ import adris.altoclef.util.helpers.StlHelper;
 import adris.altoclef.util.helpers.StorageHelper;
 import adris.altoclef.util.helpers.WorldHelper;
 import adris.altoclef.util.progresscheck.MovementProgressChecker;
+import gg.kai.body.Forester;
 import net.minecraft.block.*;
 import adris.altoclef.multiversion.versionedfields.Blocks;
 import net.minecraft.entity.ItemEntity;
@@ -37,6 +38,8 @@ public class PickupDroppedItemTask extends AbstractDoToClosestObjectTask<ItemEnt
     // This happens all the time in mineshafts and swamps/jungles
     private final Set<ItemEntity> _blacklist = new HashSet<>();
     private final boolean _freeInventoryIfFull;
+    /** B4: was oben im Laub liegt, laesst er liegen. */
+    private boolean skipCrowns;
     Block[] annoyingBlocks = new Block[]{
             Blocks.VINE,
             Blocks.NETHER_SPROUTS,
@@ -73,6 +76,11 @@ public class PickupDroppedItemTask extends AbstractDoToClosestObjectTask<ItemEnt
 
     public PickupDroppedItemTask(Item item, int targetCount) {
         this(item, targetCount, true);
+    }
+
+    public PickupDroppedItemTask skipCrowns() {
+        skipCrowns = true;
+        return this;
     }
 
     private static BlockPos[] generateSides(BlockPos pos) {
@@ -248,6 +256,7 @@ public class PickupDroppedItemTask extends AbstractDoToClosestObjectTask<ItemEnt
     protected Optional<ItemEntity> getClosestTo(AltoClef mod, Vec3d pos) {
         return mod.getEntityTracker().getClosestItemDrop(
                 pos,
+                drop -> !skipCrowns || Forester.crown(drop) == null,
                 itemTargets);
     }
 
@@ -281,7 +290,7 @@ public class PickupDroppedItemTask extends AbstractDoToClosestObjectTask<ItemEnt
 
     @Override
     protected boolean isValid(AltoClef mod, ItemEntity obj) {
-        return obj.isAlive() && !_blacklist.contains(obj);
+        return obj.isAlive() && !_blacklist.contains(obj) && (!skipCrowns || Forester.crown(obj) == null);
     }
 
 }

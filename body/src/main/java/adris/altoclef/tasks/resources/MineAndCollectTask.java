@@ -165,6 +165,8 @@ public class MineAndCollectTask extends ResourceTask {
         private final MovementProgressChecker progressChecker = new MovementProgressChecker();
         private final Task _pickupTask;
         private BlockPos miningPos;
+        /** B4.5: zuletzt angefangener Stamm. Erst dieser Baum, dann der naechste. */
+        private BlockPos treeAt;
 
         public MineOrCollectTask(Block[] blocks, ItemTarget[] targets) {
             _blocks = blocks;
@@ -185,6 +187,13 @@ public class MineAndCollectTask extends ResourceTask {
 
         @Override
         protected Optional<Object> getClosestTo(AltoClef mod, Vec3d pos) {
+            if (treeAt != null && gg.kai.body.Behaviour.wholeTrees && !mod.getExtraBaritoneSettings().isInteractionPaused()) {
+                BlockPos next = gg.kai.body.Forester.next(mod.getWorld(), treeAt, p -> !blacklist.contains(p)
+                        && !mod.getBlockScanner().isUnreachable(p) && WorldHelper.canBreak(p)
+                        && mod.getBlockScanner().isBlockAtPosition(p, _blocks));
+                if (next != null) return Optional.of(next);
+                treeAt = null;
+            }
             Pair<Double, Optional<BlockPos>> closestBlock = getClosestBlock(mod,pos,  _blocks);
             Pair<Double, Optional<ItemEntity>> closestDrop = getClosestItemDrop(mod,pos,  _targets);
 
@@ -272,6 +281,7 @@ public class MineAndCollectTask extends ResourceTask {
                     progressChecker.reset();
                 }
                 miningPos = newPos;
+                if (AltoClef.getInstance().getWorld().getBlockState(newPos).isIn(BlockTags.LOGS)) treeAt = newPos;
                 return new DestroyBlockTask(miningPos);
             }
             if (obj instanceof ItemEntity) {

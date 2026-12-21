@@ -2,7 +2,7 @@
 
 GET /api/agenten, GET /api/stand?agent=ID, POST /api/agenten {name, server, rolle, chefs, wechseln},
 POST /api/agent {agent, tun, ...} with tun: beitreten, verlassen, auftrag {text}, stopp, aendern, loeschen,
-vergessen {name, von}, truhe {pos}. If another one is already playing, 409 returns "belegt" and "wechseln": true helps.
+vergessen {name, von}, truhe {pos}, verhalten {schalter: {name: bool}}. If another one is already playing, 409 returns "belegt" and "wechseln": true helps.
 GET /bild/NAME.png: an item image, from Minecraft itself when it is on this machine.
 /api/anmelden {kennwort}, /api/abmelden. With a token: sign in first, then the cookie is enough.
 
@@ -34,7 +34,7 @@ SONDER = {"herz": "gui/sprites/hud/heart/full", "herz_halb": "gui/sprites/hud/he
           "herz_leer": "gui/sprites/hud/heart/container", "hunger": "gui/sprites/hud/food_full",
           "hunger_halb": "gui/sprites/hud/food_half", "hunger_leer": "gui/sprites/hud/food_empty"}
 SEITEN = ("layer0", "front", "north", "side", "all")  # diese Seite eines Blocks erkennt man am besten
-TUN = ("beitreten", "verlassen", "auftrag", "stopp", "aendern", "loeschen", "vergessen", "truhe", "ort", "freigeben")
+TUN = ("beitreten", "verlassen", "auftrag", "stopp", "aendern", "loeschen", "vergessen", "truhe", "ort", "freigeben", "verhalten")
 
 
 def finde_bilder() -> Path | None:
@@ -301,4 +301,5 @@ class Anfrage(BaseHTTPRequestHandler):
                          "vergessen": lambda: leitung.vergessen(nummer, daten["name"], daten["von"]),
                          "truhe": lambda: leitung.zuruecknehmen(nummer, pos),
                          "ort": lambda: leitung.ort(nummer, daten),
-                         "freigeben": lambda: leitung.freigeben(nummer, pos)}[tun])
+                         "freigeben": lambda: leitung.freigeben(nummer, pos),
+                         "verhalten": lambda: leitung.verhalten(nummer, daten.get("schalter"))}[tun])

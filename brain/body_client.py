@@ -53,6 +53,10 @@ class Koerper:
         """Built-in and imported plans available in the body."""
         return self._frage("/plaene").get("plaene", [])
 
+    def umfeld(self) -> dict:
+        """B25: Feld, Baumfarm, Betten und eigene Truhen in der Naehe."""
+        return self._frage("/umfeld")
+
     def truhe(self, x: int, y: int, z: int) -> dict:
         """B20: die Truhe nahe x y z, und ob er sie oeffnen darf: {"pos": [x, y, z], "frei": bool}."""
         return self._frage(f"/truhe?x={x}&y={y}&z={z}")
@@ -62,6 +66,9 @@ class Koerper:
 
     def auftrag(self, nummer: str, befehl: str) -> None:
         self._frage("/auftrag", {"id": nummer, "befehl": befehl})
+
+    def verhalten(self, schalter: dict[str, bool]) -> dict:
+        return self._frage("/verhalten", schalter)
 
     def stopp(self) -> None:
         self._frage("/stopp", {})

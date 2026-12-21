@@ -37,16 +37,21 @@ public class StuckChain extends SingleTaskChain {
         super(runner);
     }
 
+    /**
+     * U7.4: Mengen je Sorte, nicht Plaetze. In run-11 schob er zwoelf Minuten Gegenstaende zwischen Plaetzen und
+     * Mauszeiger hin und her, und jede Verschiebung galt als Fortschritt.
+     */
     private static String inventoryPrint(ClientPlayerEntity player) {
         PlayerInventory inv = player.getInventory();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < inv.size(); i++) {
-            ItemStack stack = inv.getStack(i);
-            if (stack.isEmpty()) continue;
-            sb.append(i).append('=').append(Registries.ITEM.getId(stack.getItem()))
-                    .append('x').append(stack.getCount()).append(';');
-        }
-        return sb.toString();
+        java.util.TreeMap<String, Integer> counts = new java.util.TreeMap<>();
+        for (int i = 0; i < inv.size(); i++) add(counts, inv.getStack(i));
+        if (player.currentScreenHandler != null) add(counts, player.currentScreenHandler.getCursorStack());
+        return counts.toString();
+    }
+
+    private static void add(java.util.Map<String, Integer> counts, ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return;
+        counts.merge(Registries.ITEM.getId(stack.getItem()).toString(), stack.getCount(), Integer::sum);
     }
 
     private void anchor(Vec3d pos, String print, long now) {
@@ -81,7 +86,7 @@ public class StuckChain extends SingleTaskChain {
         }
 
         UserTaskChain user = mod.getUserTaskChain();
-        if (!user.isActive() || user.isRunningIdleTask() || user.getCurrentTask() == null) {
+        if (player.isSleeping() || !user.isActive() || user.isRunningIdleTask() || user.getCurrentTask() == null) {
             observedTask = null;
             anchorPos = null;
             attempts = 0;

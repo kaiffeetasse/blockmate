@@ -71,6 +71,8 @@ public class MobDefenseChain extends SingleTaskChain {
     private CustomBaritoneGoalTask runAwayTask;
     private RetreatTask retreatTask;
     private float prevHealth = 20;
+    /** U8.4: wann er zuletzt Schaden nahm. */
+    private long lastHurtMs = 0;
     private boolean needsChangeOnAttack = false;
     private Entity lockedOnEntity = null;
 
@@ -127,8 +129,10 @@ public class MobDefenseChain extends SingleTaskChain {
 
     @Override
     public float getPriority() {
+        float health = AltoClef.getInstance().getPlayer().getHealth();
+        if (health < prevHealth) lastHurtMs = System.currentTimeMillis();
         cachedLastPriority = getPriorityInner();
-        prevHealth = AltoClef.getInstance().getPlayer().getHealth();
+        prevHealth = health;
         return cachedLastPriority;
     }
 
@@ -194,7 +198,7 @@ public class MobDefenseChain extends SingleTaskChain {
 
         // Run away if a weird mob is close by.
         Optional<Entity> universallyDangerous = getUniversallyDangerousMob(mod);
-        if (!protecting && universallyDangerous.isPresent() && mod.getPlayer().getHealth() <= 10) {
+        if (!protecting && universallyDangerous.isPresent() && mod.getPlayer().getHealth() <= 10 && !eatFirst(mod)) {
             runAwayTask = new RunAwayFromHostilesTask(DANGER_KEEP_DISTANCE, true);
             setTask(runAwayTask);
             return 70;
@@ -253,7 +257,7 @@ public class MobDefenseChain extends SingleTaskChain {
 
         boolean close = closeThreat(mod);
         Threat.Action whileEating = Threat.choose(close, mod.getFoodChain().needsToEat(),
-                mod.getPlayer().getHealth(), getBestSword(mod) != null);
+                mod.getPlayer().getHealth(), getBestSword(mod) != null, quietSeconds());
         // U2.2: Waehrend des Rueckzugs laeuft er nicht weg, um zu essen; eingemauert isst er in Ruhe.
         boolean retreating = retreatTask != null && !retreatTask.isFinished();
         if ((mod.getFoodChain().needsToEat() && whileEating == Threat.Action.EAT && !retreating)
@@ -261,6 +265,7 @@ public class MobDefenseChain extends SingleTaskChain {
                 || !mod.getMLGBucketChain().doneMLG() || mod.getMLGBucketChain().isChorusFruiting()) {
             killAura.stopShielding(mod);
             stopShielding(mod);
+            setTask(null); // U8.4: sonst haelt die alte Aufgabe das Essen auf
             return Float.NEGATIVE_INFINITY;
         }
 
@@ -429,7 +434,10 @@ public class MobDefenseChain extends SingleTaskChain {
     }
 
     public boolean isDefending() {
-        return mainTask != null && !mainTask.isFinished();
+        // U8.4: nur wenn die Abwehr gerade wirklich laeuft. Eine liegengebliebene Aufgabe hielt in run-11 das Essen
+        // drei Minuten auf, waehrend die Abwehr selbst schon "erst essen" gesagt hatte.
+        return mainTask != null && !mainTask.isFinished()
+                && AltoClef.getInstance().getTaskRunner().getCurrentTaskChain() == this;
     }
 
     /** U2.2: eingemauert und am Heilen — dann darf das Essen laufen. */
@@ -683,6 +691,15 @@ public class MobDefenseChain extends SingleTaskChain {
 
     public void resetForceField() {
         killAura.setRange(Double.POSITIVE_INFINITY);
+    }
+
+    private double quietSeconds() {
+        return (System.currentTimeMillis() - lastHurtMs) / 1000.0;
+    }
+
+    /** U8.4: nichts trifft ihn gerade, und er muss essen. */
+    private boolean eatFirst(AltoClef mod) {
+        return mod.getFoodChain().needsToEat() && quietSeconds() >= Threat.QUIET;
     }
 
     public boolean isDoingAcrobatics() {

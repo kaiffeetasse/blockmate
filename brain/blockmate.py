@@ -56,16 +56,18 @@ def main() -> int:
         return 2
     spuren, plans = Spuren(), Plans()
     planer, kosten, agent_fn, agent_force, agent_timeout, beschreiber = None, None, None, False, 120.0, None
+    agent_spaet = False
     if setting("BLOCKMATE_MODEL", "BLOCKMATE_MODELL") not in ("off", "aus"):
         import agent as agent_modul
         import planner as modell
-        planer = (lambda satz, katalog, zustand, fertig: modell.fragen(satz, katalog, zustand, fertig, spuren)
+        modus = setting("BLOCKMATE_AGENT", "").strip().lower() or "hybrid"
+        agent_spaet = modus == "hybrid" and agent_modul.bereit()
+        planer = (lambda satz, katalog, zustand, fertig: modell.fragen(satz, katalog, zustand, fertig, spuren, agent_spaet)
                   ) if modell.bereit() else None
         beschreiber = ((lambda satz, stufen, info: modell.todos_fuer(satz, stufen, info=info))
                        if modell.bereit() else None)
         kosten = lambda: {"heute": modell.models.spent(), "budget": modell.models.daily_limit()}  # noqa: E731
-        modus = setting("BLOCKMATE_AGENT", "").strip().lower()
-        if modus not in ("", "off", "aus", "0", "nein", "false") and agent_modul.bereit():
+        if modus not in ("off", "aus", "0", "nein", "false") and agent_modul.bereit():
             agent_force = modus == "force"
             try:
                 agent_timeout = float(setting("BLOCKMATE_AGENT_TIMEOUT", "") or agent_timeout)
@@ -73,6 +75,7 @@ def main() -> int:
                 agent_timeout = 120.0
             agent_fn = (lambda satz, werkzeuge, abbruch, spur, timeout:
                         agent_modul.laufen(satz, werkzeuge, abbruch=abbruch, spur=spur, timeout=timeout))
+    leerlauf = setting("BLOCKMATE_IDLE", "").strip().lower() not in ("off", "aus", "0", "nein", "false")
     import plan_search
     sucher = None if setting("BLOCKMATE_MODEL", "BLOCKMATE_MODELL") in ("off", "aus") else plan_search.suche_und_waehle
     basis = Path.home() / ".local/share/blockmate"
@@ -107,11 +110,12 @@ def main() -> int:
             agentdatei = buchpfad.with_name("agenten.json")
         agenten = Agenten(agentdatei, {"name": name, "server": spiel.server, "chefs": chefs}, buchpfad)
         leitung = Leitung(agenten, Koerper(port, token), spiel, planer, kosten, spuren, sucher, plans,
-                          agent_fn, agent_force, agent_timeout, beschreiber)
+                          agent_fn, agent_force, agent_timeout, beschreiber, agent_spaet, leerlauf)
     arbeiter = (leitung.vertreter() if leitung else
                 Arbeiter(Koerper(port, token), Auftragsbuch(buchpfad), chefs, planer,
                          spuren=spuren, sucher=sucher, plans=plans,
                          agent=agent_fn, agent_force=agent_force, agent_timeout=agent_timeout,
+                         agent_spaet=agent_spaet, leerlauf=leerlauf,
                          beschreiber=beschreiber))
     adresse, web_port = umgebung.get("BLOCKMATE_WEB", "127.0.0.1:8421").rsplit(":", 1)
     try:

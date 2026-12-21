@@ -82,7 +82,8 @@ public final class Lab {
         System.out.println("[eat] t=" + ticks + " hp=" + p.getHealth() + " food=" + p.getHungerManager().getFoodLevel()
                 + " hand=" + p.getMainHandStack().getItem()
                 + " biting=" + (p.isUsingItem() && ItemVer.isFood(p.getActiveItem())) + " left=" + p.getItemUseTimeLeft()
-                + " shielding=" + mod.getMobDefenseChain().isShielding() + " chain=" + chain(mod));
+                + " shielding=" + mod.getMobDefenseChain().isShielding() + " chain=" + chain(mod)
+                + " held=" + mod.getFoodChain().held());
     }
 
     private static String chain(AltoClef mod) {

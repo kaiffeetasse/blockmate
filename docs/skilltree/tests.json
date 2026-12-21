@@ -242,8 +242,8 @@
   "B4.2": {
     "passed": 8,
     "of": 8,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: birch forest"
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Birkenwald"
   },
   "B4.1": {
     "passed": 1,
@@ -514,5 +514,53 @@
     "of": 8,
     "date": "2026-12-20",
     "note": "body/lab, scenarios: ohne Auftrag gestorben"
+  },
+  "B25.1": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-20",
+    "note": "brain/test_idle.py; body, HomesteadTest"
+  },
+  "B25.2": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-20",
+    "note": "body/lab, scenarios: Zombie und Hunger"
+  },
+  "B25.3": {
+    "passed": 24,
+    "of": 24,
+    "date": "2026-12-20",
+    "note": "body/lab, scenarios: Feld mit Truhe, Truhe im Haus bleibt, Auftrag geht vor"
+  },
+  "B25.4": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Baumfarm mit Truhe"
+  },
+  "B4.4": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Ganzer Baum"
+  },
+  "U7.3": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Bruecke"
+  },
+  "U8.4": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-21",
+    "note": "body, ThreatTest"
+  },
+  "B4.5": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Einer nach dem anderen"
   }
 }

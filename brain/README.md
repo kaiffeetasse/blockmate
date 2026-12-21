@@ -10,8 +10,9 @@ no packages. Started by [`scripts/play.py`](../scripts/play.py) or as a [service
 | `plans.py` | versioned cache for successful planner results; repeats cost 0 tokens and invalid entries are replanned |
 | `todos.py` | visible task checklist labels from the LLM; statuses are derived strictly from measured stages |
 | `verlauf.py` | bounded per-player conversation memory (last 4 turns, sanitized, no logs/secrets); cleared on leave |
-| `agent.py` | bounded OpenAI-compatible tool-calling loop; LLM plans and chooses tools, deterministic layer acts |
-| `tools.py` | schema-validated tools for state, items, movement/protection, building/chests, food/replanting, places, plan labels and read-only wiki research (20 tools; agent prompts receive only relevant categories) |
+| `idle.py` | what he does without an order, 0 tokens: work a field or tree farm next to a chest, replant, tidy up, sleep, go back to his place. Each one can be switched off in the settings (`verhalten` in the order book) |
+| `agent.py` | for what rules and planner cannot do, and once after a failed order: bounded OpenAI-compatible tool-calling loop; LLM plans and chooses tools, deterministic layer acts |
+| `tools.py` | schema-validated tools for state, items, movement/protection, building/chests, food/replanting, places, plan labels and read-only wiki research (21 tools, `do_action` covers every ability of the planner; agent prompts receive only relevant categories) |
 | `plan_search.py` | searches schematic sites, rates candidates (small model calls allowed), imports the best plan and asks follow-up questions in chat if needed |
 | `orderbook.py` | one book for all orders, survives a restart |
 | `worker.py` | works through orders, measures growth, aborts after 3 rounds without change with a reason |
@@ -48,8 +49,9 @@ In the lab there is no list: someone else starts Minecraft there, and the brain 
 | `OPENROUTER_API_KEY` | key for the free models, and for DeepSeek Flash if its own key is missing |
 | `BLOCKMATE_BUDGET_USD` | optional daily cap in USD, default unlimited. Spend is always shown as information. With a cap, only free models are used once it is reached |
 | `BLOCKMATE_MODEL=off` | never ask a model |
-| `BLOCKMATE_AGENT` | `off` (default), `on` (unknown sentences go to the agent before the planner) or `force` (test switch: all non-stop messages) |
-| `BLOCKMATE_AGENT_TIMEOUT` | seconds per agent request, default 120 |
+| `BLOCKMATE_AGENT` | `hybrid` (default: rules, then planner, the agent only for the rest and after a failed order), `off`, `on` (unknown sentences go to the agent before the planner) or `force` (test switch: all non-stop messages) |
+| `BLOCKMATE_IDLE` | `on` (default): without an order he defends himself, eats and looks for small work nearby; `off`: he just stands there |
+| `BLOCKMATE_AGENT_TIMEOUT` | seconds of thinking per agent request, default 120. Work in the game does not count |
 | `BLOCKMATE_CACHE` | folder for `metrics.jsonl`, `unknown.jsonl` and `plans.json`, default `~/.cache/blockmate` |
 | `BLOCKMATE_RESEARCH_CACHE` | folder for the 7-day wiki/forum cache, default `~/.cache/blockmate/research` |
 | `BLOCKMATE_PLANS` | shared folder for downloaded plans, default `~/.local/share/blockmate/plans` (body and brain use the same folder) |

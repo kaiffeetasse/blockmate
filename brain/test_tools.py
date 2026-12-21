@@ -87,7 +87,7 @@ class Tools(unittest.TestCase):
         self.assertEqual(["get_state", "list_capabilities", "list_places", "stop", "get_item", "come_here",
                           "go_to", "follow_player", "wait_here", "protect_player", "bring_item", "build_house",
                           "take_from_chest", "eat", "replant", "remember_place", "forget_place", "update_plan",
-                          "wiki_search", "wiki_read"], namen)
+                          "wiki_search", "wiki_read", "do_action"], namen)
         for schema in schemas():
             funktion = schema["function"]
             self.assertEqual("function", schema["type"])
@@ -114,7 +114,7 @@ class Tools(unittest.TestCase):
         self.assertEqual({"item", "count"}, set(get_item["properties"]))
         self.assertEqual(namen, [s["function"]["name"] for s in Werkzeuge(
             self.u, "Kai", "web",
-            "komm her und bring mir 3 erde und merk dir das als lager, iss ein rezept und baue ein haus").schemas()])
+            "komm her und bring mir 3 erde und merk dir das als lager, iss ein rezept und baue ein haus", voll=True).schemas()])
 
     def test_unknown_tool_and_malformed_arguments_do_not_execute(self):
         for name, args in (("shell", {"cmd": "/op Kai"}), ("", {}), (None, {}),

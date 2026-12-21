@@ -865,11 +865,23 @@ def bestand(name: str, katalog: dict, inventar: dict) -> int:
     return sum(inventar.get(einer, 0) for einer in katalog.get(name, []))
 
 
+# B25: darf er sich ohne Auftrag beschaeftigen?
+SELBST = r"(?:von (?:selbst|selber|allein(?:e)?)|selbst(?:ständig|staendig)?|selber|allein(?:e)?|ohne auftrag|eigenmächtig)"
+SELBST_AUS = re.compile(
+    rf"(?:bitte )?(?:mach|tu|arbeite?|unternimm)(?: bitte)? (?:nichts|nicht|nix)(?: mehr)? {SELBST}(?: mehr)?|"
+    rf"hör(?: bitte)? auf,? (?:dich )?{SELBST} zu (?:beschäftigen|arbeiten)|"
+    r"(?:please )?(?:don'?t|do not|stop) (?:do(?:ing)? anything|work(?:ing)?) (?:on your own|by yourself)")
+SELBST_AN = re.compile(
+    rf"(?:bitte )?beschäftige? dich(?: bitte)?(?: {SELBST})?|(?:bitte )?mach dich(?: bitte)? nützlich|"
+    rf"du (?:darfst|kannst)(?: jetzt)?(?: wieder)? {SELBST} (?:arbeiten|etwas (?:tun|machen)|was (?:tun|machen))|"
+    r"(?:please )?keep yourself busy|(?:please )?make yourself useful|you (?:may|can) work on your own(?: again)?")
+
+
 def _frage(roh: str, katalog: dict, namen: dict, orte: dict) -> Verstanden | None:
     """Fragen an ihn selbst, sie aendern nichts."""
     for art, muster in (("inventar", INVENTAR), ("befinden", BEFINDEN), ("hilfe", HILFE), ("orte", ORTE),
                         ("uhrzeit", UHRZEIT), ("online", ONLINE), ("truhe_inhalt", TRUHE_INHALT),
-                        ("truhe_sortieren", TRUHE_SORTIEREN)):
+                        ("truhe_sortieren", TRUHE_SORTIEREN), ("selbst_aus", SELBST_AUS), ("selbst_an", SELBST_AN)):
         if muster.fullmatch(roh):
             return Verstanden(art)
     if treffer := WIE_VIEL.fullmatch(roh):

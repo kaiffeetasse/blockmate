@@ -4,6 +4,7 @@ import adris.altoclef.AltoClef;
 import adris.altoclef.TaskCatalogue;
 import adris.altoclef.butler.Butler;
 import adris.altoclef.commands.BuildCommand;
+import gg.kai.body.Behaviour;
 import gg.kai.body.ChestGuard;
 import java.util.Optional;
 import net.minecraft.util.math.BlockPos;
@@ -146,10 +147,13 @@ public final class Api {
             case "GET /ereignisse" -> news(http.getRequestURI().getQuery());
             case "GET /plan" -> plan(http.getRequestURI().getQuery());
             case "GET /plaene" -> plans();
+            case "GET /umfeld" -> inGameThread(() -> AltoClef.inGame() // B25: was gibt es hier ohne Auftrag zu tun?
+                    ? ok(gg.kai.body.Surroundings.look(mod)) : error(409, "Nicht im Spiel"));
             case "GET /truhe" -> chest(http.getRequestURI().getQuery());
             case "POST /truhe" -> release(read(http));
             case "POST /auftrag" -> command(read(http));
             case "POST /stopp" -> stop();
+            case "POST /verhalten" -> behaviour(read(http));
             case "POST /chat" -> say(read(http));
             default -> error(404, "Gibt es nicht: " + request);
         };
@@ -275,6 +279,15 @@ public final class Api {
     }
 
     /** B20: Ein Chef gibt eine Truhe frei oder sperrt sie wieder. */
+    /** B4.4: Schalter aus den Einstellungen, etwa {"laub": false}. */
+    private Answer behaviour(JsonNode body) {
+        if (body == null || !body.isObject()) return new Answer(400, Map.of("fehler", "Ein Objekt mit Schaltern"));
+        body.fields().forEachRemaining(e -> {
+            if (e.getValue().isBoolean()) Behaviour.set(e.getKey(), e.getValue().booleanValue());
+        });
+        return ok(Behaviour.view());
+    }
+
     private Answer release(JsonNode body) throws Exception {
         if (!body.path("x").isInt() || !body.path("y").isInt() || !body.path("z").isInt() || !body.path("frei").isBoolean()) {
             return error(400, "x, y, z und frei fehlen");
@@ -339,6 +352,7 @@ public final class Api {
         state.put("imSpiel", AltoClef.inGame());
         state.put("name", MinecraftClient.getInstance().getSession().getUsername());
         state.put("auftrag", order.view());
+        state.put("verhalten", Behaviour.view());
         if (!AltoClef.inGame()) return state;
         ClientPlayerEntity player = mod.getPlayer();
         state.put("pos", position(player.getPos()));

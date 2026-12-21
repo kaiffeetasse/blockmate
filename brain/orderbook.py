@@ -14,6 +14,9 @@ from understand import Etappe, titel
 
 OFFEN = ("plant", "wartet", "laeuft")
 BEHALTEN = 50
+# B4.4, B25: Schalter in den Einstellungen. "selbst" schaltet alle kleinen Arbeiten ohne Auftrag ab.
+VERHALTEN = ("wehren", "selbst", "feld", "baeume", "pflanzen", "aufraeumen", "schlafen", "heim", "ganze_baeume", "laub")
+KOERPER = ("ganze_baeume", "laub")  # gelten im Koerper, das Gehirn schickt sie hin
 
 
 class Auftragsbuch:
@@ -22,17 +25,29 @@ class Auftragsbuch:
         self.auftraege: list[dict] = []
         self.orte: list[dict] = []  # {name, von, server, pos, dim}. Jeder Spieler hat sein eigenes Zuhause
         self.truhen: list[dict] = []  # {pos, von, server, seit}: B20, freigegeben mit "ja", fuer die Oberflaeche
+        self.verhalten = dict.fromkeys(VERHALTEN, True)
         self.server = ""  # Orte und "nochmal" gelten nur, wo sie gesagt wurden
         if pfad.exists():
             try:
                 inhalt = json.loads(pfad.read_text(encoding="utf-8"))
                 self.auftraege, self.orte = list(inhalt["auftraege"]), list(inhalt.get("orte", []))
                 self.truhen = list(inhalt.get("truhen", []))
+                gespeichert = inhalt.get("verhalten") or {"selbst": inhalt.get("selbst", True)}
+                self.verhalten.update({k: bool(v) for k, v in gespeichert.items() if k in VERHALTEN})
             except (ValueError, KeyError, TypeError):
                 os.replace(pfad, pfad.with_suffix(".kaputt"))
         for auftrag in self.auftraege:  # die Antwort des Modells kommt nach einem Neustart nicht mehr
             if auftrag["status"] == "plant":
                 auftrag.update(status="abgebrochen", grund="Restarted while planning")
+
+    @property
+    def selbst(self) -> bool:
+        """B25: darf er sich ohne Auftrag beschaeftigen?"""
+        return self.verhalten["selbst"]
+
+    @selbst.setter
+    def selbst(self, an: bool) -> None:
+        self.verhalten["selbst"] = an
 
     def sichern(self) -> None:
         with self.lock:
@@ -43,7 +58,8 @@ class Auftragsbuch:
             self.auftraege = sorted(zu + offen, key=lambda a: a["nr"])
             self.pfad.parent.mkdir(parents=True, exist_ok=True)
             neu = self.pfad.with_suffix(".neu")
-            neu.write_text(json.dumps({"auftraege": self.auftraege, "orte": self.orte, "truhen": self.truhen}, ensure_ascii=False, indent=1), encoding="utf-8")
+            neu.write_text(json.dumps({"auftraege": self.auftraege, "orte": self.orte, "truhen": self.truhen,
+                                       "verhalten": self.verhalten}, ensure_ascii=False, indent=1), encoding="utf-8")
             os.replace(neu, self.pfad)
 
     def neu(self, text: str, von: str, weg: str, etappen: list[Etappe] | None,

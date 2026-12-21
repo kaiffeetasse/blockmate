@@ -12,11 +12,14 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import planner  # noqa: E402
 import research  # noqa: E402
 
 from understand import HOECHSTENS, NAME, PERSONEN, WELT, WOERTER, Etappe, bestand  # noqa: E402
 
 TOOL_TIMEOUT = 120.0
+GRENZE = 300.0  # Sekunden je do_action, sonst arbeitet der Koerper an Unmoeglichem endlos
+SUCHE = 120.0   # nach einem Tier, oder auf eine Hoehe, die er ohne Bausteine nie erreicht
 
 
 def _fehler(grund: str, done: bool = False) -> dict:
@@ -27,7 +30,43 @@ def _erfolg(delta: int = 0, reason: str = "", **werte) -> dict:
     return {"ok": True, "done": True, "delta": int(delta), "reason": reason, **werte}
 
 
+# Aktion des Agenten -> (Etappe, festes Ziel). Geprueft wird jede mit planner._etappe, wie ein Plan des Modells.
+AKTIONEN = {
+    "sleep": ("schlafen", ""), "wear_armor": ("anziehen", ""), "take_off_armor": ("ausziehen", ""),
+    "hold": ("halten", ""), "place_block": ("platzieren", ""), "kill": ("toeten", ""), "go_to_animal": ("hintier", ""),
+    "jump": ("springen", ""), "harvest_wheat": ("ernten", "wheat"), "plant_seeds": ("saen", "wheat_seeds"),
+    "dig_hole": ("loch", ""), "clear_stone": ("wegraeumen", ""), "fill_hole": ("fuellen", ""),
+    "build_wall": ("mauer", ""), "build_bridge": ("bruecke", ""), "build_nether_portal": ("portal", ""),
+    "open_door": ("benutzen", "door"), "pull_lever": ("benutzen", "lever"), "find_village": ("dorf", ""),
+    "explore": ("erkunden", ""), "breed": ("zuechten", ""), "feed": ("fuettern", ""), "tame_wolf": ("zahmen", "wolf"),
+    "fish": ("angeln", ""), "trade": ("handeln", ""), "enchant": ("verzaubern", ""),
+    "brew_healing_potion": ("brauen", "healing_potion"), "repair": ("reparieren", ""), "get_in_boat": ("boot", ""),
+    "ride_horse": ("pferd", ""), "light_area": ("licht", ""), "store_in_chest": ("ablegen", ""),
+    "look_in_chest": ("truhe_lesen", ""), "sort_chest": ("truhe_sortieren", ""),
+}
 SCHEMAS = {
+    "do_action": {
+        "type": "function",
+        "function": {
+            "name": "do_action",
+            "description": ("Do one thing in the game near the player and wait for the measured result. target: item id for "
+                            "hold, place_block, fill_hole, build_wall, build_bridge, enchant, repair, store_in_chest; mob id "
+                            "for kill, go_to_animal, breed, feed; helmet, chestplate, leggings or boots for take_off_armor. "
+                            "count: for kill, store_in_chest and the side length of dig_hole. length/height: build_wall."),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "action": {"type": "string", "enum": list(AKTIONEN)},
+                    "target": {"type": "string", "minLength": 1, "maxLength": 64},
+                    "count": {"type": "integer", "minimum": 1, "maximum": HOECHSTENS},
+                    "length": {"type": "integer", "minimum": 1, "maximum": 12},
+                    "height": {"type": "integer", "minimum": 1, "maximum": 6},
+                },
+                "required": ["action"],
+                "additionalProperties": False,
+            },
+        },
+    },
     "get_state": {
         "type": "function",
         "function": {
@@ -294,7 +333,10 @@ SCHEMAS = {
 
 REIHENFOLGE = ("get_state", "list_capabilities", "list_places", "stop", "get_item", "come_here", "go_to",
                "follow_player", "wait_here", "protect_player", "bring_item", "build_house", "take_from_chest", "eat",
-               "replant", "remember_place", "forget_place", "update_plan", "wiki_search", "wiki_read")
+               "replant", "remember_place", "forget_place", "update_plan", "wiki_search", "wiki_read",
+               "do_action")
+# Mischbetrieb: den Satz hat keine Regel verstanden, darum darf ihm auch kein Muster das Werkzeug wegnehmen.
+IMMER = ("get_item", "bring_item", "come_here", "go_to", "wiki_search", "wiki_read", "do_action")
 KERN_TOOLS = ("get_state", "list_capabilities", "list_places", "stop", "update_plan")
 GRUPPEN = {
     "items": ("get_item", "bring_item"),
@@ -375,14 +417,14 @@ class Werkzeuge:
     """Tool registry bound to one agent session. `umgebung` is the worker (or a fake in tests)."""
 
     def __init__(self, umgebung, von: str, weg: str, text: str, abbruch: threading.Event | None = None,
-                 timeout: float = TOOL_TIMEOUT, verlauf: list[dict] | None = None) -> None:
+                 timeout: float = TOOL_TIMEOUT, verlauf: list[dict] | None = None, voll: bool = False) -> None:
         self.umgebung, self.von, self.weg, self.text = umgebung, von, weg, text
         self.abbruch, self.timeout = abbruch or threading.Event(), timeout
-        self.verlauf = list(verlauf or [])
+        self.verlauf, self.voll = list(verlauf or []), voll
 
     def schemas(self) -> list[dict]:
         """Only core tools plus the categories the sentence needs, to keep prompts small."""
-        aktiv = set(relevante_tools(self.text))
+        aktiv = set(relevante_tools(self.text)) | (set(IMMER) if self.voll else set())
         return [schema for schema in schemas() if schema["function"]["name"] in aktiv]
 
     def kurzstatus(self) -> dict:
@@ -403,6 +445,8 @@ class Werkzeuge:
         if grund:
             return _fehler(grund, done=True)
         try:
+            if name == "do_action":
+                return self._do_action(argumente, timeout)
             if name == "get_state":
                 return self._get_state()
             if name == "list_capabilities":
@@ -496,6 +540,43 @@ class Werkzeuge:
             return {"ok": False, "done": False, "delta": int(delta), "reason": status.get("grund") or "timed out"}
         return {"ok": False, "done": True, "delta": int(delta), "reason": status.get("grund") or stand or "failed"}
 
+    def _hoechstens(self, grenze: float, timeout: float | None) -> float:
+        return min(grenze, timeout if timeout is not None else self.timeout)
+
+    def _do_action(self, argumente: dict, timeout: float | None) -> dict:
+        art, fest = AKTIONEN[argumente["action"]]
+        was, anzahl = argumente.get("target") or fest, argumente.get("count")
+        vorher = self.umgebung.agent_snapshot(self.von) or {}
+        if not vorher.get("in_game"):
+            return _fehler("not in the game right now", done=True)
+        if art in ("truhe_lesen", "truhe_sortieren"):
+            ergebnis = self.umgebung.agent_truhe_sehen(art, self.von, self.weg, self.text)
+            if "nr" not in ergebnis:
+                return _fehler(str(ergebnis.get("fehler") or "chest action failed"), done=True)
+            nr = ergebnis["nr"]
+        else:
+            katalog = self.umgebung.agent_katalog() or {}
+            try:
+                if art == "ablegen":
+                    da = bestand(was, katalog, vorher.get("inventory") or {})
+                    if not 1 <= (anzahl or da) <= da:
+                        return _fehler(f"only {da} {was} in the inventory", done=True)
+                    etappe = Etappe("ablegen", was, anzahl or da)
+                else:
+                    roh = {"art": art, "was": was, "laenge": argumente.get("length", 5), "hoehe": argumente.get("height", 2)}
+                    if anzahl or art == "toeten":
+                        roh["anzahl"] = anzahl or 1
+                    etappe = planner._etappe(roh, katalog)
+            except planner.Unbekannt:
+                return _fehler(f"unknown item: {was or 'target is missing'}", done=True)
+            except (ValueError, KeyError, TypeError) as fehler:
+                return _fehler(f"{argumente['action']}: wrong or missing {fehler}", done=True)
+            nr = self.umgebung.agent_starte(self.text, self.von, self.weg, [etappe])
+        grenze = {"toeten": GRENZE * 3, "hintier": SUCHE}.get(art, GRENZE)
+        status = self._warten(nr, self._hoechstens(grenze, timeout))
+        ergebnis = self._ergebnis(status, 0, status.get("status") == "fertig")
+        return {**ergebnis, "found": status["found"]} if status.get("found") else ergebnis
+
     def _get_item(self, item: str, count: int, timeout: float | None) -> dict:
         katalog = self.umgebung.agent_katalog() or {}
         if item not in katalog:
@@ -517,7 +598,7 @@ class Werkzeuge:
             return _fehler("not in the game right now", done=True)
         abstand_vorher = self._abstand(vorher)
         nr = self.umgebung.agent_starte(self.text, self.von, self.weg, [Etappe("kommen", ziel=self.von)])
-        status = self._warten(nr, timeout)
+        status = self._warten(nr, self._hoechstens(GRENZE, timeout))
         nachher = self.umgebung.agent_snapshot(self.von) or {}
         abstand_nachher = self._abstand(nachher)
         delta = 0
@@ -562,7 +643,7 @@ class Werkzeuge:
         if not vorher.get("in_game"):
             return _fehler("not in the game right now", done=True)
         nr = self.umgebung.agent_starte(self.text, self.von, self.weg, [etappe])
-        status = self._warten(nr, timeout)
+        status = self._warten(nr, self._hoechstens(SUCHE if keys == {"height"} else GRENZE * 3, timeout))
         nachher = self.umgebung.agent_snapshot(self.von) or {}
         return self._ergebnis(status, self._bewegung(vorher, nachher), status.get("status") == "fertig")
 

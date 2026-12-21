@@ -48,8 +48,10 @@ Proof in real game: 1000 wood in the right chest, every tree replanted
 Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ✅ `B4.1` T1 split quantity into trips (1 of 1, 2026-12-18)
-- ✅ `B4.2` T2 deliver 64 wood and replant (8 of 8, 2026-12-18)
+- ✅ `B4.2` T2 deliver 64 wood and replant (8 of 8, 2026-12-21)
 - ✅ `B4.3` T2 plant a sapling on request in a free spot (16 of 16, 2026-12-19)
+- ✅ `B4.4` T2 fell every started tree completely, no log left hanging (8 of 8, 2026-12-21)
+- ✅ `B4.5` T2 one tree after the other, never two started at once (8 of 8, 2026-12-21)
 
 ### B5 Standing order
 
@@ -264,3 +266,16 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 
 - ⬜ `B24.1` T1 part becomes free again after deadline
 - ⬜ `B24.2` T2 stop one bot, order completes
+
+## Accompanying
+
+### B25 Keep busy without an order
+
+Proof in real game: survives a night alone and the field next to the chest stays worked, nothing of the players is touched
+
+Points: **5.0 of 10**, reached in 0 of the last 5 runs (0 played)
+
+- ✅ `B25.1` T1 what is worth doing, and an order always goes first (1 of 1, 2026-12-20)
+- ✅ `B25.2` T2 fight back and eat without an order (8 of 8, 2026-12-20)
+- ✅ `B25.3` T2 harvest and replant a field next to a chest, leave a chest in a house alone, stop for an order (24 of 24, 2026-12-20)
+- ✅ `B25.4` T2 fell and replant a tree farm next to a chest, leave a log pillar alone (8 of 8, 2026-12-21)

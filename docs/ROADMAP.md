@@ -15,7 +15,7 @@ Being able to play through on its own is an ability, not the purpose.
 | Planning | The LLM plans each stage anew. Within a stage everything runs without an LLM |
 | Progress | An ability counts through a test **and** a real run in a fresh world |
 | 100 % vanilla | Dragon run in one continuous run without X-ray, plus 16 masterpieces |
-| World | `mc.kai.gg` runs on 1.21.1, world from 16.12.2026. The old one is deleted, there is no backup of the new one yet |
+| World | `mc.kai.gg` runs on 1.21.1, world from 16.12.2026. The old one is deleted, the new one is not backed up on purpose (decided 20.12.2026) |
 
 Reasons are in the [design](superpowers/specs/2026-12-15-skilltree-design.md).
 
@@ -28,8 +28,10 @@ Reasons are in the [design](superpowers/specs/2026-12-15-skilltree-design.md).
 - [ ] **Switch Hermes over** with the [assignment](HERMES.md)
 - [x] **4. Brain:** HTTP interface to the body, an order book for web and chat, new lean web UI
   ([plan](superpowers/plans/2026-12-16-brain-and-joining.md)). Joining: [README](../README.md#join-in)
-- [ ] **Agent layer:** deterministic tools with a cheap LLM planner, so Blockmate can handle open-ended requests
-  reliably and at low token cost ([plan](superpowers/plans/2026-12-18-agent-layer.md))
+- [ ] **Agent layer** ([plan](superpowers/plans/2026-12-18-agent-layer.md)). Decided 20.12.2026: **mixed operation**. Rules
+  first, then the planner, and the agent only for what they cannot do: the next step depends on what is found, the sentence
+  was not understood, or an order failed. Done: switch (`BLOCKMATE_AGENT=hybrid`, default), all abilities of the planner as
+  a tool, one new attempt after a failure, lab test `A2`. Open: proof in real play, then see in `metrics.jsonl` what he is used for
 - [x] **5. `mc.kai.gg` on 1.21.1**, new world. The bot was on it on 16.12. and collected wood
 - [x] **Continuous operation:** UI with sign-in, "Join" and "Leave" ([guide](OPERATIONS.md)). Running since 16.12. on the
   Linux machine, the old console is switched off
@@ -63,6 +65,16 @@ and whether to try another path first, then another goal. `U7.2` (T2) is green: 
 and inventory; after 60 s without progress it interrupts the stuck task and `BreakOutTask` breaks feet- and
 head-high blocks toward open air and walks out, the second time trying another direction (lab scene
 "Eingemauert", 8 of 8, 2026-12-20). Real-game proof still open.
+
+**Run 11 (2026-12-20):** break-out sideways on a nether fortress bridge sent him 23 blocks down; a standstill of
+12 minutes at an unreachable crafting table was not noticed because moving items between slots counted as
+progress. `U7.3` (T2): break out only where there is ground below. The progress check now counts items per kind.
+Death 2 of run 11 is still open (U4): collecting lava for the portal he dug toward the source from below and stood
+at y19 under the lava at y20 (78, 19, -16). A lab scene with lava in open ground does not reproduce it; it needs a
+source enclosed in stone above a tunnel.
+Death 1 of run 11 also had a second cause: at 1.6 health with four kinds of food he did not eat for three minutes.
+With an enemy within 6 blocks the choice was always fight or flee, even when the enemy could not reach him.
+`U8.4` (T1 `Threat`): no hit for 3 seconds means eat first. Open: no lab scene yet. A zombie behind glass, 3 or 6 blocks away, never started the defence, so the scene was green even with the old rule.
 
 ### B14 Light up the area (done in tests)
 
@@ -127,7 +139,6 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   no coordinates.
 - **Foreign chests** (B20) works: it only opens a chest it placed or an owner said "yes" to. Open: releases are per place,
   not per server. Releasing and revoking works in the memory tab; revoking in chat does not yet.
-- **No backup of the new world** on `mc.kai.gg`. Damage there cannot be undone yet.
 - **Map from above:** The UI shows the trail, players and remembered places as waypoints (click to walk there, create
   on the map). For terrain the body would need a new query, e.g. `GET /karte` with the top block per cell, i.e. a
   change in `body/` with a lab test.
@@ -144,10 +155,17 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   Abfielder/MineSchematic, including simple farms with water, crops and common redstone; beds, signs, rails, levers
   and forbidden blocks still reject a plan
   ([external blueprint plan](superpowers/plans/2026-12-18-schematics-and-blueprints.md)).
-- **Not planned again:** If a stage fails, the order ends with a reason. The model gets no second chance with the new
-  state.
-- **Defenseless without an order:** while idle no chain runs, so he neither fights, flees nor eats. A phantom killed him that
-  way on `mc.kai.gg` on 18.12. He gets up again by himself since 20.12. (U5.3), but his items are lost.
+- **After a failure** the agent gets one attempt with the new state (mixed operation, 20.12.2026). He notices it late: a stage
+  only counts as failed after 3 rounds without progress. He does not step in when the bot only
+  needs coordinates or lost sight of a player.
+- **Blueprint search below the chat** still looks unfinished: three controls in a row, the button on a line of its own.
+- **Without an order** he defends himself, eats and does small work nearby (B25, 20.12.2026): field and tree farm next to a
+  chest, replant his stumps, put ballast into our chest, sleep when a bed is left over, go back to his place. He starts after
+  45 seconds of quiet, "stop" gives 15 minutes of rest, "mach nichts von selbst" turns the work off. Every one of
+  these can be switched off in the settings under "Behaviour", as can two tree rules (decided 20.12.2026): a started tree
+  is felled completely (B4.4), one tree after the other (B4.5, 21.12.2026), and breaking leaves for saplings (off: he waits until the leaves fall by themselves). He puts the harvest
+  into a foreign chest only if it stands open next to the field, and never takes anything out. Still missing: animals,
+  hunting for food when his own runs out, melons, pumpkins and sugar cane.
 - **Wild orders that still fail at the body:** taming animals (B7), attacking a specific animal on command. Also
   equipping armor and sleeping: AltoClef can do both, the interface does not pass them through yet and does not report
   what it wears. The full list with starting points: [CAPABILITIES.md](CAPABILITIES.md#good-next-tasks).

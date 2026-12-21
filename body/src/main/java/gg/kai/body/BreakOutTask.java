@@ -49,13 +49,27 @@ public class BreakOutTask extends Task {
         return !state.isAir() && state.getFluidState().isEmpty() && state.getHardness(mod.getWorld(), pos) >= 0;
     }
 
+    /**
+     * U7.3: draussen muss Boden sein. In run-11 brach er auf einer Netherfestung zur Seite aus und fiel 23 Bloecke tief.
+     * Hoechstens zwei Bloecke tiefer, und keine Lava.
+     */
+    private static boolean safeExit(AltoClef mod, BlockPos exit) {
+        for (int down = 1; down <= 3; down++) {
+            BlockState below = mod.getWorld().getBlockState(exit.down(down));
+            if (!below.getFluidState().isEmpty() || below.isOf(net.minecraft.block.Blocks.FIRE)
+                    || below.isOf(net.minecraft.block.Blocks.MAGMA_BLOCK)) return false;
+            if (below.isSolidBlock(mod.getWorld(), exit.down(down))) return true;
+        }
+        return false;
+    }
+
     private Direction chooseDir(AltoClef mod) {
         Direction[] dirs = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
         for (int k = 0; k < 4; k++) {
             Direction d = dirs[(k + offset) % 4];
             BlockPos feet = start.offset(d);
             BlockPos head = start.up().offset(d);
-            if (!breakable(mod, feet) || !breakable(mod, head)) continue;
+            if (!breakable(mod, feet) || !breakable(mod, head) || !safeExit(mod, feet)) continue;
             if (mod.getWorld().getBlockState(feet.offset(d)).isAir()
                     && mod.getWorld().getBlockState(head.offset(d)).isAir()) {
                 return d;
@@ -63,7 +77,7 @@ public class BreakOutTask extends Task {
         }
         for (int k = 0; k < 4; k++) {
             Direction d = dirs[(k + offset) % 4];
-            if (breakable(mod, start.offset(d)) && breakable(mod, start.up().offset(d))) return d;
+            if (breakable(mod, start.offset(d)) && breakable(mod, start.up().offset(d)) && safeExit(mod, start.offset(d))) return d;
         }
         return null;
     }

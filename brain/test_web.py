@@ -268,6 +268,16 @@ class Agentenseite(unittest.TestCase):
         self.assertEqual(400, self.json("/api/agent", {"agent": "x", "tun": "fliegen"})[0])
         self.assertEqual(400, self.json("/api/agent", ["kein", "objekt"])[0])
 
+    def test_behaviour_switches(self):
+        """B4.4: Schalter in den Einstellungen, gemerkt im Auftragsbuch."""
+        nummer = self.json("/api/agenten", {"name": "Holzfaeller", "server": "mc.example", "chefs": "Kai"})[1]["agent"]["id"]
+        self.assertTrue(self.json(f"/api/stand?agent={nummer}")[1]["verhalten"]["laub"])
+        code, antwort = self.json("/api/agent", {"agent": nummer, "tun": "verhalten", "schalter": {"laub": False}})
+        self.assertEqual((200, False), (code, antwort["verhalten"]["laub"]))
+        self.assertFalse(self.json(f"/api/stand?agent={nummer}")[1]["verhalten"]["laub"])
+        for falsch in ({"fliegen": True}, {"laub": "nein"}, {}, None):
+            self.assertEqual(409, self.json("/api/agent", {"agent": nummer, "tun": "verhalten", "schalter": falsch})[0])
+
     def test_detail_orders_and_memory(self):
         nummer = self.json("/api/agenten", {"name": "Holzfaeller", "server": "mc.example", "chefs": "Kai"})[1]["agent"]["id"]
         self.leitung.schritt()

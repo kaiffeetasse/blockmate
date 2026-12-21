@@ -173,6 +173,8 @@ form.felder .tasten { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap
   #spalten { display: block; } .platte { overflow: visible; } .mitte { padding: 0 14px; }
   #r-eingabe { position: sticky; bottom: 0; background: var(--grund); border-top: 1px solid var(--linie); }
 }
+.schalter label{display:flex;gap:.5em;align-items:baseline;margin:.25em 0}
+.schalter h3{margin:.8em 0 .2em}
 </style>
 </head>
 <body>
@@ -295,6 +297,9 @@ form.felder .tasten { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap
         <p id="e-fehler" class="grund klein" role="alert" hidden></p>
         <div class="tasten"><button class="haupt">Save</button></div>
       </form>
+      <h2>Behaviour</h2>
+      <div id="verhalten" class="schalter"></div>
+      <p id="v-fehler" class="grund klein" role="alert" hidden></p>
       <h2>Model</h2><p id="kosten" class="klein" style="margin:0"></p>
       <h2>Appearance</h2>
       <select id="design" style="max-width:220px" aria-label="Appearance">
@@ -991,7 +996,34 @@ function zeigeEinstellungen() {
     $("e-name").value = a.name; $("e-server").value = a.server; $("e-chefs").value = a.chefs.join(", ");
     rollen($("e-rolle"), a.rolle); melde("e-fehler");
   }
+  zeigeVerhalten();
   zeigeBudget();
+}
+// B4.4, B25: Schalter. Die Reihenfolge ist die Gruppe: ohne Auftrag, darunter die kleinen Arbeiten, dann Baeume.
+const VERHALTEN = [
+  ["Without an order", [["wehren", "Defend itself and eat"], ["selbst", "Do small jobs nearby when nobody needs it"]]],
+  ["Small jobs", [["feld", "Work a field next to a chest"], ["baeume", "Work a tree farm next to a chest"],
+    ["pflanzen", "Replant trees it cut down"], ["aufraeumen", "Put rubble into our chest when its bag is full"],
+    ["schlafen", "Sleep at night when a bed is free"], ["heim", "Go back to where it was standing"]]],
+  ["Trees", [["ganze_baeume", "Fell a started tree completely, no logs left hanging"],
+    ["laub", "Break leaves for saplings (off: wait until the leaves fall)"]]]];
+function zeigeVerhalten() {
+  const v = stand.verhalten || {}, box = $("verhalten"), zeichen = JSON.stringify(v);
+  if (box.dataset.zeichen === zeichen) return;  // sonst springt jede Abfrage den Haken zurueck
+  box.dataset.zeichen = zeichen; box.replaceChildren();
+  for (const [gruppe, schalter] of VERHALTEN) {
+    const h = document.createElement("h3"); h.className = "klein leise"; h.textContent = gruppe; box.append(h);
+    for (const [name, text] of schalter) {
+      const label = document.createElement("label"), box2 = document.createElement("input");
+      box2.type = "checkbox"; box2.checked = v[name] !== false;
+      box2.disabled = gruppe === "Small jobs" && v.selbst === false;
+      box2.onchange = async () => {
+        try { await tun("verhalten", {schalter: {[name]: box2.checked}}); melde("v-fehler"); await holeStand(); }
+        catch (f) { box2.checked = !box2.checked; melde("v-fehler", f.message); }
+      };
+      label.append(box2, " " + text); box.append(label);
+    }
+  }
 }
 $("einstellung").onsubmit = async e => {
   e.preventDefault();

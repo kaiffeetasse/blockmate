@@ -58,6 +58,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 
 - ✅ `U7.1` T1 no progress for 60 seconds: different path, different goal (1 of 1, 2026-12-20)
 - ✅ `U7.2` T2 start walled in and get out (8 of 8, 2026-12-20)
+- ✅ `U7.3` T2 walled in on a bridge: break out only onto solid ground (8 of 8, 2026-12-21)
 
 ### U8 Have enough food with you
 
@@ -66,6 +67,7 @@ Why: Run 2: empty in the End after 40 minutes, dead 13 minutes later
 - ✅ `U8.1` T1 requirement per stage: the End needs at least 32 cooked pieces (1 of 1, 2026-12-18)
 - ✅ `U8.2` T2 stock below 8: refill before continuing (8 of 8, 2026-12-20)
 - ✅ `U8.3` T2 eat on request and report hunger honestly (8 of 8, 2026-12-19)
+- ✅ `U8.4` T1 hurt with an enemy nearby that has not hit for 3 s: eats first (1 of 1, 2026-12-21)
 
 ### U9 Survive the night
 

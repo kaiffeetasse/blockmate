@@ -13,14 +13,21 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
+from pathlib import Path
 
+from chest import CHEST, release
 from talk import BOT, KAI, amount, prepare
 from wait import where, soon
 from world import LabError
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import models  # noqa: E402
+
 DEFAULT_TEXT = "bring mir 3 erde, dann komm her"
 DEFAULT_BUDGET = "0.02"
+HYBRID_BUDGET = "0.10"  # fuer alle Durchgaenge zusammen
 
 
 def gate() -> None:
@@ -87,4 +94,56 @@ def flow(lab) -> dict:
             "seconds": round(time.time() - start, 1)}
 
 
+def hybrid(lab) -> tuple:
+    """Wie live: Regeln, dann Planer, der Agent nur fuer den Rest."""
+    gate()
+    lab.model, lab.agent = True, "hybrid"
+    if not hasattr(lab, "kai"):  # das Gehirn liest das Limit nur beim Start, und es gilt fuer den ganzen Tag
+        extra = float(os.environ.get("BLOCKMATE_AGENT_LAB_BUDGET") or HYBRID_BUDGET)
+        lab.agent_budget = models.spent() + extra
+    return prepare(lab), len(metrics(lab))
+
+
+def cost(lab, before: int) -> dict:
+    new = [m for m in metrics(lab)[before:] if m.get("route") == "agent"]
+    return {"agent_calls": len(new), "tokens": sum(int(m.get("tokens", 0)) for m in new),
+            "usd": round(sum(float(m.get("usd", 0)) for m in new), 6)}
+
+
+def tried(lab) -> list:
+    return [(a.get("status"), [e.get("text") for e in a.get("etappen", [])]) for a in orders(lab)][-8:]
+
+
+def depends_on_what_is_found(lab) -> dict:
+    """Was er bringen soll, weiss er erst nach dem Blick in die Truhe. Ein fester Plan reicht dafuer nicht."""
+    kai, before = hybrid(lab)
+    x, y, z = CHEST
+    lab.rc(f"setblock {x} {y} {z} minecraft:chest[facing=north]",
+           f"item replace block {x} {y} {z} container.0 with minecraft:bread 3",
+           f"item replace block {x} {y} {z} container.1 with minecraft:iron_ingot 4")
+    release(lab, True)
+    start = time.time()
+    kai.whisper(BOT, "schau in die Truhe neben mir und bring mir alles davon, was man essen kann")
+    soon(lambda: cost(lab, before)["agent_calls"] >= 1, 180)
+    time.sleep(3)  # Geworfenes laesst sich erst nach 2 Sekunden aufheben
+    bread, iron, spent = amount(lab, KAI, "bread"), amount(lab, KAI, "iron_ingot"), cost(lab, before)
+    return {"ok": bread == 3 and iron == 0 and spent["agent_calls"] == 1 and spent["tokens"] > 0, "kai_bread": bread, "kai_iron": iron, **spent,
+            "orders": tried(lab), "seconds": round(time.time() - start, 1)}
+
+
+def takes_over_a_failure(lab) -> dict:
+    """Die Regel kennt den Satz, aber es gibt kein Pferd. Der Agent uebernimmt genau einmal und sagt ehrlich, was fehlt."""
+    kai, before = hybrid(lab)
+    lab.rc("kill @e[type=horse]")
+    start, heard = time.time(), len(kai.heard)
+    kai.whisper(BOT, "reite auf dem pferd")
+    failed = kai.wait_for("Failed", 240, heard)
+    soon(lambda: cost(lab, before)["agent_calls"] >= 1, 1200)
+    time.sleep(15)  # ein zweiter Agent darf nicht folgen
+    spent, said = cost(lab, before), kai.heard[heard:]
+    return {"ok": failed and spent["agent_calls"] == 1 and spent["tokens"] > 0 and not any("I am riding" in str(line) for line in said),
+            "failed": failed, **spent, "orders": tried(lab), "seconds": round(time.time() - start, 1)}
+
+
 SCENES = {"Agent bring + come (real model, env-gated)": flow}
+HYBRID = {"Truhe, was essbar ist": depends_on_what_is_found, "kein Pferd da": takes_over_a_failure}

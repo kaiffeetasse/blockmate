@@ -79,7 +79,10 @@ public class AltoClefCommands {
                 new HorseCommand(),
                 new ShootCommand(),
                 new ShootMobCommand(),
-                new LightCommand()
+                new LightCommand(),
+                new StandbyCommand(),
+                new TendFieldCommand(),
+                new FellTreesCommand()
         );
     }
 }

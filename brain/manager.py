@@ -13,7 +13,7 @@ from typing import Callable
 
 from agents import ROLLEN, Agenten, Belegt
 from worker import Arbeiter
-from orderbook import Auftragsbuch
+from orderbook import VERHALTEN, Auftragsbuch
 from body_client import Abgelehnt, KoerperWeg
 from game import Geht_nicht
 from understand import DIMENSIONEN
@@ -66,10 +66,12 @@ class Leitung:
     def __init__(self, agenten: Agenten, koerper, spiel=None, planer: Callable | None = None,
                  kosten: Callable[[], dict] | None = None, spuren=None, sucher: Callable | None = None,
                  plans=None, agent: Callable | None = None, agent_force: bool = False,
-                 agent_timeout: float = 120.0, beschreiber: Callable | None = None) -> None:
+                 agent_timeout: float = 120.0, beschreiber: Callable | None = None,
+                 agent_spaet: bool = False, leerlauf: bool = False) -> None:
         self.agenten, self.koerper, self.spiel, self.planer, self.kosten, self.spuren = \
             agenten, koerper, spiel, planer, kosten, spuren
         self.sucher, self.plans = sucher, plans
+        self.agent_spaet, self.leerlauf = agent_spaet, leerlauf
         self.agent, self.agent_force, self.agent_timeout = agent, agent_force, agent_timeout
         self.beschreiber = beschreiber
         self.lock = threading.RLock()
@@ -92,7 +94,8 @@ class Leitung:
                 self._arbeiter[nummer] = Arbeiter(koerper, buch, list(agent["chefs"]), self.planer,
                                                  spuren=self.spuren, sucher=self.sucher, plans=self.plans,
                                                  agent=self.agent, agent_force=self.agent_force,
-                                                 agent_timeout=self.agent_timeout, beschreiber=self.beschreiber)
+                                                 agent_timeout=self.agent_timeout, beschreiber=self.beschreiber,
+                                                 agent_spaet=self.agent_spaet, leerlauf=self.leerlauf)
             arbeiter = self._arbeiter[nummer]
             arbeiter.buch.server = agent["server"]
             return arbeiter
@@ -143,6 +146,7 @@ class Leitung:
             return {**arbeiter.stand(), "agent": {k: agent[k] for k in ("id", "name", "server", "rolle", "chefs")},
                     "aktiv": aktiv, "spiel": spiel, "stand": self._stand(nummer),
                     "gedaechtnis": {**arbeiter.buch.gedaechtnis(), "chefs": list(arbeiter.chefs)},
+                    "verhalten": dict(arbeiter.buch.verhalten),
                     "kosten": self.kosten() if self.kosten and self.planer else None}
 
     def anlegen(self, daten, wechseln: bool = False) -> dict:
@@ -220,6 +224,17 @@ class Leitung:
     def vergessen(self, nummer: str, name: str, von: str) -> None:
         if not self.arbeiter(nummer).buch.vergessen_genau(name, von):
             raise Geht_nicht("It does not know that place.")
+
+    def verhalten(self, nummer: str, schalter) -> dict:
+        """B4.4: Schalter aus den Einstellungen, etwa {"laub": False}. Der Koerper bekommt seine beim naechsten Takt."""
+        if not (isinstance(schalter, dict) and schalter and all(k in VERHALTEN and isinstance(v, bool)
+                                                                 for k, v in schalter.items())):
+            raise Geht_nicht("Which switch?")
+        arbeiter = self.arbeiter(nummer)
+        with arbeiter.lock:
+            arbeiter.buch.verhalten.update(schalter)
+            arbeiter.buch.sichern()
+        return {"verhalten": dict(arbeiter.buch.verhalten)}
 
     def ort(self, nummer: str, daten: dict) -> None:
         """Ort anlegen oder aendern. daten: name, von, pos, dim und bei einer Aenderung alt {name, von}."""

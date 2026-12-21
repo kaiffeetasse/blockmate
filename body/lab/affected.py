@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 NUMBER = re.compile(r"\b([UBEM]\d+)(\.\d+)?\b")
-SHARED = 3  # more lab tests than this in one file: only the changed lines count
+SHARED = 3  # more numbers than this in one file: only the changed lines count
 SMOKE = ("U1.2", "B2.2", "B15.3")  # eat, come here, fetch and deliver
 OWNERS = {"Bow": ("M1.2", "M1.3"), "Crystals": ("E9.3", "E9.4"), "Protect": ("B19.2",), "Shield": ("U1.2", "U3.2"),
           "Trees": ("B4.2",), "Wounded": ("U2.3",), "PlanCheck": ("B22.2", "B22.3")}  # files without a number
@@ -34,7 +34,8 @@ def concerned(path: str, text: str, diff: str, modules: dict[str, str]) -> set[s
         if file.stem in OWNERS:
             return set(OWNERS[file.stem])
         found = mentioned(text, checks)
-        if len(found) > SHARED:
+        # Geteilt ist eine Datei mit vielen Nummern, nicht eine Faehigkeit mit vielen Labortests (B4 hat vier).
+        if len({match[0] for match in NUMBER.finditer(text)}) > SHARED:
             found = mentioned(diff, checks)
         return found or set(SMOKE)
     if path.startswith("brain/") and file.suffix == ".py" and not file.name.startswith("test_"):

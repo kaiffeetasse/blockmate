@@ -21,6 +21,7 @@ import adris.altoclef.multiversion.versionedfields.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.PillagerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.math.BlockPos;
 
@@ -360,8 +361,24 @@ public class DestroyBlockTask extends Task implements ITaskRequiresGrounded {
             }
             if (!mod.getClientBaritone().getCustomGoalProcess().isActive()) {
                 mod.getClientBaritone().getBuilderProcess().onLostControl();
-                mod.getClientBaritone().getCustomGoalProcess().setGoalAndPath(mod.getWorld().getBlockState(pos.up()).getBlock() ==
+                BlockPos under = underTrunk(mod);
+                mod.getClientBaritone().getCustomGoalProcess().setGoalAndPath(under != null ? new GoalBlock(under) : mod.getWorld().getBlockState(pos.up()).getBlock() ==
                         Blocks.SNOW ? new GoalBlock(pos) : new GoalNear(pos, 1));
+            }
+        }
+        return null;
+    }
+
+    /**
+     * B4: der Rest eines Baums haengt in der Luft. Von der Seite kommt er ohne Bloecke nicht hin,
+     * vom Boden genau darunter reicht er bis 6 Bloecke hoch. null: kein haengender Stamm.
+     */
+    private BlockPos underTrunk(AltoClef mod) {
+        if (!mod.getWorld().getBlockState(pos).isIn(BlockTags.LOGS)) return null;
+        for (int down = 1; down <= 7; down++) {
+            BlockPos at = pos.down(down);
+            if (!mod.getWorld().getBlockState(at).getCollisionShape(mod.getWorld(), at).isEmpty()) {
+                return down > 2 && mod.getWorld().getBlockState(at).getFluidState().isEmpty() ? at.up() : null;
             }
         }
         return null;

@@ -29,7 +29,7 @@ def normalisieren(satz: str) -> str:
 
 def version() -> str:
     """Aendert sich mit Prompt, Schema, Mengengrenze oder Sets, nicht mit dem Modell."""
-    teile = [f"schema={SCHEMA}", planner.AUFTRAG, planner.TODOS_AUFTRAG, str(HOECHSTENS),
+    teile = [f"schema={SCHEMA}", planner.AUFTRAG, planner.HILFE, planner.TODOS_AUFTRAG, str(HOECHSTENS),
              json.dumps(sorted(SETS.items()), ensure_ascii=False),
              ",".join(feld.name for feld in fields(Etappe))]
     return hashlib.sha256("\n".join(teile).encode()).hexdigest()[:20]
@@ -38,7 +38,7 @@ def version() -> str:
 def _gueltig(etappen: list[Etappe], antwort: str) -> bool:
     if etappen:
         return True
-    if antwort in ("", planner.NICHT_VERSTANDEN, planner.KEIN_MODELL):
+    if antwort in ("", planner.NICHT_VERSTANDEN, planner.KEIN_MODELL, planner.AN_AGENT):
         return False
     return not antwort.startswith("I cannot get that:") and "I am missing the model" not in antwort
 

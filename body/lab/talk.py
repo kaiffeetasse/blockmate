@@ -10,7 +10,7 @@ from kai import Player
 from world import API_PORT, BODY, PORT, LabError
 
 BOT, KAI = "LabBot", "Kai"
-WEB_PORT = 25574
+WEB_PORT = PORT + 3  # mit BLOCKMATE_LAB_PORT verschoben, sonst stoeren sich zwei Labore
 FAST = 2.0  # Sekunden, so schnell muss eine Antwort da sein
 
 
@@ -21,6 +21,7 @@ def start_brain(lab) -> None:
            "BLOCKMATE_BOOK": str(lab.client / "book.json"),
            "BLOCKMATE_CACHE": str(lab.client / "cache"),
            "BLOCKMATE_MODEL": "" if getattr(lab, "model", False) else "off"}
+    env["BLOCKMATE_IDLE"] = "on" if getattr(lab, "idle", False) else "off"  # sonst arbeitet er zwischen den Lagen
     if getattr(lab, "agent", ""):
         env["BLOCKMATE_AGENT"] = str(lab.agent)
         env["BLOCKMATE_AGENT_TIMEOUT"] = str(getattr(lab, "agent_timeout", 60))

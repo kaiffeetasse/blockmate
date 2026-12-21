@@ -38,6 +38,7 @@ That is good news for you: for many of these the body already has the task, it o
 ```text
 web page or chat ─► brain/worker.py ─► brain/understand.py   rules, 0 tokens ─┐
                                    └─► brain/planner.py      model, if no rule ┤
+                                        └─► brain/agent.py   if a fixed plan is not enough ┤
                                                                                ▼
                                        list of stages ("get 5 wood", "bring 5 wood to Kai")
                                                                                ▼
@@ -76,6 +77,7 @@ Example: "go to sleep". The workflow around it (claim it in `IN_PROGRESS.md`, te
    `brain/test_worker.py`; `Attrappe` there plays the body.
 6. **Tell the model.** Add the kind to `AUFTRAG` and `_etappe` in `brain/planner.py`, take "sleeping" off the list of impossible
    things, then record the answers again with `python3 brain/test_scenarios.py --model` (about 1 cent).
+   Add it to `AKTIONEN` in `brain/tools.py` too, so the agent can use it; a test in `test_hybrid.py` fails otherwise.
 7. **Prove it.** Scenario in `body/lab/`, model `store.py`, entered under `CHECKS` in `lab.py` and in
    `docs/skilltree/skills.json`. Then `python3 body/lab/lab.py <number> --write` and the survey line again with `--write`.
 

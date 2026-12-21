@@ -15,8 +15,10 @@ from collections import deque
 from dataclasses import dataclass, fields, replace
 from typing import Callable
 
-from orderbook import Auftragsbuch
+from orderbook import KOERPER, Auftragsbuch
 from body_client import Abgelehnt, KoerperWeg
+from planner import AN_AGENT, NICHT_VERSTANDEN
+from idle import Leerlauf
 from plans import Plans
 from telemetry import Spuren
 import todos as todo_labels
@@ -59,11 +61,13 @@ class Arbeiter:
                  uhr: Callable[[], float] = time.monotonic, spuren: Spuren | None = None,
                  sucher: Callable | None = None, plans: Plans | None = None,
                  agent: Callable | None = None, agent_force: bool = False,
-                 agent_timeout: float = 120.0, beschreiber: Callable | None = None) -> None:
+                 agent_timeout: float = 120.0, beschreiber: Callable | None = None,
+                 agent_spaet: bool = False, leerlauf: bool = False) -> None:
         self.koerper, self.buch, self.chefs, self.planer, self.uhr = koerper, buch, chefs, planer, uhr
         self.spuren, self.sucher, self.plans = spuren, sucher, plans
         self.agent, self.agent_force, self.agent_timeout = agent, agent_force, agent_timeout
         self.beschreiber = beschreiber
+        self.agent_spaet = agent_spaet  # Mischbetrieb: erst Regeln und Planer, der Agent fuer den Rest
         self.lock = threading.RLock()
         self.zustand: dict | None = None
         self.katalog: dict[str, list[str]] = {}
@@ -87,6 +91,7 @@ class Arbeiter:
         self.vorschlaege: dict[str, Vorschlag] = {}  # Spieler -> Bauplan oder Frage, wartet aufs Ja
         self.abgewiesen: set[str] = set()
         self.geblickt, self.gestorben = uhr(), -math.inf  # wann zuletzt
+        self.leerlauf = Leerlauf(koerper, uhr, lambda text: self._notiz("Blockmate", text)) if leerlauf else None
         self._ruhe()
 
     # ---------------------------------------------------------------- Takt
@@ -99,6 +104,7 @@ class Arbeiter:
                     self.gestorben = self.uhr()
                 self.geblickt = self.uhr()
                 self._spuren()
+                self._schalter()
                 if not self.katalog:
                     self.katalog = self.koerper.gegenstaende()
                 self._zuhoeren()
@@ -179,6 +185,8 @@ class Arbeiter:
             return
         verlauf = self.verlauf.fuer(von)
         self.verlauf.add(von, "user", text)
+        if self.leerlauf:
+            self.leerlauf.gestoert()
         luecke = self.offen.pop(von, "")
         # Wen er sieht, zuletzt: dort steht der Name so, wie der Koerper ihn braucht.
         bekannte = [*self.chefs, *((self.zustand or {}).get("spieler") or {})]
@@ -188,7 +196,7 @@ class Arbeiter:
             ergaenzt = verstehe(luecke.format(text.strip(" .!")), von, self.katalog, bekannte, **wissen)
             if ergaenzt.art != "unklar" or ergaenzt.offen or ergaenzt.antwort != KANN:
                 verstanden = ergaenzt
-        if verstanden.art != "stopp":
+        if verstanden.art not in ("stopp", "status", *ANTWORTEN):  # eine Frage zwischendurch stoert ihn nicht
             self._agent_abbrechen()  # ein neuer Satz/Auftrag beendet die laufende Agentensitzung
         if verstanden.art != "ja":
             self.agent_plaene.pop(von, None)
@@ -253,7 +261,7 @@ class Arbeiter:
             self.gecacht.add(auftrag["nr"])
             self.geplant.put((auftrag["nr"], gecacht[0], gecacht[1], gecacht[2]))
             self._metrik("cache", start, tokens=0, cache_hit=True, model=None)
-        elif self.agent and len(text) > 3 and not text.isdigit() and self._im_spiel():
+        elif self.agent and not self.agent_spaet and len(text) > 3 and not text.isdigit() and self._im_spiel():
             geplant = True
             self._unbekannt(text, "agent")
             self._agent_starten(text, von, weg, start, verlauf)
@@ -282,7 +290,7 @@ class Arbeiter:
     # ---------------------------------------------------------------- Agent
 
     def _agent_starten(self, text: str, von: str, weg: str, start: float | None = None,
-                       verlauf: list[dict] | None = None) -> None:
+                       verlauf: list[dict] | None = None, hinweis: str = "") -> None:
         if not self.agent:
             return
         self._agent_abbrechen()
@@ -291,14 +299,15 @@ class Arbeiter:
         abbruch = threading.Event()
         self.agent_events[nr] = abbruch
         self.agent_starts[nr] = self.uhr() if start is None else start
-        werkzeuge = Werkzeuge(self, von, weg, text, abbruch, timeout=self.agent_timeout, verlauf=verlauf)
+        werkzeuge = Werkzeuge(self, von, weg, text, abbruch, timeout=self.agent_timeout, verlauf=verlauf,
+                               voll=self.agent_spaet)
 
         def spur(zeile: dict) -> None:
             self._agent_spur(zeile)
 
         def arbeit() -> None:
             try:
-                ergebnis = self.agent(text, werkzeuge, abbruch, spur, self.agent_timeout)
+                ergebnis = self.agent(text + hinweis, werkzeuge, abbruch, spur, self.agent_timeout)
             except Exception as fehler:
                 print(f"[agent] {type(fehler).__name__}: {fehler}", file=sys.stderr, flush=True)
                 ergebnis = {"antwort": "Something went wrong while planning.", "ok": False, "info": {}, "trace": []}
@@ -307,6 +316,34 @@ class Arbeiter:
             self.agent_fertig.put((nr, von, weg, ergebnis))
 
         threading.Thread(target=arbeit, daemon=True).start()
+
+    def _agent_uebernimmt(self, text: str, von: str, weg: str, hinweis: str = "") -> bool:
+        """Mischbetrieb: der Planer weiss nicht weiter, oder ein Auftrag ist gescheitert."""
+        if not (self.agent and self.agent_spaet and self._im_spiel()):
+            return False
+        verlauf = self.verlauf.fuer(von)
+        if verlauf and verlauf[-1].get("text") == text:  # der Satz selbst steht schon in der Anfrage
+            verlauf = verlauf[:-1]
+        self._unbekannt(text, "agent")
+        self._agent_starten(text, von, weg, None, verlauf, hinweis)
+        return True
+
+    def _scheitert(self, auftrag: dict, grund: str) -> None:
+        """Gescheitert, obwohl niemand gestoppt hat. Einmal darf der Agent es anders versuchen, nie bei eigenen Auftraegen."""
+        self._ende(auftrag, "gescheitert", grund)
+        if auftrag.get("agent") or self._agent_aktiv() or self.buch.wartet_jemand():
+            return
+        stand = "; ".join(f"{e['text']}: {'done' if e['status'] == 'fertig' else 'not done'}" for e in auftrag["etappen"])
+        self._agent_uebernimmt(auftrag["text"], auftrag["von"], auftrag["weg"], self._ohne_namen(
+            f"\nThe fixed plan for this failed. Stages: {stand}. Reason: {grund} "
+            "Do only what is missing, in another way, or say briefly what you need."))
+
+    def _ohne_namen(self, wert: str) -> str:
+        """Ans Modell gehen keine Spielernamen."""
+        for name in sorted({*self.chefs, *((self.zustand or {}).get("spieler") or {})}, key=len, reverse=True):
+            if name:
+                wert = re.sub(rf"\b{re.escape(name)}\b", "Player", wert, flags=re.IGNORECASE)
+        return wert
 
     def _agent_abbrechen(self) -> None:
         for ereignis in list(self.agent_events.values()):
@@ -344,14 +381,7 @@ class Arbeiter:
             if not z or not z.get("imSpiel"):
                 return {"in_game": False}
             spieler = z.get("spieler") or {}
-            namen = sorted({*self.chefs, *spieler}, key=len, reverse=True)
-
-            def ohne_namen(wert: str) -> str:
-                for name in namen:
-                    if name:
-                        wert = re.sub(rf"\b{re.escape(name)}\b", "Player", wert, flags=re.IGNORECASE)
-                return wert
-
+            ohne_namen = self._ohne_namen
             auftrag = self.buch.aktuell()
             aktiv = None
             if auftrag:
@@ -391,7 +421,9 @@ class Arbeiter:
         with self.lock:
             if not self._im_spiel():
                 raise ValueError("not in the game right now")
-            return self._annehmen(text, von, weg, etappen)["nr"]
+            auftrag = self._annehmen(text, von, weg, etappen)
+            auftrag["agent"] = True
+            return auftrag["nr"]
 
     def agent_warte(self, nr: int, timeout: float, abbruch: threading.Event | None = None,
                     endlos: bool = False) -> dict:
@@ -423,7 +455,10 @@ class Arbeiter:
                             if stand != "laeuft" and etappe.get("art") != "warten":
                                 return {"status": "gescheitert", "grund": f"I lost {etappe.get('ziel') or 'target'}."}
                 if auftrag["status"] not in ("plant", "wartet", "laeuft"):
-                    return {"status": auftrag["status"], "grund": auftrag.get("grund")}
+                    gefunden = next((e[feld] for e in auftrag.get("etappen", []) for feld in ("dorf", "ort", "inhalt")
+                                     if e.get(feld)), None)
+                    return {"status": auftrag["status"], "grund": auftrag.get("grund"),
+                            **({"found": gefunden} if gefunden else {})}
             if time.monotonic() >= ende:
                 with self.lock:
                     auftrag = next((a for a in self.buch.auftraege if a["nr"] == nr), None)
@@ -460,6 +495,14 @@ class Arbeiter:
             verstanden = Verstanden("truhe", etappen=[Etappe("truhe", was=item, anzahl=count),
                                                         Etappe("bringen", was=item, anzahl=count, ziel=von)])
             return self._truhe(text, verstanden, von, weg)
+
+    def agent_truhe_sehen(self, art: str, von: str, weg: str, text: str) -> dict:
+        with self.lock:
+            ergebnis = self._truhe_sehen(text, Verstanden("truhe_inhalt" if art == "truhe_lesen" else art), von, weg)
+            for auftrag in self.buch.auftraege:
+                if auftrag["nr"] == ergebnis.get("nr"):
+                    auftrag["agent"] = True
+            return ergebnis
 
     def agent_stopp(self, von: str, weg: str) -> None:
         with self.lock:
@@ -667,10 +710,10 @@ class Arbeiter:
                   "Say yes or no.", von, weg)
         return {"vorschlag": True, "grund": "waiting for yes to open the chest"}
 
-    def _truhe_sehen(self, text: str, verstanden: Verstanden, von: str, weg: str) -> None:
+    def _truhe_sehen(self, text: str, verstanden: Verstanden, von: str, weg: str) -> dict:
         if not self._im_spiel():
             self._sag(NICHT_IM_SPIEL, von, weg)
-            return
+            return {"fehler": NICHT_IM_SPIEL}
         wo = self.zustand["spieler"].get(von)
         hier = self.zustand["pos"]
         gemerkt = sorted((t["pos"] for t in self.buch.gedaechtnis()["truhen"]), key=lambda pos: math.dist(pos, hier))
@@ -682,13 +725,15 @@ class Arbeiter:
             except Abgelehnt:
                 continue
             except KoerperWeg as fehler:
-                self._sag(f"I cannot inspect the chest right now: {fehler}", von, weg)
-                return
+                grund = f"I cannot inspect the chest right now: {fehler}"
+                self._sag(grund, von, weg)
+                return {"fehler": grund}
         if truhe is None:
-            self._sag("I do not see a chest next to you. Stand next to it and say it again.", von, weg)
-            return
+            grund = "I do not see a chest next to you. Stand next to it and say it again."
+            self._sag(grund, von, weg)
+            return {"fehler": grund}
         art = "truhe_lesen" if verstanden.art == "truhe_inhalt" else "truhe_sortieren"
-        self._annehmen(text, von, weg, [Etappe(art, ziel=truhe["pos"])])
+        return {"nr": self._annehmen(text, von, weg, [Etappe(art, ziel=truhe["pos"])])["nr"]}
 
     def _wieder(self, verstanden: Verstanden, von: str, weg: str) -> None:
         """ "nochmal", "mach weiter" und "lieber 20" meinen den letzten Auftrag dieses Spielers."""
@@ -813,8 +858,9 @@ class Arbeiter:
         anzahl = self.buch.abbrechen(f"Stop from {von}")
         self.suche.pop(von, None)
         self.plan_offen.pop(von, None)
+        lief = self.leerlauf.stopp() if self.leerlauf else False
         self._anhalten()
-        self._sag("Stopped." if anzahl or aktiv else "I am not doing anything.", von, weg)
+        self._sag("Stopped." if anzahl or aktiv or lief else "I am not doing anything.", von, weg)
 
     def _geplantes(self) -> None:
         while not self.geplant.empty():
@@ -838,6 +884,11 @@ class Arbeiter:
                 self.buch.sichern()
             else:
                 self.buch.entfernen(nr)
+                ratlos = antwort in ("", AN_AGENT, NICHT_VERSTANDEN) or antwort.startswith("I cannot get that:")
+                if ratlos and self._agent_uebernimmt(auftrag["text"], auftrag["von"], auftrag["weg"]):
+                    continue
+                if antwort == AN_AGENT:
+                    antwort = NICHT_VERSTANDEN
                 self._sag(antwort or "I don't understand that. " + KANN, auftrag["von"], auftrag["weg"])
 
     def _sag(self, text: str, an: str, weg: str) -> None:
@@ -866,6 +917,8 @@ class Arbeiter:
         ort = _ort(self.zustand["pos"])
         auftrag = self.buch.aktuell()
         if auftrag is None:
+            if self.leerlauf and self.leerlauf.arbeit:
+                return f"Nobody needs me, so I {self.leerlauf.arbeit.text}. I am at {ort}."
             return f"I am not doing anything and I am standing at {ort}."
         etappe = next((e for e in auftrag["etappen"] if e["status"] != "fertig"), auftrag["etappen"][-1])
         stand = f" ({etappe['ist']} of {etappe['anzahl']})" if etappe["art"] in ("holen", "bringen") and etappe["ist"] else ""
@@ -882,6 +935,11 @@ class Arbeiter:
 
     def _arbeiten(self) -> None:
         auftrag = self.buch.aktuell()
+        if self.leerlauf and auftrag is None:
+            self.leerlauf.takt(self.zustand, self._unbeschaeftigt(), self.buch.verhalten)
+            return
+        if self.leerlauf:
+            self.leerlauf.auftrag()
         if auftrag is None:
             if self.zustand["auftrag"]["status"] == "laeuft":  # gestoppt, waehrend der Koerper weg war
                 self.koerper.stopp()
@@ -898,7 +956,29 @@ class Arbeiter:
         try:
             self._etappe(auftrag, etappe)
         except Abgelehnt as fehler:
-            self._ende(auftrag, "gescheitert", str(fehler))
+            self._scheitert(auftrag, str(fehler))
+
+    def _schalter(self) -> None:
+        """B4.4: was im Koerper gilt, nach jedem Start und jeder Aenderung in den Einstellungen."""
+        soll = {name: self.buch.verhalten[name] for name in KOERPER}
+        ist = self.zustand.get("verhalten")
+        if ist is not None and any(ist.get(name) != an for name, an in soll.items()):
+            try:
+                self.koerper.verhalten(soll)
+            except Abgelehnt:
+                pass
+
+    def _unbeschaeftigt(self) -> bool:
+        """B25: Niemand plant, fragt oder wartet auf ein Ja, und er darf sich selbst beschaeftigen."""
+        return self.buch.selbst and not (self.offen or self.plan_offen or self.vorschlaege or self._agent_aktiv()
+                                         or any(a["status"] == "plant" for a in self.buch.auftraege))
+
+    def _selbst(self, was: Verstanden, _von: str) -> str:
+        self.buch.selbst = was.art == "selbst_an"
+        self.buch.sichern()
+        if self.buch.selbst:
+            return "OK. When nobody needs me I look after fields and trees next to a chest, tidy up and sleep at night."
+        return "OK. Without an order I only defend myself and eat."
 
     def _etappe(self, auftrag: dict, etappe: dict) -> None:
         if etappe["art"] == "kommen" and etappe["ziel"] not in self.zustand["spieler"]:
@@ -951,7 +1031,7 @@ class Arbeiter:
         elif koerper["status"] == "fehler" and etappe["art"] == "ablegen" and etappe["ziel"]:
             self._neue_runde(auftrag, etappe)
         elif koerper["status"] == "fehler":
-            self._ende(auftrag, "gescheitert", koerper["grund"] or "The body reports an error")
+            self._scheitert(auftrag, koerper["grund"] or "The body reports an error")
         elif koerper["status"] != "laeuft":
             if etappe["art"] == "warten":  # angekommen, oder weggeschoben: dann zurueck
                 if math.dist(self.zustand["pos"], [zahl + 0.5 for zahl in etappe["zu"]]) > HALTEN:
@@ -1028,7 +1108,7 @@ class Arbeiter:
         offen = {e["was"] for e in auftrag["etappen"] if e["art"] == "bringen" and e["status"] != "fertig"}
         noch_mal = [e for e in auftrag["etappen"] if e["was"] in offen and e["art"] in ("holen", "bringen")]
         if auftrag.get("tode") or not any(e["art"] == "holen" for e in noch_mal):
-            self._ende(auftrag, "gescheitert", "I died and lost the items.")
+            self._scheitert(auftrag, "I died and lost the items.")
             return
         auftrag["tode"] = 1
         for etappe in noch_mal:
@@ -1042,8 +1122,8 @@ class Arbeiter:
             self._doch_warten(auftrag, etappe)
         elif etappe["runden"] >= RUNDEN:
             woran = self.zustand.get("kette") or []
-            self._ende(auftrag, "gescheitert", f"{etappe['text']}: {RUNDEN} attempts without measurable progress."
-                       + (f" Last: {woran[-1][:80]}" if woran else ""))
+            self._scheitert(auftrag, f"{etappe['text']}: {RUNDEN} attempts without measurable progress."
+                            + (f" Last: {woran[-1][:80]}" if woran else ""))
         else:
             self._befehl(auftrag, etappe)
 
@@ -1425,7 +1505,8 @@ def _ort(pos: list[float]) -> str:
     return " ".join(str(round(zahl)) for zahl in pos)
 
 
-ANTWORTEN = {"inventar": Arbeiter._inventar, "wie_viel": Arbeiter._wie_viel, "befinden": Arbeiter._befinden,
+ANTWORTEN = {"selbst_an": Arbeiter._selbst, "selbst_aus": Arbeiter._selbst,
+             "inventar": Arbeiter._inventar, "wie_viel": Arbeiter._wie_viel, "befinden": Arbeiter._befinden,
              "hunger": Arbeiter._hunger, "wo": Arbeiter._wo, "orte": Arbeiter._orte, "merken": Arbeiter._merken,
              "vergessen": Arbeiter._vergessen, "uhrzeit": Arbeiter._uhrzeit, "online": Arbeiter._online,
              "hilfe": lambda *_: KANN, "antwort": lambda _, verstanden, __: verstanden.antwort}

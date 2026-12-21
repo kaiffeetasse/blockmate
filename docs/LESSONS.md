@@ -40,6 +40,17 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | A place to stand needs solid ground. "Air" above lava is not | `U4.1` |
 | A retreat blocked eating: food was not recounted while defending, and he kept tearing down his wall at 1 health. And every second retreat never started, because both tasks counted as equal | `U2.2` |
 | He lay dead on the server for two days while the page said "playing": respawning was a chain, and without a running order no chain is asked. "On the server" is not "alive", check the health | `U5.3` |
+| Anything that just stands there counts as stuck after 60 seconds, and `StuckChain` digs its way out. An idle task must call `signalNextTaskToBeIdleTask()` first | `B25.2` |
+| `BLOCKMATE_BUDGET_USD` is a limit for the whole day. A small lab budget is already spent by earlier runs, the model is then never asked and the scene still looked green. Check for tokens > 0 | `A2` |
+| The top of a tree hangs in the air once the lower logs are gone. From the side he never gets there without blocks, from directly below he reaches 6 blocks up | `B4.2`, `B25.4` |
+| Saplings land on top of the crown. "Pick up" then runs for minutes and even wants a pickaxe. Break the leaves below and they fall down | `B25.4` |
+| A list of blocks to break must check the block each time, not only "not air": he cut down the sapling he had just planted on the stump | `B25.4` |
+| Breaking out sideways without looking down killed him: run 11, fortress bridge, 23 blocks down. Only break out where there is ground at most 2 blocks lower | `U7.3` |
+| "Progress" by inventory must count items per kind. Moving them between slots looked like progress, and run 11 stood still for 12 minutes | `U7.2` |
+| A defence task that stays set after defence stepped back still blocks eating: run 11, 1.6 health and four kinds of food for three minutes | `U8.4` |
+| Without a running order the TaskRunner asks no chain, not even eating. A lab scene without an order is red for the wrong reason. Also check that a scene really starts what it tests: a zombie behind glass never started the defence | `U8.4` |
+| A search that starts at a block must also check that block. `Forester.next` left out the log it was aiming at, jumped upwards and then moved to the next tree | `B4.5` |
+| An ability with many lab tests is not a shared file. `affected.py` counted the expanded lab tests, and "B4" with four tests fell back to the smoke tests | `B4` |
 | The bot cannot get out of water with a steep bank on its own. Break or pile up bank blocks | `U11.4` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
