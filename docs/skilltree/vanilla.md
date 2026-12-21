@@ -63,7 +63,7 @@ Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **6.8 of 10**, reached in 4 of the last 5 runs (5 played)
+Points: **5.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -301,3 +301,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-13 | 2026-12-21 | 1.21.1, body 73608d8 | E1, E2, E3, E4, E5 | was slain by Wither Skeleton; was slain by Hoglin | yes | standstill after 60 min |
 | run-14 | 2026-12-21 | 1.21.1, body e84fc73 | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 77 min |
 | run-15 | 2026-12-21 | 1.21.1, body c88e9ca | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 95 min |
+| run-16 | 2026-12-22 | 1.21.1, body 2133b8b | E1, E2, E3, E4, E5 | none | yes | standstill after 92 min |
