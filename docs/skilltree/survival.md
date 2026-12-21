@@ -11,7 +11,7 @@
 Why: Death 1 in run 1
 
 - ✅ `U1.1` T1 never raise the shield in the middle of a bite (1 of 1, 2026-12-16)
-- ✅ `U1.2` T2 eat under skeleton fire, no bite interrupted by the shield (16 of 16, 2026-12-20)
+- ✅ `U1.2` T2 eat under skeleton fire, no bite interrupted by the shield (16 of 16, 2026-12-21)
 
 ### U2 Get to safety at low health
 

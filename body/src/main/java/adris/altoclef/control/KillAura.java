@@ -96,7 +96,7 @@ public class KillAura {
                 ItemStack shieldSlot = StorageHelper.getItemStackInSlot(PlayerSlot.OFFHAND_SLOT);
                 if (shieldSlot.getItem() != Items.SHIELD) {
                     mod.getSlotHandler().forceEquipItemToOffhand(Items.SHIELD);
-                } else if (!WorldHelper.isSurroundedByHostiles()) {
+                } else if (!WorldHelper.isSurroundedByHostiles() && !mod.getFoodChain().isBiting()) {
                     startShielding(mod);
                 }
             }
@@ -195,6 +195,7 @@ public class KillAura {
     }
 
     public void startShielding(AltoClef mod) {
+        if (mod.getFoodChain().isBiting()) return; // U1.2: ein Bissen haelt 1,6 s, Schild oder Waffenwechsel mittendrin verliert ihn ganz
         shielding = true;
         mod.getClientBaritone().getPathingBehavior().requestPause();
         mod.getExtraBaritoneSettings().setInteractionPaused(true);
