@@ -176,6 +176,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   growth it gives up. It could say so before.
 - **Stuck after death in the End** (runs 2 and 6): With 10 health or less the bot constantly dodged arrows or fled,
   even when nothing was there. Fixed (U2.3). For run 2 that is the likely cause; for run 6 it is proven.
+- **Stuck in the Nether while looking for a warped forest** (run 14, no death, E1–E6 by 27 min): after 40 min of
+  chunk search near (-1016, 65, -367) Baritone said "Failed" every 2 s, the bot stood 10 min still (0 pearls, 14
+  blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
+  other goal) fired but could not move him.
 - **Dragon fight** (run 6): The bot waits on a self-built tower up to height 105 for the dragon and falls off, once
   fatally. It did not use any of the 10 beds. Belongs to E10 and U11.3. It now destroys the crystals beforehand (E9),
   test with `python3 body/lab/end.py`.
