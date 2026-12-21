@@ -38,6 +38,7 @@ stronghold, crystals, dragon.
 
 - 1 block in the Nether is 8 in the overworld.
 - One piece of gold armor keeps piglins peaceful.
+- Dropped items lie for 5 minutes (6000 ticks) and only despawn while their chunk is loaded. That is the clock for any trip back to a death spot; a different dimension (Nether, 8 blocks there per block here) does not fit into it on foot (U5.1).
 - Beds explode in the Nether and the End. That is weapon and danger at once.
 - In the End, crystals first; two of them stand in cages.
 - Wither: 4 soul sand and 3 skulls. Below half health arrows bounce off.

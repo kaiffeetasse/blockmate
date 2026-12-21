@@ -41,8 +41,8 @@ Why: Death 2 in run 1, all eyes of ender lost
 
 Why: no routine existed, items disappear after 5 minutes
 
-- ⬜ `U5.1` T1 is the trip worth it, is there enough time?
-- ⬜ `U5.2` T2 die, run back, collect everything, equip it
+- ✅ `U5.1` T1 is the trip worth it, is there enough time? (1 of 1, 2026-12-21)
+- ✅ `U5.2` T2 die, run back, collect everything, equip it (8 of 8, 2026-12-21)
 - ✅ `U5.3` T2 get up again after dying without a running order (8 of 8, 2026-12-20)
 
 ### U6 Secure valuables in a chest first
