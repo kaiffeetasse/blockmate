@@ -568,5 +568,17 @@
     "of": 1,
     "date": "2026-12-21",
     "note": "body, LavaTest, escape route never over or along lava"
+  },
+  "E10.1": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-21",
+    "note": "body, DragonTest"
+  },
+  "E10.2": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-21",
+    "note": "body, DragonTest"
   }
 }

@@ -19,12 +19,14 @@ import baritone.api.pathing.goals.GoalGetToBlock;
 import baritone.api.utils.Rotation;
 import baritone.api.utils.RotationUtils;
 import baritone.api.utils.input.Input;
+import gg.kai.body.decide.Dragon;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.boss.dragon.EnderDragonEntity;
 import net.minecraft.entity.boss.dragon.EnderDragonPart;
 import net.minecraft.entity.boss.dragon.phase.Phase;
 import net.minecraft.entity.boss.dragon.phase.PhaseType;
+import net.minecraft.entity.decoration.EndCrystalEntity;
 import net.minecraft.entity.mob.EndermanEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
@@ -127,8 +129,8 @@ public class KillEnderDragonTask extends Task {
             );
         }
 
-        // Crystals heal the dragon, so they go first.
-        if (!crystalsTask.isFinished()) {
+        // Crystals heal the dragon (E10.2), so they go first and nothing attacks while one is left.
+        if (!Dragon.attack(aliveCrystals(mod))) {
             setDebugState("Destroying crystals");
             return crystalsTask;
         }
@@ -160,6 +162,11 @@ public class KillEnderDragonTask extends Task {
 
     private boolean isRailingOnDragon() {
         return punkTask.getMode() == Mode.RAILING;
+    }
+
+    private static int aliveCrystals(AltoClef mod) {
+        return (int) mod.getEntityTracker().getTrackedEntities(EndCrystalEntity.class).stream()
+                .filter(EndCrystalEntity::isAlive).count();
     }
 
     private BlockPos locateExitPortalTop(AltoClef mod) {
@@ -250,8 +257,12 @@ public class KillEnderDragonTask extends Task {
             if (!dragons.isEmpty()) {
                 for (EnderDragonEntity dragon : dragons) {
                     Phase dragonPhase = dragon.getPhaseManager().getCurrent();
-                    //Debug.logInternal("PHASE: " + dragonPhase);
-                    boolean perchingOrGettingReady = dragonPhase.getType() == PhaseType.LANDING || dragonPhase.isSittingOrHovering();
+                    PhaseType<?> dragonType = dragonPhase.getType();
+                    // E10.1: fliegen, landen oder sitzen am Brunnen
+                    boolean perchingOrGettingReady = Dragon.phase(
+                            dragonType == PhaseType.LANDING || dragonType == PhaseType.LANDING_APPROACH
+                                    || dragonType == PhaseType.TAKEOFF,
+                            dragonPhase.isSittingOrHovering()) != Dragon.Phase.FLYING;
                     switch (_mode) {
                         case RAILING -> {
                             if (!perchingOrGettingReady) {

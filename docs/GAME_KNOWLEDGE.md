@@ -42,6 +42,13 @@ stronghold, crystals, dragon.
 - In the End, crystals first; two of them stand in cages.
 - Wither: 4 soul sand and 3 skulls. Below half health arrows bounce off.
 
+### Ender dragon (1.21.1, minecraft.wiki, 21.12.2026)
+
+- End crystals heal the dragon: 1 HP every 10 ticks (0.5 s) per nearby crystal, shown as a white beam. Destroying a crystal that is healing it takes 10 HP off the dragon. So no attack while a crystal still heals (E10.2).
+- It takes damage only from players and explosions, about 75 % less except on the head. While perched it ignores arrows; firework rockets from a crossbow still hit.
+- Main states: guarding (circles the pillars), strafing (after a crystal falls, fireball at the player), perching: it lands on the exit portal, 1.25 s later a 3 s breath around the portal (like a lingering potion of Harming, range 20 blocks), at most four breaths, then takeoff. After 50 HP damage while perched it takes off and the counter resets.
+- The breath cloud stays on the ground like a lingering potion: walk out of it and stay outside (E10.3).
+
 ## Enchanting, brewing, trading
 
 - 15 bookshelves with one block of air between them and the table give level 30.
