@@ -36,6 +36,7 @@ class Auftragsbuch:
                 self.verhalten.update({k: bool(v) for k, v in gespeichert.items() if k in VERHALTEN})
             except (ValueError, KeyError, TypeError):
                 os.replace(pfad, pfad.with_suffix(".kaputt"))
+        geaendert = False
         for auftrag in self.auftraege:  # die Antwort des Modells kommt nach einem Neustart nicht mehr
             if auftrag["status"] == "plant":
                 auftrag.update(status="abgebrochen", grund="Restarted while planning")
@@ -43,6 +44,9 @@ class Auftragsbuch:
                 for etappe in auftrag.get("etappen") or []:
                     if etappe.get("status") == "laeuft":
                         etappe["status"] = "gescheitert"
+                        geaendert = True
+        if geaendert:
+            self.sichern()
 
     @property
     def selbst(self) -> bool:

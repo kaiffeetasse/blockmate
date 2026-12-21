@@ -133,6 +133,7 @@ class Buch(unittest.TestCase):
         inhalt["auftraege"][-1]["etappen"][1]["status"] = "laeuft"
         self.pfad.write_text(json.dumps(inhalt), encoding="utf-8")
         self.assertEqual("gescheitert", Auftragsbuch(self.pfad).liste()[-1]["etappen"][1]["status"])
+        self.assertEqual("gescheitert", json.loads(self.pfad.read_text(encoding="utf-8"))["auftraege"][-1]["etappen"][1]["status"])
 
 
 class PlannerTodos(unittest.TestCase):
