@@ -1,0 +1,54 @@
+package gg.kai.body.decide;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** U4.1: ein Fluchtweg laeuft nie ueber oder an Lava entlang. */
+class LavaTest {
+    private static final int S = Lava.SOLID;
+    private static final int L = Lava.LAVA;
+    private static final int H = Lava.HOLE;
+
+    @Test
+    @DisplayName("fester Boden ohne Lava daneben ist begehbar")
+    void solidGroundIsSafe() {
+        assertTrue(Lava.standable(S));
+        assertFalse(Lava.standable(L), "Lava ist kein Boden");
+        assertFalse(Lava.standable(H), "Luft ueber Lava ist kein Platz");
+        assertTrue(Lava.safe(new int[]{S, S, S}, new boolean[]{false, false, false}));
+    }
+
+    @Test
+    @DisplayName("Loch oder Lava im Weg: nicht begehbar")
+    void holeOrLavaBlocksRoute() {
+        assertFalse(Lava.safe(new int[]{S, L, S}, new boolean[]{false, false, false}), "Lava im Weg");
+        assertFalse(Lava.safe(new int[]{S, H, S}, new boolean[]{false, false, false}), "Loch im Weg");
+        assertFalse(Lava.safe(new int[]{}, new boolean[]{}), "leerer Weg ist kein Weg");
+    }
+
+    @Test
+    @DisplayName("direkt an Lava entlang laufen ist kein sicherer Weg")
+    void besideLavaIsUnsafe() {
+        assertFalse(Lava.safe(new int[]{S, S, S}, new boolean[]{false, true, false}));
+    }
+
+    @Test
+    @DisplayName("nimmt die erste sichere Richtung, sonst NONE")
+    void picksFirstSafeDirection() {
+        int[][] ground = {{S, L, S}, {S, S, S}, {S, S, S}, {S, S, S}};
+        boolean[][] beside = {{false, false, false}, {false, true, false}, {false, false, false}, {false, false, false}};
+        assertEquals(2, Lava.pick(ground, beside), "0 hat Lava im Weg, 1 laeuft an Lava entlang");
+    }
+
+    @Test
+    @DisplayName("keine sichere Richtung oder zu kurz: NONE")
+    void noWayIsNone() {
+        int[][] ground = {{H, S, S}, {S, S, L}, {S, S}, {S, S, S}};
+        boolean[][] beside = {{false, false, false}, {false, false, false}, {false, false, false}, {false, true, false}};
+        assertEquals(Lava.NONE, Lava.pick(ground, beside));
+    }
+}
