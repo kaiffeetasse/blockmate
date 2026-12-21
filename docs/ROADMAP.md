@@ -181,6 +181,11 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **No crafting table or planks in the Nether** (run 16, no death, E1–E5 by 34 min): the diamond pickaxe broke
+  again (5 diamonds, 2 sticks, 0 planks, no table in the bag). U12.1 stayed quiet because its condition asks for a
+  table or 4 planks; U7.6 retried every 10–17 s and dug the bot a few blocks out, but the game task stayed in
+  "crafting table → planks → logs" with no log in reach until the standstill limit. Before a Nether trip the bot
+  should take a crafting table (and some planks) along, then the spare pickaxe can be built there.
 - **Wood for a new pickaxe in the Nether** (run 15, no death, E1–E7 by 41 min): the diamond pickaxe broke while
   travelling through the Nether and 4 diamonds were left. To craft a new one he needed a crafting table, 4 planks
   and a log; he fixed on a stem at (-197, 94, 379), 17 blocks above and 6 away, kept reporting "Trying out NEW
