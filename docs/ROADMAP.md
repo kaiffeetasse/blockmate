@@ -185,6 +185,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   travelling through the Nether and 4 diamonds were left. To craft a new one he needed a crafting table, 4 planks
   and a log; he fixed on a stem at (-197, 94, 379), 17 blocks above and 6 away, kept reporting "Trying out NEW
   pursuit / Destroy block ... Getting to block" without reaching it and stood still until the standstill limit.
+  Not fixed yet. Facts gathered: he stood in a one-block-wide, two-block-high crevice in soul sand; digging out of
+  such a crevice works in the lab ("Spalt", U7.5, 8 of 8). In the run the stuck chain reported only once in 11
+  minutes ("[stuck] 60 s ohne Fortschritt - anderer Weg" at 21:03:08); 12 s later the gamer task started over
+  ("Gamma set to 20.0" = new BeatMinecraftTask after the chain hand-back). Meanwhile "Failed to mine block ...
+  Blacklist: Try n/4" repeated every few seconds over the same unreachable stems. He had 2 crimson and 1 oak
+  plank, 2 sticks, no crafting table: one plank short of a table, and the logs were out of reach.
   Also: 3 of 14 eyes thrown to locate the stronghold left 11, one short of the 12 portal frames, so he went back
   to hunt pearls; a stock for the throws in advance would have kept E8 in reach.
 - **Dragon fight** (run 6): The bot waits on a self-built tower up to height 105 for the dragon and falls off, once

@@ -53,3 +53,49 @@ def bridge(lab) -> dict:
 
 
 BREAK_OUT = {"Bruecke": bridge}
+
+
+def crevice(lab) -> dict:
+    """U7.5 Spalt: ein Block breiter, zwei Bloecke hoher Gang in einem Glasklotz (fremde Bauart, die
+    Wegsuche darf nicht durchgraben). Norden ist zu und dahinter Luft; Ost, Sued, West sind zu und
+    dahinter bleibt es zu. Von Augenhöhe aus ist zuerst nur der obere der beiden Bloecke zu treffen
+    (in run 15 blieb der untere stehen, der Bot baute den oberen ab und lief dann gegen den unteren).
+    Nach 60 s ohne Fortschritt muss er sich hinausgraben."""
+    reset(lab)
+    y = GROUND
+    lab.rc(f"fill -3 {y} -4 3 {y + 2} 3 minecraft:glass",
+           f"fill 0 {y} 0 0 {y + 1} 0 minecraft:air",
+           f"fill 0 {y} -2 0 {y + 1} -2 minecraft:air",
+           f"tp {BOT} 0.5 {y} 0.5 0 0", f"give {BOT} minecraft:cooked_beef 16")
+    time.sleep(1)
+    box = lab.rc(f"execute if block 0 {y} -1 minecraft:glass",
+                 f"execute if block 0 {y + 1} -1 minecraft:glass",
+                 f"execute if block 1 {y} 0 minecraft:glass",
+                 f"execute if block 0 {y} 1 minecraft:glass")
+    closed = all("passed" in r for r in box)
+    deaths, start = lab.deaths(BOT), time.time()
+    order(lab, f"goto 8 {y} -8")
+    out, pos, seconds, auftrag = False, [0.5, y, 0.5], 0.0, None
+    while time.time() - start < 150:
+        time.sleep(0.5)
+        s = state(lab)
+        pos = s.get("pos") or pos
+        if lab.deaths(BOT) > deaths or pos[1] < y - 0.5:
+            auftrag = s.get("auftrag")
+            break
+        if math.floor(pos[2]) != 0:
+            out, seconds, auftrag = True, round(time.time() - start, 1), s.get("auftrag")
+            break
+    gone = lab.rc(f"execute if block 0 {y} -1 minecraft:air",
+                  f"execute if block 0 {y + 1} -1 minecraft:air")
+    dug = all("passed" in r for r in gone)
+    died, fell = lab.deaths(BOT) > deaths, pos[1] < y - 0.5
+    stop(lab)
+    reset(lab)
+    return {"ok": closed and out and dug and not died and not fell, "closed": closed, "out": out,
+            "dug": dug, "died": died, "fell": fell, "pos": [round(v, 1) for v in pos],
+            "seconds": seconds or round(time.time() - start, 1), "auftrag": auftrag}
+
+
+BREAK_OUT = {"Bruecke": bridge}
+CREVICE = {"Spalt": crevice}
