@@ -10,7 +10,7 @@
 
 Proof in real game: Wooden pickaxe in the inventory
 
-Points: **7.7 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ✅ `E1.1` T1 choose the next reachable tree (1 of 1, 2026-12-16)
 - ⬜ `E1.2` T2 fell a whole tree, nothing left floating
@@ -83,7 +83,7 @@ Points: **3.6 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **3.6 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **3.7 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room

@@ -59,6 +59,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.1` T1 no progress for 60 seconds: different path, different goal (1 of 1, 2026-12-20)
 - ✅ `U7.2` T2 start walled in and get out (8 of 8, 2026-12-20)
 - ✅ `U7.3` T2 walled in on a bridge: break out only onto solid ground (8 of 8, 2026-12-21)
+- ✅ `U7.4` T1 the search goal follows the bot: new origin when far away or after a failed try (1 of 1, 2026-12-21)
 
 ### U8 Have enough food with you
 

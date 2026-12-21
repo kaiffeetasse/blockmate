@@ -52,6 +52,8 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
             Blocks.SWEET_BERRY_BUSH
     };
     private Vec3d origin;
+    // U7.4: wo baritones Suche ansetzt; laeuft mit, statt am Anfangspunkt liegen zu bleiben.
+    private Vec3d exploreOrigin;
     //private DistanceProgressChecker _distanceProgressChecker = new DistanceProgressChecker(10, 0.1f);
     private boolean _forceExplore;
     private Task _unstuckTask = null;
@@ -136,6 +138,7 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
         timer.reset();
         mod.getClientBaritone().getPathingBehavior().forceCancel();
         origin = mod.getPlayer().getPos();
+        exploreOrigin = null;
         progressChecker.reset();
         stuckCheck.reset();
         failCounter = 0;
@@ -221,8 +224,16 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
                 }
             }
         }
-        if (!mod.getClientBaritone().getExploreProcess().isActive()) {
-            mod.getClientBaritone().getExploreProcess().explore((int) origin.getX(), (int) origin.getZ());
+        // U7.4: nicht ewig um den alten Ursprung suchen; der liegt nach einem langen Weg hunderte Bloecke zurueck.
+        boolean searchFailed = !mod.getClientBaritone().getExploreProcess().isActive();
+        boolean firstSearch = exploreOrigin == null;
+        if (firstSearch || gg.kai.body.decide.Wander.renew(
+                mod.getPlayer().getPos().distanceTo(exploreOrigin), searchFailed)) {
+            exploreOrigin = mod.getPlayer().getPos();
+            if (searchFailed && !firstSearch) {
+                Debug.logMessage("[wander] neue Suche ab " + (int) exploreOrigin.getX() + " " + (int) exploreOrigin.getZ());
+            }
+            mod.getClientBaritone().getExploreProcess().explore((int) exploreOrigin.getX(), (int) exploreOrigin.getZ());
         }
         if (!progressChecker.check(mod)) {
             progressChecker.reset();

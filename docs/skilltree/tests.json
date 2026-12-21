@@ -604,5 +604,11 @@
   "of": 1,
   "date": "2026-12-21",
   "note": "body, DeathRunTest"
+ },
+ "U7.4": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, WanderTest"
  }
 }

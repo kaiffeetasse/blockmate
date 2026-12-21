@@ -38,7 +38,7 @@ public class StuckChain extends SingleTaskChain {
     }
 
     /**
-     * U7.4: Mengen je Sorte, nicht Plaetze. In run-11 schob er zwoelf Minuten Gegenstaende zwischen Plaetzen und
+     * U7.2 (Mengen je Sorte): Mengen je Sorte, nicht Plaetze. In run-11 schob er zwoelf Minuten Gegenstaende zwischen Plaetzen und
      * Mauszeiger hin und her, und jede Verschiebung galt als Fortschritt.
      */
     private static String inventoryPrint(ClientPlayerEntity player) {
