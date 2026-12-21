@@ -48,6 +48,7 @@ stronghold, crystals, dragon.
 - It takes damage only from players and explosions, about 75 % less except on the head. While perched it ignores arrows; firework rockets from a crossbow still hit.
 - Main states: guarding (circles the pillars), strafing (after a crystal falls, fireball at the player), perching: it lands on the exit portal, 1.25 s later a 3 s breath around the portal (like a lingering potion of Harming, range 20 blocks), at most four breaths, then takeoff. After 50 HP damage while perched it takes off and the counter resets.
 - The breath cloud stays on the ground like a lingering potion: walk out of it and stay outside (E10.3).
+- Lab: `/summon ender_dragon 0 -40 0 {DragonPhase:3}` lands the dragon in the flat overworld at the map center (no fountain needed); it cycles phases 6, 7, 5 (scanning, attacking, breath) and is hittable. `DragonPhase` ids: 0 flying, 2 approach, 3 landing, 5-7 sitting, 10 hover.
 
 ## Enchanting, brewing, trading
 
