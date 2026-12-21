@@ -105,11 +105,11 @@ Points: **3.7 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: Advancement end/kill_dragon
 
-Points: **2.5 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **2.6 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ✅ `E10.1` T1 recognize dragon phase: flying, landing, perching (1 of 1, 2026-12-21)
 - ✅ `E10.2` T1 attack only when no crystal heals it (1 of 1, 2026-12-21)
-- ⬜ `E10.3` T2 leave the dragon breath and stay outside
+- ✅ `E10.3` T2 leave the dragon breath and stay outside (8 of 8, 2026-12-21)
 - ⬜ `E10.4` T2 hit the perching dragon without getting knocked back
 
 ## Part 2: Masterpieces, Easy

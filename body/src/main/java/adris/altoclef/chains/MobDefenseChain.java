@@ -159,6 +159,10 @@ public class MobDefenseChain extends SingleTaskChain {
 
     private boolean escapeDragonBreath(AltoClef mod) {
         dragonBreathTracker.updateBreath(mod);
+        // E10.3: nicht nur in der Wolke, auch in ihrer Naehe weiter weg (GoalRunAway 10), sonst bleibt er am Rand stehen.
+        for (net.minecraft.entity.AreaEffectCloudEntity cloud : mod.getEntityTracker().getTrackedEntities(net.minecraft.entity.AreaEffectCloudEntity.class)) {
+            if (cloud.isAlive() && cloud.distanceTo(mod.getPlayer()) < 12) return true;
+        }
         for (BlockPos playerIn : WorldHelper.getBlocksTouchingPlayer()) {
             if (dragonBreathTracker.isTouchingDragonBreath(playerIn)) {
                 return true;
@@ -194,6 +198,13 @@ public class MobDefenseChain extends SingleTaskChain {
             // Stop putting stuff out if we no longer need to put out a fire.
             mod.getClientBaritone().getInputOverrideHandler().setInputForceState(Input.CLICK_LEFT, false);
             wasPuttingOutFire = false;
+        }
+
+        // E10.3: im Drachenatem sofort raus und draussen bleiben, solange die Wolke steht.
+        if (escapeDragonBreath(mod)) {
+            killAura.stopShielding(mod);
+            setTask(dragonBreathTracker.getRunAwayTask());
+            return 85;
         }
 
         // Run away if a weird mob is close by.
