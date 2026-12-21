@@ -179,7 +179,14 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 - **Stuck in the Nether while looking for a warped forest** (run 14, no death, E1–E6 by 27 min): after 40 min of
   chunk search near (-1016, 65, -367) Baritone said "Failed" every 2 s, the bot stood 10 min still (0 pearls, 14
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
-  other goal) fired but could not move him.
+  other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
+  warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Wood for a new pickaxe in the Nether** (run 15, no death, E1–E7 by 41 min): the diamond pickaxe broke while
+  travelling through the Nether and 4 diamonds were left. To craft a new one he needed a crafting table, 4 planks
+  and a log; he fixed on a stem at (-197, 94, 379), 17 blocks above and 6 away, kept reporting "Trying out NEW
+  pursuit / Destroy block ... Getting to block" without reaching it and stood still until the standstill limit.
+  Also: 3 of 14 eyes thrown to locate the stronghold left 11, one short of the 12 portal frames, so he went back
+  to hunt pearls; a stock for the throws in advance would have kept E8 in reach.
 - **Dragon fight** (run 6): The bot waits on a self-built tower up to height 105 for the dragon and falls off, once
   fatally. It did not use any of the 10 beds. Belongs to E10 and U11.3. It now destroys the crystals beforehand (E9),
   test with `python3 body/lab/end.py`.
