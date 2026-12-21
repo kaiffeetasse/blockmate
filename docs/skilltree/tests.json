@@ -586,5 +586,11 @@
     "of": 8,
     "date": "2026-12-21",
     "note": "body/lab, scenarios: Atemwolke"
+  },
+  "E10.4": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-21",
+    "note": "body/lab, scenarios: Sitzender Drache"
   }
 }
