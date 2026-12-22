@@ -7,6 +7,7 @@ import adris.altoclef.tasks.construction.PutOutFireTask;
 import adris.altoclef.tasks.movement.EnterNetherPortalTask;
 import adris.altoclef.tasks.movement.EscapeFromLavaTask;
 import adris.altoclef.tasks.movement.GetToBlockTask;
+import adris.altoclef.tasks.movement.TimeoutWanderTask;
 import adris.altoclef.tasks.movement.SafeRandomShimmyTask;
 import adris.altoclef.tasksystem.TaskRunner;
 import adris.altoclef.util.ItemTarget;
@@ -59,7 +60,14 @@ public class WorldSurvivalChain extends SingleTaskChain {
 
         // Fire escape
         if (isInFire(mod)) {
-            setTask(new DoToClosestBlockTask(PutOutFireTask::new, Blocks.FIRE, Blocks.SOUL_FIRE));
+            if (gg.kai.body.decide.Fire.moveOutFirst(true, mod.getItemStorage().hasItem(Items.WATER_BUCKET),
+                    mod.getWorld().getDimension().ultrawarm())) {
+                // U11.5: im Feuer ohne Wasser (Nether) erst raus aus der Feuerzelle. Den Feuerblock zu schlagen,
+                // waehrend man in ihm steht, kostet zu viel (Run 19: 60 s gebrannt, 20 -> 0 hp).
+                setTask(new TimeoutWanderTask(4f));
+            } else {
+                setTask(new DoToClosestBlockTask(PutOutFireTask::new, Blocks.FIRE, Blocks.SOUL_FIRE));
+            }
             return 100;
         }
 

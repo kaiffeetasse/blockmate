@@ -181,6 +181,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Two deaths in the Nether** (run 19, E1–E5 by 34 min, standstill after 101 min): (1) at 47 min a hoglin, a
+  piglin brute and piglins hit him from 20 to 0 in 14 s; the retreat only started below 5 hearts (10.7) and had
+  six seconds left. Retreat now starts at 7 hearts when three or more enemies are on him (U2.1). (2) After the
+  restart he stepped through his portal into fire: 60 s burning, 20 → 0 hp, with the survival chain active (it
+  punched the fire block it stood in instead of stepping out). In the Nether, where water evaporates, he now
+  wanders out of the fire first (U11.5). U5 worked twice: after both deaths he restarted and re-geared.
 - **Stuck retries restarted the game task every 5 s** (run 18, no death, E1–E3 by 9 min): after the stone pickaxe
   the bot wanted a spare (the iron pickaxe was nearly worn), needed a crafting table → 4 planks → logs, and no
   tree was in reach. The U7.6 retry then fired every 5 s with a break-out that found nothing to break in open

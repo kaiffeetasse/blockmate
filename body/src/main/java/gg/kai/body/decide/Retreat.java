@@ -10,6 +10,10 @@ public final class Retreat {
     public static final double SAFE = 16;
     /** So nah ist ein Gegner schon am Koerper: Mauern statt weiterlaufen. */
     public static final double ON_TOP = 4;
+    /** Ab so vielen Gegnern in der Naehe zaehlt Uebermacht statt der normalen fuenf Herzen. */
+    public static final int SWARM = 3;
+    /** Bei Uebermacht zieht er sich schon ab sieben Herzen zurueck. */
+    public static final float SWARM_HEALTH = 14;
     /** Nach so langer Flucht ohne Abstand wird sofort eingemauert. */
     public static final long FLEE_MS = 8_000L;
 
@@ -23,6 +27,9 @@ public final class Retreat {
      */
     public static boolean now(float health, int enemies, boolean hasFood) {
         if (enemies <= 0) return false;
+        // U2.1: Bei Uebermacht frueher zurueck. Run 19: Bastion, Hoglin + Brute + Piglins, 20 -> 0 in 14 s;
+        // ab fuenf Herzen war es zu spaet fuer eine Mauer.
+        if (enemies >= SWARM && health <= SWARM_HEALTH) return true;
         if (health > LOW) return false;
         if (health <= 6) return true;          // drei Herzen: egal, was dabei ist
         if (!hasFood) return true;             // ohne Essen wird das nichts mehr

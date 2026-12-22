@@ -12,7 +12,7 @@ class RetreatTest {
     @DisplayName("ohne Gegner oder gesund: kein Rueckzug")
     void noNeedToRetreat() {
         assertFalse(Retreat.now(4f, 0, false), "kein Gegner");
-        assertFalse(Retreat.now(10.5f, 3, false), "gesund");
+        assertFalse(Retreat.now(15f, 3, false), "gesund");
     }
 
     @Test
@@ -33,6 +33,14 @@ class RetreatTest {
     void foodDecidesWithOneEnemy() {
         assertFalse(Retreat.now(8.5f, 1, true), "einer, mit Essen");
         assertTrue(Retreat.now(8.5f, 2, true), "zwei Gegner");
+    }
+
+    @Test
+    @DisplayName("U2.1 Uebermacht: ab drei Gegnern schon ueber fuenf Herzen zurueck")
+    void outnumberedRetreatsEarlier() {
+        assertTrue(Retreat.now(13.5f, 3, true), "drei Gegner, sieben Herzen");
+        assertFalse(Retreat.now(15f, 3, true), "drei Gegner, noch gesund");
+        assertFalse(Retreat.now(12f, 2, true), "zwei Gegner mit Essen: bleibt");
     }
 
     @Test

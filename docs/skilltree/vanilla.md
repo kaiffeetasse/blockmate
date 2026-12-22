@@ -10,7 +10,7 @@
 
 Proof in real game: Wooden pickaxe in the inventory
 
-Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ✅ `E1.1` T1 choose the next reachable tree (1 of 1, 2026-12-16)
 - ⬜ `E1.2` T2 fell a whole tree, nothing left floating
@@ -83,7 +83,7 @@ Points: **4.9 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **2.9 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **3.0 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
@@ -94,7 +94,7 @@ Points: **2.9 of 10**, reached in 0 of the last 5 runs (5 played)
 
 Proof in real game: no end crystal left
 
-Points: **3.2 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **3.3 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ✅ `E9.1` T1 check equipment: bow, 64 arrows, food, blocks, water bucket (1 of 1, 2026-12-18)
 - ✅ `E9.2` T1 which crystal first, from where to shoot (1 of 1, 2026-12-16)
@@ -105,7 +105,7 @@ Points: **3.2 of 10**, reached in 0 of the last 5 runs (5 played)
 
 Proof in real game: Advancement end/kill_dragon
 
-Points: **3.2 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **3.3 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ✅ `E10.1` T1 recognize dragon phase: flying, landing, perching (1 of 1, 2026-12-21)
 - ✅ `E10.2` T1 attack only when no crystal heals it (1 of 1, 2026-12-21)

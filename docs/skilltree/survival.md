@@ -17,7 +17,7 @@ Why: Death 1 in run 1
 
 Why: Run 1: stood around for 90 seconds at 8.5 health, then died
 
-- ✅ `U2.1` T1 when to retreat, depending on enemies and food (1 of 1, 2026-12-19)
+- ✅ `U2.1` T1 when to retreat, depending on enemies and food (1 of 1, 2026-12-22)
 - ✅ `U2.2` T2 retreat, wall in, heal, continue (16 of 16, 2026-12-20)
 - ✅ `U2.3` T2 continue while hurt as long as no enemy is in sight (24 of 24, 2026-12-16)
 
@@ -96,6 +96,7 @@ Why: Run 2: 8 damage from lava and falls in the End
 - ⬜ `U11.2` T2 burning: reach water or use a water bucket
 - ⬜ `U11.3` T2 catch a 30 block fall with a water bucket
 - ⬜ `U11.4` T2 get out of deep water with a steep bank
+- ✅ `U11.5` T1 burning in the Nether (no water to use): step out of the fire cell first (1 of 1, 2026-12-22)
 
 ### U12 Replace armor and tools in time
 
