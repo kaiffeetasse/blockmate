@@ -43,7 +43,7 @@ Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **6.9 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **6.9 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -303,3 +303,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-15 | 2026-12-21 | 1.21.1, body c88e9ca | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 95 min |
 | run-16 | 2026-12-22 | 1.21.1, body 2133b8b | E1, E2, E3, E4, E5 | none | yes | standstill after 92 min |
 | run-17 | 2026-12-22 | 1.21.1, body 8d88e46 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 77 min |
+| run-18 | 2026-12-22 | 1.21.1, body 0667066 | E1, E2, E3 | none | yes | standstill after 26 min |
