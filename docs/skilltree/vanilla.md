@@ -83,7 +83,7 @@ Points: **4.8 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **3.9 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **2.9 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
@@ -94,7 +94,7 @@ Points: **3.9 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: no end crystal left
 
-Points: **4.2 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **3.2 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ✅ `E9.1` T1 check equipment: bow, 64 arrows, food, blocks, water bucket (1 of 1, 2026-12-18)
 - ✅ `E9.2` T1 which crystal first, from where to shoot (1 of 1, 2026-12-16)
@@ -302,3 +302,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-14 | 2026-12-21 | 1.21.1, body e84fc73 | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 77 min |
 | run-15 | 2026-12-21 | 1.21.1, body c88e9ca | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 95 min |
 | run-16 | 2026-12-22 | 1.21.1, body 2133b8b | E1, E2, E3, E4, E5 | none | yes | standstill after 92 min |
+| run-17 | 2026-12-22 | 1.21.1, body 8d88e46 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 77 min |
