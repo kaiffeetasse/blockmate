@@ -58,6 +58,7 @@ Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
 - ⬜ `E5.3` T2 stand safely after going through and find the portal again
+- ✅ `E5.4` T1 building the cast: walk to the spot first, only then let Baritone place (more than 4 blocks away) (1 of 1, 2026-12-22)
 
 ### E6 Blaze rods
 

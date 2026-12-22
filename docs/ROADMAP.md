@@ -181,6 +181,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Piglin brute and a skeleton, then the cast hang again** (run 21, E1–E6 by 50 min, standstill after 84 min):
+  at 57 min a piglin brute took him from 17.6 to 2.6 hp in the Nether (the U2.1 swarm retreat did not save him);
+  after the restart (U5) a skeleton shot him at y = −3 with 5 food while he gathered for the new portal. After
+  the second restart he stood with an empty inventory at (184, 63, 68) with the task "Placing obsidian at
+  (428, −55, 132) with a cast → Place structure{...} → Letting baritone place a block": the cast place is 250
+  blocks away in a cave and Baritone's builder never walks there (run 20 had (316, −55, −138)). Fixed (E5.4):
+  PlaceBlockTask walks to the spot with a normal GetToBlock first when it is more than 4 blocks away.
 - **Crash in TimeoutWanderTask** (aborted run, E1–E7 by 47 min, no death): with U11.5 the survival chain handed the
   chain a fresh `TimeoutWanderTask`; `SingleTaskChain.onTick` asks `isFinished()` before the task's first tick ever
   sets `origin` → `NullPointerException` in `squaredDistanceTo`, the client went down. Fixed: `origin != null` in

@@ -652,5 +652,11 @@
     "of": 1,
     "date": "2026-12-22",
     "note": "body, StuckTest, Inventaraenderung zaehlt erst wenn sie steht"
+  },
+  "E5.4": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-22",
+    "note": "body, BuildTest, erst hingehen, dann bauen (ueber 4 Bloecke)"
   }
 }

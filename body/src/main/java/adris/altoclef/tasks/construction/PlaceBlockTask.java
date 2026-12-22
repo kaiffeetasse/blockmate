@@ -141,6 +141,13 @@ public class PlaceBlockTask extends Task implements ITaskRequiresGrounded {
             setDebugState("Alternative way: Trying to go above block to place block.");
             return new GetToBlockTask(target.up(), false);
         } else {
+            // E5.4: Baritone baut nur, was es erreicht. Liegt das Ziel weit weg (Run 20/21: Cast-Platz bei
+            // y = -55, 250+ Bloecke entfernt), sucht der Builder endlos und der Bot steht still. Erst hingehen.
+            double dist = Math.sqrt(mod.getPlayer().getBlockPos().getSquaredDistance(target));
+            if (gg.kai.body.decide.Build.walkFirst(dist)) {
+                setDebugState("Too far to place: walking there first.");
+                return new GetToBlockTask(target.up(), false);
+            }
             setDebugState("Letting baritone place a block.");
             // Perform baritone placement
             if (!mod.getClientBaritone().getBuilderProcess().isActive()) {
