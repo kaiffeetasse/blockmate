@@ -270,7 +270,9 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
 
         ClientPlayerEntity player = AltoClef.getInstance().getPlayer();
 
-        if (player != null && player.getPos() != null && (player.isOnGround() ||
+        // origin wird erst im ersten onTick gesetzt; eine Chain fragt isFinished aber schon davor
+        // (Run 21: NullPointerException in squaredDistanceTo, Client abgestuerzt).
+        if (player != null && player.getPos() != null && origin != null && (player.isOnGround() ||
                 player.isTouchingWater())) {
             double sqDist = player.getPos().squaredDistanceTo(origin);
             double toWander = distanceToWander + _wanderDistanceExtension;

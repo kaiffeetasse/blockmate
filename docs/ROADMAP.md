@@ -181,6 +181,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Crash in TimeoutWanderTask** (aborted run, E1–E7 by 47 min, no death): with U11.5 the survival chain handed the
+  chain a fresh `TimeoutWanderTask`; `SingleTaskChain.onTick` asks `isFinished()` before the task's first tick ever
+  sets `origin` → `NullPointerException` in `squaredDistanceTo`, the client went down. Fixed: `origin != null` in
+  `isFinished`. The aborted run gets no number; it had 7 blaze rods and 14 eyes of ender at 47 minutes.
 - **Lava in the Nether, then a hang at the portal cast** (run 20, E1–E5 by 21 min, standstill after 48 min): at
   27 min the bot fell into lava in the Nether (y ≈ 30) and burned from 13.3 to 0 in 6 s; EscapeFromLavaTask
   holds jump and sprint and even eats, but it did not get out. After the restart (U5) it stood at its old spot
