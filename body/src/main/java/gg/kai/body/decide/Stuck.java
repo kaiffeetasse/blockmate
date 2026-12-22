@@ -9,6 +9,9 @@ public final class Stuck {
     /** So lange ohne jeden Fortschritt, dann gilt der Lauf als haengend. */
     public static final long LIMIT_MS = 60_000L;
 
+    /** U7.9: So lange muss eine Inventaraenderung stehen, bevor sie als Fortschritt zaehlt. */
+    public static final long SETTLE_MS = 1_000L;
+
     /** U7.6: Wartezeit bis zum naechsten Versuch, wenn ein Ausbruchsversuch nichts gebracht hat. */
     public static final long RETRY_MS = 5_000L;
 
@@ -54,5 +57,13 @@ public final class Stuck {
             return KEEP;
         }
         return failedAttempts <= 0 ? OTHER_PATH : OTHER_GOAL;
+    }
+    /**
+     * U7.9: Eine Inventaraenderung zaehlt erst, wenn sie SETTLE_MS lang steht. Run 21: beim Warten vor einem
+     * Diamanten flackerte alle ~20 s ein Raw-Gold-Stueck ins Inventar und wieder heraus; jede Flackerei setzte
+     * den Anker neu, die Stuck-Kette schwieg, und der Bot stand 7 Minuten still.
+     */
+    public static boolean settled(String print, String anchorPrint, String pendingPrint, long pendingForMs) {
+        return !print.equals(anchorPrint) && print.equals(pendingPrint) && pendingForMs >= SETTLE_MS;
     }
 }

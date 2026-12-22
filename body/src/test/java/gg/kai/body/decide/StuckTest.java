@@ -58,4 +58,14 @@ class StuckTest {
         assertTrue(Stuck.progress(Stuck.walked(1.1, 0.4, 0), 0), "einen Block zur Seite");
         assertFalse(Stuck.progress(Stuck.walked(0.6, 2.0, 0.6), 0), "schraeg hoch: 0.85 waagerecht");
     }
+
+    @Test
+    @DisplayName("U7.9 Inventarflackern zaehlt erst, wenn die Aenderung stehen bleibt")
+    void inventoryMustSettle() {
+        String a = "{dirt=5}", b = "{dirt=5, raw_gold=1}";
+        assertFalse(Stuck.settled(b, a, b, 200), "eben erst aufgetaucht");
+        assertTrue(Stuck.settled(b, a, b, Stuck.SETTLE_MS), "eine Sekunde stabil");
+        assertFalse(Stuck.settled(a, a, b, 5_000), "wieder weg: kein Fortschritt");
+        assertFalse(Stuck.settled(b, a, "{dirt=5, raw_gold=2}", 5_000), "andere Aenderung als die schwebende");
+    }
 }

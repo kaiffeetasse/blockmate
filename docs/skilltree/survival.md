@@ -64,6 +64,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.6` T1 after a break-out that gained something: short wait, then another direction; with nothing gained: normal rhythm (1 of 1, 2026-12-21)
 - ✅ `U7.7` T1 going to a nether portal: only the lower, enterable cell is a goal (1 of 1, 2026-12-22)
 - ✅ `U7.8` T1 progress is measured horizontally: bouncing on the spot is no progress (1 of 1, 2026-12-22)
+- ✅ `U7.9` T1 a flickering inventory is no progress: a change has to settle first (1 of 1, 2026-12-22)
 
 ### U8 Have enough food with you
 

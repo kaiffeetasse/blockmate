@@ -29,6 +29,8 @@ public class StuckChain extends SingleTaskChain {
     private Task observedTask;
     private Vec3d anchorPos;
     private String anchorPrint = "";
+    private String pendingPrint = "";
+    private long pendingSinceMs;
     private long lastProgressMs;
     private int attempts;
     private long overrideUntil;
@@ -57,14 +59,27 @@ public class StuckChain extends SingleTaskChain {
     private void anchor(Vec3d pos, String print, long now) {
         anchorPos = pos;
         anchorPrint = print;
+        pendingPrint = "";
         lastProgressMs = now;
     }
 
-    private boolean progressed(Vec3d pos, String print) {
+    private boolean progressed(Vec3d pos, String print, long now) {
         if (anchorPos == null) return true;
         // U7.8: nur waagerechter Fortschritt zaehlt, Huepfen auf der Stelle nicht.
         double dist = Stuck.walked(pos.x - anchorPos.x, pos.y - anchorPos.y, pos.z - anchorPos.z);
-        return Stuck.progress(dist, print.equals(anchorPrint) ? 0 : 1);
+        if (Stuck.progress(dist, 0)) return true;
+        // U7.9: eine Inventaraenderung zaehlt erst, wenn sie kurz stehen bleibt. Run 21: ein Raw-Gold-Stueck
+        // flackerte alle ~20 s rein und wieder raus, jede Flackerei galt als Fortschritt, die Kette schwieg.
+        if (print.equals(anchorPrint)) {
+            pendingPrint = "";
+            return false;
+        }
+        if (!print.equals(pendingPrint)) {
+            pendingPrint = print;
+            pendingSinceMs = now;
+            return false;
+        }
+        return Stuck.settled(print, anchorPrint, pendingPrint, now - pendingSinceMs);
     }
 
     @Override
@@ -83,7 +98,7 @@ public class StuckChain extends SingleTaskChain {
             setTask(null);
             Vec3d pos = player.getPos();
             String print = inventoryPrint(player);
-            boolean moved = progressed(pos, print);
+            boolean moved = progressed(pos, print, now);
             if (moved) attempts = 0;
             anchor(pos, print, now);
             // U7.6: nichts geschafft -> nach kurzer Frist mit anderem Ziel weiter, nicht wieder die volle Frist.
@@ -106,7 +121,7 @@ public class StuckChain extends SingleTaskChain {
             anchor(pos, print, now);
             return Float.NEGATIVE_INFINITY;
         }
-        if (progressed(pos, print)) {
+        if (progressed(pos, print, now)) {
             attempts = 0;
             anchor(pos, print, now);
             return Float.NEGATIVE_INFINITY;

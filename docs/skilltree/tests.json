@@ -646,5 +646,11 @@
     "of": 1,
     "date": "2026-12-22",
     "note": "body, StuckTest, Fortschritt nur waagerecht (Huepfen zaehlt nicht)"
+  },
+  "U7.9": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-22",
+    "note": "body, StuckTest, Inventaraenderung zaehlt erst wenn sie steht"
   }
 }
