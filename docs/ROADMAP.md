@@ -181,6 +181,16 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Burned in a fortress, then stuck at a crafting table without food** (run 22, E1–E5 by 26 min, standstill after
+  49 min, 1 death): at 22:31 in the Nether a blaze fireball set him on fire; he kept fighting (chain Mob Defense,
+  shield up, diamond sword) while burning for 6 s and died (11.3 → 0, also hit by a zombified piglin). The
+  survival chain's fire branch did not take over (no task of its own), so U11.5 was not exercised. After the
+  restart (U5) he ended in front of a crafting table ("Getting buckets", bucket × 2) with no food, health 12,
+  food 3; the stuck chain fired every 60 s ("anderes Ziel") but the break-out found nothing and he stood still for
+  10 minutes. E5.4 was used once in this run ("Too far to place: walking there first", furnace at −73, 70, 187).
+  E6.3: gold-helmet gear already exists in BeatMinecraftTask (gather 5 raw gold, smelt, craft at priority 400,
+  equip GOLDEN_HELMET in the Nether); left as it is. Open: whether a helmet was worn in run 21 — that death had
+  a piglin brute (ignores gold armour) and piglins.
 - **Piglin brute and a skeleton, then the cast hang again** (run 21, E1–E6 by 50 min, standstill after 84 min):
   at 57 min a piglin brute took him from 17.6 to 2.6 hp in the Nether (the U2.1 swarm retreat did not save him);
   after the restart (U5) a skeleton shot him at y = −3 with 5 food while he gathered for the new portal. After
