@@ -181,6 +181,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Portal goal was the upper portal cell** (run 17, no death, E1–E7 by 56 min): after the eyes were ready the
+  bot turned back to the overworld and stood in front of its own portal; the goal was `(-2, 34, 1)`, the upper
+  cell of the 2-high portal, two blocks above the bot on y=32. `EnterNetherPortalTask.standablePortal` accepted
+  every portal block as a target. 35 `[stuck]` messages (U7.6 retries) found nothing to dig in open terrain,
+  standstill after 10 minutes. Fixed by U7.7: only the lower cell (solid ground under it, no portal under it)
+  counts as a goal.
 - **No crafting table or planks in the Nether** (run 16, no death, E1–E5 by 34 min): the diamond pickaxe broke
   again (5 diamonds, 2 sticks, 0 planks, no table in the bag). U12.1 stayed quiet because its condition asks for a
   table or 4 planks; U7.6 retried every 10–17 s and dug the bot a few blocks out, but the game task stayed in

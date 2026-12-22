@@ -90,7 +90,14 @@ public class EnterNetherPortalTask extends Task {
 
         Predicate<BlockPos> standablePortal = blockPos -> {
             if (mod.getWorld().getBlockState(blockPos).getBlock() == Blocks.NETHER_PORTAL) {
-                return goodPortal.test(blockPos);
+                // U7.7: nur die untere Zelle eines Portals ist betretbar. Die obere Zelle ist als GoalBlock
+                // nicht erreichbar (Run 17: Ziel (-2, 34, 1), Bot auf y=32, 35 Mal stuck, Stillstand).
+                if (!mod.getChunkTracker().isChunkLoaded(blockPos)) return goodPortal.test(blockPos);
+                BlockPos below = blockPos.down();
+                boolean enterable = gg.kai.body.decide.PortalCell.enterable(true,
+                        WorldHelper.isSolidBlock(below),
+                        mod.getWorld().getBlockState(below).getBlock() == Blocks.NETHER_PORTAL);
+                return enterable && goodPortal.test(blockPos);
             }
             // REQUIRE that there be solid ground beneath us, not more portal.
             if (!mod.getChunkTracker().isChunkLoaded(blockPos)) {

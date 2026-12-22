@@ -21,7 +21,7 @@ Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Stone pickaxe in the inventory
 
-Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E2.1` T2 mine stone without digging straight down
 - ⬜ `E2.2` T2 craft stone pickaxe, sword and axe
@@ -33,7 +33,7 @@ Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Iron pickaxe in the inventory
 
-Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E3.1` T2 mine iron ore and smelt it
 - ⬜ `E3.2` T2 craft bucket, shield and iron pickaxe
@@ -43,7 +43,7 @@ Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -63,7 +63,7 @@ Points: **7.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **5.8 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **5.9 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -73,7 +73,7 @@ Points: **5.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **4.8 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **4.9 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E7.1` T2 get pearls from endermen
 - ⬜ `E7.2` T2 trade pearls with piglins for gold
