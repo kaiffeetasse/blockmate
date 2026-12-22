@@ -63,7 +63,7 @@ Points: **6.9 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **4.9 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **3.9 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -73,7 +73,7 @@ Points: **4.9 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **4.9 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **3.9 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E7.1` T2 get pearls from endermen
 - ⬜ `E7.2` T2 trade pearls with piglins for gold
@@ -305,3 +305,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-17 | 2026-12-22 | 1.21.1, body 8d88e46 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 77 min |
 | run-18 | 2026-12-22 | 1.21.1, body 0667066 | E1, E2, E3 | none | yes | standstill after 26 min |
 | run-19 | 2026-12-22 | 1.21.1, body 74cd637 | E1, E2, E3, E4, E5 | was slain by Piglin; went up in flames | yes | standstill after 101 min |
+| run-20 | 2026-12-22 | 1.21.1, body 33a4c7f | E1, E2, E3, E4, E5 | tried to swim in lava | yes | standstill after 48 min |
