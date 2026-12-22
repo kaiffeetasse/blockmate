@@ -39,12 +39,14 @@ class StuckTest {
     }
 
     @Test
-    @DisplayName("U7.6 nach einem Versuch ohne Erfolg: kurze Frist, dann anderes Ziel")
+    @DisplayName("U7.6 Versuch mit Erfolg: kurze Frist, dann anderes Ziel. Ohne Erfolg: normale Frist (kein Leerlauf)")
     void retryAfterFailedAttempt() {
-        assertEquals(Stuck.LIMIT_MS, Stuck.waitAfterAttempt(true), "Fortschritt: normale Frist");
-        assertEquals(Stuck.RETRY_MS, Stuck.waitAfterAttempt(false), "nichts geschafft: kurze Frist");
+        assertEquals(Stuck.RETRY_MS, Stuck.waitAfterAttempt(true), "Fortschritt: kurze Frist");
+        assertEquals(Stuck.LIMIT_MS, Stuck.waitAfterAttempt(false), "nichts geschafft: normale Frist");
         assertTrue(Stuck.RETRY_MS < Stuck.LIMIT_MS);
         // Anker um LIMIT-RETRY zurueckgesetzt heisst: nach RETRY ist die Frist voll
         assertEquals(Stuck.OTHER_GOAL, Stuck.next(Stuck.LIMIT_MS - Stuck.RETRY_MS + Stuck.RETRY_MS, 1));
+        // Ohne Erfolg bleibt der Anker bei now: die Frist ist erst nach LIMIT wieder voll, dazwischen KEEP
+        assertEquals(Stuck.KEEP, Stuck.next(Stuck.RETRY_MS, 1));
     }
 }

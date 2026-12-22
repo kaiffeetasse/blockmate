@@ -29,12 +29,13 @@ public final class Stuck {
     }
 
     /**
-     * U7.6: Wie lange nach dem Ende eines Ausbruchsversuchs gewartet wird. Mit Fortschritt die normale
-     * Frist von vorn; ohne Fortschritt nur kurz, dann geht es mit anderem Ziel weiter (Run 15: nach dem
-     * ersten Versuch kam 11 Minuten lang kein zweiter).
+     * U7.6: Wie lange nach dem Ende eines Ausbruchsversuchs gewartet wird. Hat der Versuch etwas gebracht
+     * (Block weg, Stueck weiter), gleich noch einer mit anderem Ziel (Run 15: nach dem ersten Versuch kam
+     * 11 Minuten lang kein zweiter). Hat er gar nichts gebracht, bleibt es bei der normalen Frist - sonst
+     * reisst der 5-Sekunden-Takt die laufende Aufgabe alle 5 s neu auf und nichts kommt voran (Run 18).
      */
     public static long waitAfterAttempt(boolean progressed) {
-        return progressed ? LIMIT_MS : RETRY_MS;
+        return progressed ? RETRY_MS : LIMIT_MS;
     }
 
     /** 0 weiter, 1 anderer Weg (erstes Haengen), 2 anderes Ziel (ab dem zweiten Haengen). */

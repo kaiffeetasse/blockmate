@@ -621,7 +621,7 @@
     "passed": 1,
     "of": 1,
     "date": "2026-12-21",
-    "note": "body, StuckTest, kurze Frist nach erfolglosem Ausbruchsversuch"
+    "note": "body, StuckTest, kurze Frist nach wirksamem Ausbruch, sonst normale Frist"
   },
   "U12.1": {
     "passed": 1,
