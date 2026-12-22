@@ -18,5 +18,6 @@
   {"id": "run-17", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 8d88e46", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 77 min"},
   {"id": "run-18", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 0667066", "reached": ["E1", "E2", "E3"], "xray": true, "deaths": [], "end": "standstill after 26 min"},
   {"id": "run-19", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 74cd637", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Piglin", "went up in flames"], "end": "standstill after 101 min"},
-  {"id": "run-20", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 33a4c7f", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["tried to swim in lava"], "end": "standstill after 48 min"}
+  {"id": "run-20", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 33a4c7f", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["tried to swim in lava"], "end": "standstill after 48 min"},
+  {"id": "run-21", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 3d4c71c", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": ["was slain by Piglin Brute", "was shot by Skeleton"], "end": "standstill after 84 min"}
 ]
