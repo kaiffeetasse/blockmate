@@ -62,7 +62,9 @@ public class StuckChain extends SingleTaskChain {
 
     private boolean progressed(Vec3d pos, String print) {
         if (anchorPos == null) return true;
-        return Stuck.progress(pos.distanceTo(anchorPos), print.equals(anchorPrint) ? 0 : 1);
+        // U7.8: nur waagerechter Fortschritt zaehlt, Huepfen auf der Stelle nicht.
+        double dist = Stuck.walked(pos.x - anchorPos.x, pos.y - anchorPos.y, pos.z - anchorPos.z);
+        return Stuck.progress(dist, print.equals(anchorPrint) ? 0 : 1);
     }
 
     @Override

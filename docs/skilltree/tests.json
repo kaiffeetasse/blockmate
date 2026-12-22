@@ -640,5 +640,11 @@
     "of": 1,
     "date": "2026-12-22",
     "note": "body, FireTest, im Feuer ohne Wasser zuerst raus"
+  },
+  "U7.8": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-22",
+    "note": "body, StuckTest, Fortschritt nur waagerecht (Huepfen zaehlt nicht)"
   }
 }

@@ -181,6 +181,14 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Lava in the Nether, then a hang at the portal cast** (run 20, E1–E5 by 21 min, standstill after 48 min): at
+  27 min the bot fell into lava in the Nether (y ≈ 30) and burned from 13.3 to 0 in 6 s; EscapeFromLavaTask
+  holds jump and sprint and even eats, but it did not get out. After the restart (U5) it stood at its old spot
+  (4.3, 62–63, −7.7) for 10 minutes with the task "Construct Nether Portal → Placing obsidian at
+  (316, −55, −138) with a cast" while Baritone kept searching paths and "Duct tape: Refreshing inventory" ran
+  every ~11 s. It bounced in place (y 62.3 ↔ 63.1); the jump counted as a block of progress, so the stuck chain
+  stayed silent (0 messages). Fixed (U7.8): progress is measured horizontally only. Still open: the lava escape
+  itself and why it tried the cast 300 blocks away without walking there.
 - **Two deaths in the Nether** (run 19, E1–E5 by 34 min, standstill after 101 min): (1) at 47 min a hoglin, a
   piglin brute and piglins hit him from 20 to 0 in 14 s; the retreat only started below 5 hearts (10.7) and had
   six seconds left. Retreat now starts at 7 hearts when three or more enemies are on him (U2.1). (2) After the

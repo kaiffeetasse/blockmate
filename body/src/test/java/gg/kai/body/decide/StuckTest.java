@@ -49,4 +49,13 @@ class StuckTest {
         // Ohne Erfolg bleibt der Anker bei now: die Frist ist erst nach LIMIT wieder voll, dazwischen KEEP
         assertEquals(Stuck.KEEP, Stuck.next(Stuck.RETRY_MS, 1));
     }
+
+    @Test
+    @DisplayName("U7.8 Huepfen auf der Stelle ist kein Fortschritt")
+    void bouncingIsNoProgress() {
+        assertEquals(0.0, Stuck.walked(0, 1.25, 0), 1e-9, "nur hoch und runter");
+        assertFalse(Stuck.progress(Stuck.walked(0, 1.25, 0), 0), "Sprung zaehlt nicht");
+        assertTrue(Stuck.progress(Stuck.walked(1.1, 0.4, 0), 0), "einen Block zur Seite");
+        assertFalse(Stuck.progress(Stuck.walked(0.6, 2.0, 0.6), 0), "schraeg hoch: 0.85 waagerecht");
+    }
 }

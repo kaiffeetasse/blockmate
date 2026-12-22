@@ -24,6 +24,16 @@ public final class Stuck {
         return distance >= 1.0 || changes > 0;
     }
 
+    /**
+     * U7.8: Der Abstand fuer den Fortschritt wird waagerecht gemessen. Huepfen auf der Stelle ist keiner:
+     * Run 20 stand 10 Minuten auf x/z der gleichen Stelle (4.3, -7.7), aber y schwankte zwischen 62.3 und
+     * 63.1 - die Stuck-Kette schwieg, weil der Sprung als "ein Block weiter" zaehlte, und der Lauf endete
+     * im Stillstand.
+     */
+    public static double walked(double dx, double dy, double dz) {
+        return Math.hypot(dx, dz);
+    }
+
     public static boolean stuck(long millisWithoutProgress) {
         return millisWithoutProgress >= LIMIT_MS;
     }
