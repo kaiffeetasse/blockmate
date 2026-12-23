@@ -43,7 +43,7 @@ Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
+Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
+Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -64,7 +64,7 @@ Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **4.0 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.0 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -74,7 +74,7 @@ Points: **4.0 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **3.0 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **4.0 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E7.1` T2 get pearls from endermen
 - ⬜ `E7.2` T2 trade pearls with piglins for gold
@@ -84,7 +84,7 @@ Points: **3.0 of 10**, reached in 0 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **3.0 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **4.0 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
@@ -95,7 +95,7 @@ Points: **3.0 of 10**, reached in 0 of the last 5 runs (5 played)
 
 Proof in real game: no end crystal left
 
-Points: **3.3 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **4.3 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ✅ `E9.1` T1 check equipment: bow, 64 arrows, food, blocks, water bucket (1 of 1, 2026-12-18)
 - ✅ `E9.2` T1 which crystal first, from where to shoot (1 of 1, 2026-12-16)
@@ -309,3 +309,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-20 | 2026-12-22 | 1.21.1, body 33a4c7f | E1, E2, E3, E4, E5 | tried to swim in lava | yes | standstill after 48 min |
 | run-21 | 2026-12-22 | 1.21.1, body 3d4c71c | E1, E2, E3, E4, E5, E6 | was slain by Piglin Brute; was shot by Skeleton | yes | standstill after 84 min |
 | run-22 | 2026-12-22 | 1.21.1, body 163779a | E1, E2, E3, E4, E5 | was slain by Zombified Piglin | yes | standstill after 49 min |
+| run-23 | 2026-12-23 | 1.21.1, body 5381416 | E1, E2, E3, E4, E5, E6, E7, E8, E9 | was killed by Ender Dragon using magic | yes | standstill after 84 min |

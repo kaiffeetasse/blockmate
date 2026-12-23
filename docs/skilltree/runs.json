@@ -20,5 +20,6 @@
   {"id": "run-19", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 74cd637", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Piglin", "went up in flames"], "end": "standstill after 101 min"},
   {"id": "run-20", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 33a4c7f", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["tried to swim in lava"], "end": "standstill after 48 min"},
   {"id": "run-21", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 3d4c71c", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": ["was slain by Piglin Brute", "was shot by Skeleton"], "end": "standstill after 84 min"},
-  {"id": "run-22", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 163779a", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Zombified Piglin"], "end": "standstill after 49 min"}
+  {"id": "run-22", "date": "2026-12-22", "kind": "drache", "version": "1.21.1, body 163779a", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Zombified Piglin"], "end": "standstill after 49 min"},
+  {"id": "run-23", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body 5381416", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"], "xray": true, "deaths": ["was killed by Ender Dragon using magic"], "end": "standstill after 84 min"}
 ]
