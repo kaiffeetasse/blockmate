@@ -582,10 +582,10 @@
     "note": "body, DragonTest"
   },
   "E10.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Atemwolke"
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-23",
+    "note": "body/lab, scenarios: Atemwolke, Atemwolke im Kampf"
   },
   "E10.4": {
     "passed": 8,

@@ -120,5 +120,49 @@ def sitting_dragon(lab) -> dict:
     return {**judge_hits(damage, lowest, highest, start_y, died), "seconds": round(time.time() - start, 1)}
 
 
-SCENES = {"Atemwolke": in_breath}
+BREATH_FIGHT = 70    # so lange darf der Kampf gegen den sitzenden Drachen laufen (bis eine Atemphase vorbei ist)
+BREATH_NEED = 6.0    # so viele Sekunden Atemphase (DragonPhase 5) muessen vorkommen
+BREATH_LOSS = 8.0    # hoechstens so viel Leben darf der Atem kosten (zwei Treffer)
+
+
+def judge_breath_fight(lowest: float, died: bool, breath_seconds: float) -> dict:
+    """Gruen: Atemphase erlebt, ueberlebt, und der Atem kostet hoechstens BREATH_LOSS Leben."""
+    lost = 20.0 - lowest
+    return {"ok": breath_seconds >= BREATH_NEED and not died and lost <= BREATH_LOSS, "died": died,
+            "breath": round(breath_seconds, 1), "lost": round(lost, 1)}
+
+
+def breath_fight(lab) -> dict:
+    """E10.3 im Kampf: der sitzende Drache atmet auf den Bot, waehrend er sich an seinen Kopf railt.
+    Run 23: er stand 10 s in der Wolke, verlor 4 Leben je Sekunde und starb - der ruhende Laborfall
+    (Szene Atemwolke) war trotzdem 8/8 gruen, weil dort kein Kampf lief."""
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", "kill @e[type=minecraft:ender_dragon]", "kill @e[type=!player]", f"clear {BOT}",
+           "fill -30 -61 -30 30 -61 30 minecraft:stone", "fill -30 -60 -30 30 -45 30 minecraft:air",
+           "setblock 0 -57 0 minecraft:bedrock",
+           f"tp {BOT} 0 -60 4 0 0", f"effect clear {BOT}", f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"give {BOT} minecraft:diamond_sword", f"give {BOT} minecraft:cooked_beef 8",
+           *(f"item replace entity {BOT} armor.{slot} with minecraft:{item}" for slot, item in
+             (("head", "diamond_helmet"), ("chest", "diamond_chestplate"), ("legs", "diamond_leggings"),
+              ("feet", "diamond_boots"))))
+    time.sleep(1)
+    lab.rc("summon minecraft:ender_dragon 0 -40 0 {DragonPhase:3}")
+    lab.wait(lambda: dragon_phase(lab) in (5, 6, 7), 25, "Drache sitzt nicht")
+    lab.rc(f"effect give {BOT} minecraft:instant_health 1 10 true", "difficulty easy")
+    time.sleep(1)
+    deaths = lab.deaths(BOT)
+    send(lab, "drache")
+    start, lowest, died, breath = time.time(), 20.0, False, 0.0
+    while time.time() - start < BREATH_FIGHT and not died and breath < BREATH_NEED:
+        time.sleep(0.3)
+        died = lab.deaths(BOT) > deaths
+        lowest = min(lowest, lab.number(BOT, "Health"))
+        if dragon_phase(lab) == 5:
+            breath += 0.3
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", "kill @e[type=minecraft:ender_dragon]", "kill @e[type=!player]")
+    return {**judge_breath_fight(lowest, died, breath), "seconds": round(time.time() - start, 1)}
+
+
+SCENES = {"Atemwolke": in_breath, "Atemwolke im Kampf": breath_fight}
 SITTING = {"Sitzender Drache": sitting_dragon}

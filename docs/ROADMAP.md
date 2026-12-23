@@ -181,6 +181,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Reached the End, died to the dragon's breath** (run 23, E1–E9 by 62 min, standstill after 84 min, 1 death):
+  E6 39 min, E7 40 min, E8 55 min, E9 62 min — first end portal, first crystals, first dragon. At 02:36 in the
+  End the dragon perched and breathed on him: he stood at (−13, 62, −6) for 10 s (timeline t=3913 and t=3924 the
+  same spot) and took 4 damage per hit (`indirectMagic`), 20 → 16 → 12 → 8 → 4 → 1 → dead, moving only 5 blocks
+  in 8 s. E10.3 (leave the breath) is T2 green as an idle, open-plateau scene; the added scene "Atemwolke im
+  Kampf" (sitting dragon, `drache` task running) is green too — 0 damage in 6.3 s of breath — so it does not
+  reproduce the death yet. Not fixed.
 - **Burned in a fortress, then stuck at a crafting table without food** (run 22, E1–E5 by 26 min, standstill after
   49 min, 1 death): at 22:31 in the Nether a blaze fireball set him on fire; he kept fighting (chain Mob Defense,
   shield up, diamond sword) while burning for 6 s and died (11.3 → 0, also hit by a zombified piglin). The
