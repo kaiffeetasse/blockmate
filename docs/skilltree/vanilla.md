@@ -313,3 +313,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-22 | 2026-12-22 | 1.21.1, body 163779a | E1, E2, E3, E4, E5 | was slain by Zombified Piglin | yes | standstill after 49 min |
 | run-23 | 2026-12-23 | 1.21.1, body 5381416 | E1, E2, E3, E4, E5, E6, E7, E8, E9 | was killed by Ender Dragon using magic | yes | standstill after 84 min |
 | run-24 | 2026-12-23 | 1.21.1, body b706bbc | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 80 min |
+| run-25 | 2026-12-23 | 1.21.1, body ac0d918 | E1, E2, E3, E4, E5 | was burned to a crisp while fighting Wither Skeleton; was slain by Breeze | yes | standstill after 57 min |
