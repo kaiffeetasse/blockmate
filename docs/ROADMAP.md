@@ -181,6 +181,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Waiting for endermen to spawn while one pearl is missing** (run 27 — the best run in days: E1 0′, E2 1′,
+  E3 7′, E4 12′, E5 22′, E6 25′, E7 38′, no deaths, 10 white beds crafted from sheep with shears, 14 eyes,
+  diamond armour, standstill after 86 min): after triangulating the stronghold with thrown eyes it had 11 eyes,
+  needed one more pearl, went to the warped forest, fought an enderman (14.9 → 12.3 hp, on fire) but got no
+  pearl, then stood at (−4.5, 56, −243.5) from 16:28 with "Waiting for endermen to spawn..." — `getEnderPearlTask`
+  returns null when no enderman is reachable — while `[stuck]` fired every 60 s until the standstill. Inside the
+  warped forest it should keep walking after a short wait. Open.
 - **Stuck walking to a crafting table two blocks below** (run 26, E1–E2 by 2 min, no death, standstill after
   12 min): it wanted to cook 5 beef in a smoker and craft the smoker at the crafting table at (−108, 62, −14) but
   stood at (−106.9, 64.0, −13.2) for 9 minutes ("Doing stuff in [smoker] container: cooked_beef x 5 → Doing stuff
