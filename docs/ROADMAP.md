@@ -181,6 +181,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Stuck gathering wool for beds before the stronghold search** (run 24, E1–E7 by 51 min, no death, standstill
+  after 80 min): eyes of ender were done at 51 min, then it wanted 10 beds ("Getting beds before stronghold
+  search → Crafting bed x 10 → Shearing Sheep → Wander for Infinity blocks → Exploring"), had 1 black wool, no
+  planks and no logs, and sat in "Mining or Collecting → Waiting for calculations I think (wandering)" for 10
+  minutes; `[stuck]` fired every 60 s and the break-out found nothing, no `[Baritone] Failed` in the log. The
+  E10.5 breath fix was not exercised (the run never reached the End). Open.
 - **Reached the End, died to the dragon's breath** (run 23, E1–E9 by 62 min, standstill after 84 min, 1 death):
   E6 39 min, E7 40 min, E8 55 min, E9 62 min — first end portal, first crystals, first dragon. At 02:36 in the
   End the dragon perched and breathed on him: he stood at (−13, 62, −6) for 10 s (timeline t=3913 and t=3924 the
