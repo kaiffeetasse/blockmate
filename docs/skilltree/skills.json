@@ -346,7 +346,8 @@
    "checks": {
     "U2.1": "T1 when to retreat, depending on enemies and food",
     "U2.2": "T2 retreat, wall in, heal, continue",
-    "U2.3": "T2 continue while hurt as long as no enemy is in sight"
+    "U2.3": "T2 continue while hurt as long as no enemy is in sight",
+    "U2.4": "T1 burning counts as one more enemy: retreat at 7 hearts when on fire in the Nether (no fire resistance)"
    }
   },
   {

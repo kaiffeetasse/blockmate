@@ -61,4 +61,13 @@ class RetreatTest {
         assertFalse(Retreat.startOver(7f, 0), "kein Gegner, in Ruhe heraus");
         assertFalse(Retreat.startOver(12f, 1), "noch gesund genug");
     }
+
+    @Test
+    @DisplayName("U2.4 Brennen zaehlt als ein Gegner mehr: Rueckzug bei sieben Herzen")
+    void burningCountsAsEnemy() {
+        assertTrue(Retreat.now(13.5f, 2, true, true), "zwei Gegner und brennt: Uebermacht, 13,5 hp");
+        assertFalse(Retreat.now(13.5f, 2, true, false), "zwei Gegner, nicht am Brennen: weiter kaempfen");
+        assertFalse(Retreat.now(3f, 0, true, true), "brennt, aber kein Gegner: keine Uebermacht");
+        assertTrue(Retreat.now(5f, 1, true, true), "brennt mit einem Gegner: drei Herzen");
+    }
 }

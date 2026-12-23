@@ -37,6 +37,15 @@ public final class Retreat {
     }
 
     /**
+     * U2.4: Brennen zaehlt als ein Gegner mehr. Run 22/25: im Nether bei 13-17 hp weitergekaempft, waehrend
+     * Blaze-Feuerkugeln jeweils 5 s Brennen nachlegten (1 hp/s, 20 -> 0 in ~10 s); der Rueckzug kam erst bei
+     * 10 hp, als es zu spaet war. Ohne Gegner aendert Brennen nichts.
+     */
+    public static boolean now(float health, int enemies, boolean hasFood, boolean burning) {
+        return now(health, burning && enemies >= 1 ? enemies + 1 : enemies, hasFood);
+    }
+
+    /**
      * U2.2: Wann sofort an Ort und Stelle eingemauert wird, statt weiter wegzulaufen.
      * Ein Schwarm holt ihn sonst ein (Run 10: Zombified Piglins); auch mit wenig Leben
      * und nach zu langer Flucht ohne Abstand ist Mauern besser als Sterben.

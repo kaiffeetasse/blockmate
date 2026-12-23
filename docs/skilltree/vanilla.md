@@ -10,7 +10,7 @@
 
 Proof in real game: Wooden pickaxe in the inventory
 
-Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.2 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ✅ `E1.1` T1 choose the next reachable tree (1 of 1, 2026-12-16)
 - ⬜ `E1.2` T2 fell a whole tree, nothing left floating
@@ -53,7 +53,7 @@ Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -96,7 +96,7 @@ Points: **4.1 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: no end crystal left
 
-Points: **4.3 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **4.4 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ✅ `E9.1` T1 check equipment: bow, 64 arrows, food, blocks, water bucket (1 of 1, 2026-12-18)
 - ✅ `E9.2` T1 which crystal first, from where to shoot (1 of 1, 2026-12-16)

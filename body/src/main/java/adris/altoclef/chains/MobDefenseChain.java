@@ -315,7 +315,7 @@ public class MobDefenseChain extends SingleTaskChain {
             retreatTask = null;
         }
         if (!protecting && Retreat.now(mod.getPlayer().getHealth(),
-                mod.getEntityTracker().getHostiles().size(), mod.getFoodChain().hasFood())
+                mod.getEntityTracker().getHostiles().size(), mod.getFoodChain().hasFood(), isBurningInNether(mod))
                 && !mod.getEntityTracker().entityFound(WitchEntity.class)
                 && !escapeDragonBreath(mod) && !mod.getFoodChain().isShouldStop()) {
             retreatTask = new RetreatTask();
@@ -654,12 +654,18 @@ public class MobDefenseChain extends SingleTaskChain {
         return Optional.empty();
     }
 
+    /** U2.4: brennt im Nether (ohne Feuerresistenz) - zaehlt als ein Gegner mehr. */
+    private static boolean isBurningInNether(AltoClef mod) {
+        return mod.getPlayer().isOnFire() && !mod.getPlayer().hasStatusEffect(StatusEffects.FIRE_RESISTANCE)
+                && mod.getWorld().getDimension().ultrawarm();
+    }
+
     private boolean isInDanger(AltoClef mod) {
         boolean witchNearby = mod.getEntityTracker().entityFound(WitchEntity.class);
 
         float health = mod.getPlayer().getHealth();
         int enemies = mod.getEntityTracker().getHostiles().size();
-        if (Retreat.now(health, enemies, mod.getFoodChain().hasFood()) && !witchNearby) {
+        if (Retreat.now(health, enemies, mod.getFoodChain().hasFood(), isBurningInNether(mod)) && !witchNearby) {
             return true;
         }
         if (mod.getPlayer().hasStatusEffect(StatusEffects.WITHER) ||

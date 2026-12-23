@@ -181,6 +181,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Burned to death in a fortress, then a Breeze in a trial chamber** (run 25, E1–E5 by 16 min, 2 deaths,
+  standstill after 57 min): in the Nether at 13.6 hp a blaze fireball set him on fire; every fireball re-ignites
+  (5 s, 1 hp/s) and a wither skeleton joined: 16.9 → 0 in ~10 s while `hand=bread` (trying to eat and burning),
+  shield up and down, `chain=Mob Defense`. `Retreat.now` starts at 10 hp — too late. Fixed (U2.4, T1): burning in
+  the Nether (no fire resistance) counts as one more enemy, so the swarm threshold applies (retreat at 7 hearts).
+  After the restart the run died again: "was slain by Breeze" at (114, −22, 81) while mining for diamonds near
+  y = −20 (a trial chamber): new, open. E8.5 (bed plan) and U2.4 were not exercised in this run.
 - **Stuck gathering wool for beds before the stronghold search** (run 24, E1–E7 by 51 min, no death, standstill
   after 80 min): eyes of ender were done at 51 min, then it wanted 10 beds ("Getting beds before stronghold
   search → Crafting bed x 10 → Shearing Sheep → Wander for Infinity blocks → Exploring"), had 1 black wool, no

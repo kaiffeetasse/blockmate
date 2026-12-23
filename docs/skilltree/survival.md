@@ -20,6 +20,7 @@ Why: Run 1: stood around for 90 seconds at 8.5 health, then died
 - ✅ `U2.1` T1 when to retreat, depending on enemies and food (1 of 1, 2026-12-22)
 - ✅ `U2.2` T2 retreat, wall in, heal, continue (16 of 16, 2026-12-20)
 - ✅ `U2.3` T2 continue while hurt as long as no enemy is in sight (24 of 24, 2026-12-16)
+- ✅ `U2.4` T1 burning counts as one more enemy: retreat at 7 hearts when on fire in the Nether (no fire resistance) (1 of 1, 2026-12-23)
 
 ### U3 Defend yourself even when eating
 

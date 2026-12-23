@@ -670,5 +670,11 @@
   "of": 1,
   "date": "2026-12-23",
   "note": "body, BedsTest, Bettenplan nach 3 Minuten ohne Fortschritt aufgeben"
+ },
+ "U2.4": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-23",
+  "note": "body, RetreatTest, Brennen zaehlt als ein Gegner mehr"
  }
 }
