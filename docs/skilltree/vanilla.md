@@ -84,12 +84,13 @@ Points: **5.0 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **4.0 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **4.1 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
 - ⬜ `E8.3` T2 fill the portal and walk through
 - ✅ `E8.4` T2 fast travel: walk through the self-built nether portal even if there was no space at the destination (8 of 8, 2026-12-16)
+- ✅ `E8.5` T1 beds for the dragon are optional: after 3 minutes without a new bed or wool go to the stronghold without them (1 of 1, 2026-12-23)
 
 ### E9 Crystals
 

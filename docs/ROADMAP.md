@@ -186,7 +186,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   search → Crafting bed x 10 → Shearing Sheep → Wander for Infinity blocks → Exploring"), had 1 black wool, no
   planks and no logs, and sat in "Mining or Collecting → Waiting for calculations I think (wandering)" for 10
   minutes; `[stuck]` fired every 60 s and the break-out found nothing, no `[Baritone] Failed` in the log. The
-  E10.5 breath fix was not exercised (the run never reached the End). Open.
+  E10.5 breath fix was not exercised (the run never reached the End). Cause: `CollectBedTask` flips between
+  mining village beds and collecting wool (999999 sentinel); the wool branch picks a sheep that Baritone cannot
+  reach and re-plans every second (185 000 movements considered, open set ~4 500, growing), while the state
+  flips back and forth so the path is cancelled again and again. Fixed (E8.5, T1): after 3 minutes without a
+  new bed or wool the bed plan is dropped and the run goes on to the stronghold without beds (`No beds, regular
+  strats`, the way run 23 got to the dragon). The unreachable-sheep loop itself is still open.
 - **Reached the End, died to the dragon's breath** (run 23, E1–E9 by 62 min, standstill after 84 min, 1 death):
   E6 39 min, E7 40 min, E8 55 min, E9 62 min — first end portal, first crystals, first dragon. At 02:36 in the
   End the dragon perched and breathed on him: he stood at (−13, 62, −6) for 10 s (timeline t=3913 and t=3924 the

@@ -134,6 +134,9 @@ public class BeatMinecraftTask extends Task {
     private boolean dragonIsDead = false;
     private BlockPos endPortalCenterLocation;
     private boolean ranStrongholdLocator;
+    private boolean gaveUpOnBeds = false;
+    private long bedStallSince = -1;
+    private int bedItemsSeen = -1;
     private boolean endPortalOpened;
     private BlockPos bedSpawnLocation;
     private int cachedFilledPortalFrames = 0;
@@ -1671,13 +1674,27 @@ public class BeatMinecraftTask extends Task {
             }
             ranStrongholdLocator = true;
             // Get beds before starting our portal location.
-            if (WorldHelper.getCurrentDimension() == Dimension.OVERWORLD && needsBeds(mod)) {
-                setDebugState("Getting beds before stronghold search.");
-                if (!mod.getClientBaritone().getExploreProcess().isActive() && timer1.elapsed()) {
-                    timer1.reset();
+            if (WorldHelper.getCurrentDimension() == Dimension.OVERWORLD && needsBeds(mod) && !gaveUpOnBeds) {
+                // E8.5: Betten sind optional. Ohne Fortschritt (neue Betten oder Wolle) nicht ewig suchen:
+                // Run 24 hing 10 Minuten an unerreichbaren Schafen und endete im Stillstand.
+                int bedItems = itemStorage.getItemCount(ItemHelper.BED) + itemStorage.getItemCount(ItemHelper.WOOL);
+                long now = System.currentTimeMillis();
+                if (bedStallSince < 0 || bedItems != bedItemsSeen) {
+                    bedItemsSeen = bedItems;
+                    bedStallSince = now;
                 }
-                getBedTask = getBedTask(mod);
-                return getBedTask;
+                if (gg.kai.body.decide.Beds.giveUp(true, now - bedStallSince)) {
+                    gaveUpOnBeds = true;
+                    getBedTask = null;
+                    mod.log("Giving up on beds (no progress), going without them.");
+                } else {
+                    setDebugState("Getting beds before stronghold search.");
+                    if (!mod.getClientBaritone().getExploreProcess().isActive() && timer1.elapsed()) {
+                        timer1.reset();
+                    }
+                    getBedTask = getBedTask(mod);
+                    return getBedTask;
+                }
             } else {
                 getBedTask = null;
             }
