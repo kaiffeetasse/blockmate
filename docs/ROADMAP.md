@@ -187,7 +187,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   in crafting_table container: [[smoker]] → Walking to container... −108, 62, −14 → CraftGenericWithRecipeBooksTask
   (w/ RECIPE): Recipe{minecraft:smoker} → Receiving output → Quick moving output"); `[stuck]` fired every 60 s and
   the break-out found nothing, and only one `movements considered` line in the whole log — Baritone was not even
-  asked. Open.
+  asked. Cause: `BeatMinecraftTask.addCookFoodTasks` (priority 125 = 5 raw beef × 25) always builds a
+  `SmeltInSmokerTask`; with no smoker the task builds one: "Getting container item → Doing stuff in crafting_table
+  container [[smoker]] → CraftGenericWithRecipeBooksTask" looped silently between "Walking to container" and
+  "Receiving output / Quick moving output" (a QUICK_MOVE on an empty output slot every tick), interleaved with
+  "Getting Fuel / Collect fuel x6 / Mine and collect [coal]". Fixed (U8.5, T1): no smoker in reach and none carried
+  but a furnace at hand (inventory or known block) → `SmeltInFurnaceTask`; wired in `addCookFoodTasks` and
+  `CollectMeatTask`. The silent recipe-book loop itself is still open; U8.5 was not yet exercised in a run.
 - **Burned to death in a fortress, then a Breeze in a trial chamber** (run 25, E1–E5 by 16 min, 2 deaths,
   standstill after 57 min): in the Nether at 13.6 hp a blaze fireball set him on fire; every fireball re-ignites
   (5 s, 1 hp/s) and a wither skeleton joined: 16.9 → 0 in ~10 s while `hand=bread` (trying to eat and burning),

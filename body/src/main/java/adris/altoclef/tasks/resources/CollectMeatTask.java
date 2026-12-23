@@ -3,6 +3,7 @@ package adris.altoclef.tasks.resources;
 import adris.altoclef.AltoClef;
 import adris.altoclef.TaskCatalogue;
 import adris.altoclef.multiversion.item.ItemVer;
+import adris.altoclef.tasks.container.SmeltInFurnaceTask;
 import adris.altoclef.tasks.container.SmeltInSmokerTask;
 import adris.altoclef.tasks.movement.PickupDroppedItemTask;
 import adris.altoclef.tasks.movement.TimeoutWanderTask;
@@ -11,13 +12,16 @@ import adris.altoclef.util.ItemTarget;
 import adris.altoclef.util.SmeltTarget;
 import adris.altoclef.util.helpers.ItemHelper;
 import adris.altoclef.util.helpers.StorageHelper;
+import adris.altoclef.util.helpers.WorldHelper;
 import adris.altoclef.util.slots.SmokerSlot;
 import adris.altoclef.util.time.TimerGame;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.passive.*;
 import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.SmokerScreenHandler;
@@ -107,7 +111,15 @@ public class CollectMeatTask extends Task {
                 if (rawCount > 0) {
                     //Debug.logMessage("STARTING COOK OF " + cookable.getRaw().getTranslationKey());
                     int toSmelt = rawCount + mod.getItemStorage().getItemCount(cookable.getCooked());
-                    smeltTask = new SmeltInSmokerTask(new SmeltTarget(new ItemTarget(cookable.cookedFood, toSmelt), new ItemTarget(cookable.rawFood, rawCount)));
+                    SmeltTarget cookTarget = new SmeltTarget(new ItemTarget(cookable.cookedFood, toSmelt), new ItemTarget(cookable.rawFood, rawCount));
+                    // U8.5: ohne Rauchfang tut es der Ofen.
+                    if (gg.kai.body.decide.Cooking.oven(
+                            mod.getBlockScanner().getNearestBlock(mod.getPlayer().getPos(), WorldHelper::canReach, Blocks.SMOKER).isPresent(),
+                            mod.getItemStorage().hasItem(Items.SMOKER),
+                            mod.getItemStorage().hasItem(Items.FURNACE) || mod.getBlockScanner().anyFound(Blocks.FURNACE))) {
+                        return new SmeltInFurnaceTask(cookTarget);
+                    }
+                    smeltTask = new SmeltInSmokerTask(cookTarget);
                     smeltTask.ignoreMaterials();
                     return smeltTask;
                 }

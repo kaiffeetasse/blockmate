@@ -676,5 +676,11 @@
   "of": 1,
   "date": "2026-12-23",
   "note": "body, RetreatTest, Brennen zaehlt als ein Gegner mehr"
+ },
+ "U8.5": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-23",
+  "note": "body, CookingTest, Rauchfang oder Ofen"
  }
 }

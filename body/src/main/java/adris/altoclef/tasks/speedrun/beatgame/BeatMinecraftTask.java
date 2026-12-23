@@ -525,7 +525,15 @@ public class BeatMinecraftTask extends Task {
 
                 SmeltTarget target = new SmeltTarget(new ItemTarget(cookable.cookedFood, toSmelt), new ItemTarget(cookable.rawFood, rawCount));
 
-                pair.setLeft(new SmeltInSmokerTask(target));
+                // U8.5: ohne Rauchfang tut es der Ofen (Run 26: 12 Minuten am "[[smoker]]" an der Werkbank gehangen).
+                if (gg.kai.body.decide.Cooking.oven(
+                        a.getBlockScanner().getNearestBlock(a.getPlayer().getPos(), WorldHelper::canReach, Blocks.SMOKER).isPresent(),
+                        a.getItemStorage().hasItem(Items.SMOKER),
+                        a.getItemStorage().hasItem(Items.FURNACE) || a.getBlockScanner().anyFound(Blocks.FURNACE))) {
+                    pair.setLeft(new SmeltInFurnaceTask(target));
+                } else {
+                    pair.setLeft(new SmeltInSmokerTask(target));
+                }
                 pair.setRight(priority);
 
                 return pair;
