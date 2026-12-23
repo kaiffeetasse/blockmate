@@ -33,7 +33,38 @@ public class DragonBreathTracker {
         return new RunAwayFromDragonsBreathTask();
     }
 
+    private DragonBreathTracker dragonBreathTracker() {
+        return this;
+    }
+
     private class RunAwayFromDragonsBreathTask extends CustomBaritoneGoalTask {
+
+        private long lastGoalMs;
+
+        @Override
+        protected Task onTick() {
+            AltoClef mod = AltoClef.getInstance();
+            long now = System.currentTimeMillis();
+            boolean touching = false;
+            for (BlockPos pos : WorldHelper.getBlocksTouchingPlayer()) {
+                if (dragonBreathTracker().isTouchingDragonBreath(pos)) {
+                    touching = true;
+                    break;
+                }
+            }
+            // E10.5: Ziel neu rechnen, wenn es erreicht ist oder der Atem wieder auf ihm steht.
+            if (cachedGoal == null || gg.kai.body.decide.Breath.refreshGoal(isFinished(), touching, now - lastGoalMs)) {
+                cachedGoal = newGoal(mod);
+                lastGoalMs = now;
+            }
+            // E10.5: ein fremdes, liegengebliebenes Ziel (Rail-Task auf den Brunnen) haelt Baritones Prozess
+            // "aktiv"; CustomBaritoneGoalTask setzt sein Ziel dann nie (Run 23: 10 s im Atem, kein A* im Log).
+            var process = mod.getClientBaritone().getCustomGoalProcess();
+            if (gg.kai.body.decide.Breath.foreignGoal(process.isActive(), cachedGoal.equals(process.getGoal()))) {
+                process.onLostControl();
+            }
+            return super.onTick();
+        }
 
         @Override
         protected void onStart() {

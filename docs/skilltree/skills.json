@@ -1,69 +1,799 @@
 {
-  "next": ["U4"],
-  "stages": [
-    {"id": "E1", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Wood", "proof": "Wooden pickaxe in the inventory", "checks": {"E1.1": "T1 choose the next reachable tree", "E1.2": "T2 fell a whole tree, nothing left floating", "E1.3": "T2 craft planks, sticks, crafting table and wooden pickaxe", "E1.4": "T2 chop down a tree on request without asking for a count"}},
-    {"id": "E2", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Stone", "proof": "Stone pickaxe in the inventory", "checks": {"E2.1": "T2 mine stone without digging straight down", "E2.2": "T2 craft stone pickaxe, sword and axe", "E2.3": "T2 build a furnace and smelt something", "E2.4": "T2 smelt charcoal with wood as fuel when there is no coal", "E2.5": "T2 craft red dye from a poppy"}},
-    {"id": "E3", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Iron", "proof": "Iron pickaxe in the inventory", "checks": {"E3.1": "T2 mine iron ore and smelt it", "E3.2": "T2 craft bucket, shield and iron pickaxe", "E3.3": "T1 what does the iron buy first: pickaxe, bucket, shield, armor"}},
-    {"id": "E4", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Diamond", "proof": "Diamond pickaxe in the inventory", "checks": {"E4.1": "T2 dig safely to height -54, below are caves full of lava", "E4.2": "T2 mine diamonds next to lava without losing them", "E4.3": "T1 order: pickaxe, sword, armor"}},
-    {"id": "E5", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Nether", "proof": "Enter dimension the_nether", "checks": {"E5.1": "T2 collect lava and water with the bucket", "E5.2": "T2 pour lava and water into a portal and light it", "E5.3": "T2 stand safely after going through and find the portal again", "E5.4": "T1 building the cast: walk to the spot first, only then let Baritone place (more than 4 blocks away)"}},
-    {"id": "E6", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Blaze rods", "proof": "6 blaze rods collected, enough for 12 eyes of ender", "checks": {"E6.1": "T1 choose a search direction for the nether fortress", "E6.2": "T2 defeat a blaze without burning", "E6.3": "T2 keep piglins peaceful with gold armor"}},
-    {"id": "E7", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Eyes of ender", "proof": "12 eyes of ender in the inventory", "checks": {"E7.1": "T2 get pearls from endermen", "E7.2": "T2 trade pearls with piglins for gold", "E7.3": "T2 craft blaze powder and eyes of ender"}},
-    {"id": "E8", "branch": "drache", "group": "Part 1: Dragon Run", "title": "End portal", "proof": "Enter dimension the_end", "checks": {"E8.1": "T1 calculate the stronghold from two throws", "E8.2": "T2 dig to the stronghold and find the portal room", "E8.3": "T2 fill the portal and walk through", "E8.4": "T2 fast travel: walk through the self-built nether portal even if there was no space at the destination"}},
-    {"id": "E9", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Crystals", "proof": "no end crystal left", "checks": {"E9.1": "T1 check equipment: bow, 64 arrows, food, blocks, water bucket", "E9.2": "T1 which crystal first, from where to shoot", "E9.3": "T2 shoot a crystal on a tower 30 blocks high", "E9.4": "T2 crystal in a cage: build up, destroy, get down safely"}},
-    {"id": "E10", "branch": "drache", "group": "Part 1: Dragon Run", "title": "Dragon", "proof": "Advancement end/kill_dragon", "checks": {"E10.1": "T1 recognize dragon phase: flying, landing, perching", "E10.2": "T1 attack only when no crystal heals it", "E10.3": "T2 leave the dragon breath and stay outside", "E10.4": "T2 hit the perching dragon without getting knocked back"}},
-    {"id": "M1", "branch": "meister", "group": "Part 2: Masterpieces, Easy", "title": "Archery", "proof": "8 of 10 arrows hit a target block from 20 blocks away (stat target_hit)", "checks": {"M1.1": "T1 trajectory: angle for distance and height", "M1.2": "T2 hit a stationary target at 10, 20 and 30 blocks", "M1.3": "T2 hit a moving skeleton with lead"}},
-    {"id": "M2", "branch": "meister", "group": "Part 2: Masterpieces, Easy", "title": "Breed animals", "proof": "2 cows become 10, all in a closed pen (stat animals_bred)", "checks": {"M2.1": "T2 build a pen with a gate that is tight", "M2.2": "T2 lure animals inside with food", "M2.3": "T2 feed them, wait for offspring, nobody escapes"}},
-    {"id": "M3", "branch": "meister", "group": "Part 2: Masterpieces, Easy", "title": "Fishing", "proof": "10 fish caught (stat fish_caught)", "checks": {"M3.1": "T2 craft a fishing rod and cast at water", "M3.2": "T2 reel in on the bite, 3 catches in a row", "M3.3": "T2 go fishing on request and catch a cod"}},
-    {"id": "M4", "branch": "meister", "group": "Part 2: Masterpieces, Easy", "title": "Large field", "proof": "9x9 field with water, harvested and replanted twice, 64 wheat in the chest", "checks": {"M4.1": "T1 field plan: every farmland at most 4 blocks from water", "M4.2": "T2 build it without trampling farmland", "M4.3": "T2 harvest only ripe crops and replant immediately"}},
-    {"id": "M5", "branch": "meister", "group": "Part 2: Masterpieces, Medium", "title": "Trade with villagers", "proof": "10 trades, emeralds earned and spent (stat traded_with_villager)", "checks": {"M5.1": "T1 pick a worthwhile offer", "M5.2": "T2 assign a profession via workstation", "M5.3": "T2 sell and buy, inventory matches afterwards", "M5.4": "T2 trade with a nearby villager on request"}},
-    {"id": "M6", "branch": "meister", "group": "Part 2: Masterpieces, Medium", "title": "Enchanting", "proof": "Table with 15 bookshelves, diamond tool enchanted at level 30 (advancement story/enchant_item)", "checks": {"M6.1": "T1 layout of the 15 bookshelves", "M6.2": "T2 build the table until level 30 is offered", "M6.3": "T2 enchant a tool with lapis", "M6.4": "T2 enchant a sword at a nearby table on request"}},
-    {"id": "M7", "branch": "meister", "group": "Part 2: Masterpieces, Medium", "title": "Redstone door", "proof": "2x2 piston door opens and closes by button, 10 out of 10 times", "checks": {"M7.1": "T1 check circuit plan: signal arrives everywhere", "M7.2": "T2 lever switches lamp over 20 blocks with repeater", "M7.3": "T2 build piston door from plan and walk through"}},
-    {"id": "M8", "branch": "meister", "group": "Part 2: Masterpieces, Medium", "title": "Brew potions", "proof": "3 potions of fire resistance and 3 of healing (advancement nether/brew_potion)", "checks": {"M8.1": "T1 ingredients and order per potion", "M8.2": "T2 operate brewing stand: 3 bottles, blaze powder, ingredient", "M8.3": "T2 drink potion at the right moment", "M8.4": "T2 brew a healing potion at a nearby brewing stand on request"}},
-    {"id": "M9", "branch": "meister", "group": "Part 2: Masterpieces, Medium", "title": "Automatic sugar cane farm", "proof": "64 sugar cane in the chest without the bot intervening", "checks": {"M9.1": "T2 observer triggers piston", "M9.2": "T2 hoppers bring everything to the chest", "M9.3": "T2 runs for 10 minutes without clogging"}},
-    {"id": "M10", "branch": "meister", "group": "Part 2: Masterpieces, Hard", "title": "Mob farm", "proof": "64 loot items in the chest and experience level 30", "checks": {"M10.1": "T1 plan the platform so mobs spawn only there", "M10.2": "T2 drop shaft: mobs survive with one heart", "M10.3": "T2 safe place to hit them"}},
-    {"id": "M11", "branch": "meister", "group": "Part 2: Masterpieces, Hard", "title": "Cure zombie villagers", "proof": "Advancement story/cure_zombie_villager", "checks": {"M11.1": "T2 lock up the zombie villager, keep out the sun", "M11.2": "T2 throw potion of weakness and give golden apple"}},
-    {"id": "M12", "branch": "meister", "group": "Part 2: Masterpieces, Hard", "title": "Iron farm", "proof": "64 iron per hour in the chest without the bot intervening", "checks": {"M12.1": "T2 bring villagers to their place with boat or minecart", "M12.2": "T2 golem appears and is washed into the trap", "M12.3": "T2 one hour of operation without failure"}},
-    {"id": "M13", "branch": "meister", "group": "Part 2: Masterpieces, Hard", "title": "Netherite", "proof": "Netherite pickaxe in the inventory", "checks": {"M13.1": "T2 blast ancient debris at height 15 with beds and survive", "M13.2": "T2 craft ingots", "M13.3": "T2 upgrade at the smithing table"}},
-    {"id": "M14", "branch": "meister", "group": "Part 2: Masterpieces, Hard", "title": "Repel a raid", "proof": "Advancement adventure/hero_of_the_village", "checks": {"M14.1": "T1 target first: evokers before pillagers", "M14.2": "T2 defeat one wave without hitting villagers", "M14.3": "T2 survive all waves"}},
-    {"id": "M15", "branch": "meister", "group": "Part 2: Masterpieces, Master", "title": "Elytra", "proof": "Advancement end/elytra and 500 blocks flown (stat aviate_one_cm)", "checks": {"M15.1": "T2 walk through the end gate and land safely", "M15.2": "T2 defeat a shulker and survive levitation", "M15.3": "T2 fly with rockets and land without damage"}},
-    {"id": "M16", "branch": "meister", "group": "Part 2: Masterpieces, Master", "title": "Wither and beacon", "proof": "Advancement nether/create_beacon", "checks": {"M16.1": "T2 collect 3 wither skeleton skulls", "M16.2": "T2 defeat the wither in a tunnel", "M16.3": "T2 build the pyramid and activate the beacon"}},
-    {"id": "U1", "branch": "ueberleben", "group": "Applies to every stage", "title": "Finish eating under fire", "proof": "Death 1 in run 1", "checks": {"U1.1": "T1 never raise the shield in the middle of a bite", "U1.2": "T2 eat under skeleton fire, no bite interrupted by the shield"}},
-    {"id": "U2", "branch": "ueberleben", "group": "Applies to every stage", "title": "Get to safety at low health", "proof": "Run 1: stood around for 90 seconds at 8.5 health, then died", "checks": {"U2.1": "T1 when to retreat, depending on enemies and food", "U2.2": "T2 retreat, wall in, heal, continue", "U2.3": "T2 continue while hurt as long as no enemy is in sight"}},
-    {"id": "U3", "branch": "ueberleben", "group": "Applies to every stage", "title": "Defend yourself even when eating", "proof": "Defense was completely off while eating", "checks": {"U3.1": "T1 fight, eat or flee first?", "U3.2": "T2 zombie attacks while eating, bot survives", "U3.3": "T2 kill requested mobs, spare players, tamed and named animals"}},
-    {"id": "U4", "branch": "ueberleben", "group": "Applies to every stage", "title": "Avoid lava, even in combat", "proof": "Death 2 in run 1, all eyes of ender lost", "checks": {"U4.1": "T1 escape route never runs along lava", "U4.2": "T2 fight on an island in a lava lake without falling", "U4.3": "T2 mine a block next to lava: seal the hole immediately, no damage"}},
-    {"id": "U5", "branch": "ueberleben", "group": "Applies to every stage", "title": "Collect your items after death", "proof": "no routine existed, items disappear after 5 minutes", "checks": {"U5.1": "T1 is the trip worth it, is there enough time?", "U5.2": "T2 die, run back, collect everything, equip it", "U5.3": "T2 get up again after dying without a running order"}},
-    {"id": "U6", "branch": "ueberleben", "group": "Applies to every stage", "title": "Secure valuables in a chest first", "proof": "Run 1: 14 eyes of ender lost in lava", "checks": {"U6.1": "T1 what stays in the chest, what comes along?", "U6.2": "T2 fill the chest and find it again"}},
-    {"id": "U7", "branch": "ueberleben", "group": "Applies to every stage", "title": "Recognize being stuck", "proof": "Run 2: 10 minutes of standing still at 5 health", "checks": {"U7.1": "T1 no progress for 60 seconds: different path, different goal", "U7.2": "T2 start walled in and get out", "U7.3": "T2 walled in on a bridge: break out only onto solid ground", "U7.4": "T1 the search goal follows the bot: new origin when far away or after a failed try", "U7.5": "T2 stuck in a one-block-wide crevice: dig out towards the air", "U7.6": "T1 after a break-out that gained something: short wait, then another direction; with nothing gained: normal rhythm", "U7.7": "T1 going to a nether portal: only the lower, enterable cell is a goal", "U7.8": "T1 progress is measured horizontally: bouncing on the spot is no progress", "U7.9": "T1 a flickering inventory is no progress: a change has to settle first"}},
-    {"id": "U8", "branch": "ueberleben", "group": "Applies to every stage", "title": "Have enough food with you", "proof": "Run 2: empty in the End after 40 minutes, dead 13 minutes later", "checks": {"U8.1": "T1 requirement per stage: the End needs at least 32 cooked pieces", "U8.2": "T2 stock below 8: refill before continuing", "U8.3": "T2 eat on request and report hunger honestly", "U8.4": "T1 hurt with an enemy nearby that has not hit for 3 s: eats first"}},
-    {"id": "U9", "branch": "ueberleben", "group": "Applies to every stage", "title": "Survive the night", "proof": "almost all monsters come at night", "checks": {"U9.1": "T1 sleep, wall in or keep working underground?", "U9.2": "T2 one night outdoors without damage", "U9.3": "T2 sleep on request in a nearby bed or one it places"}},
-    {"id": "U10", "branch": "ueberleben", "group": "Applies to every stage", "title": "Keep distance from creepers", "proof": "one explosion kills without armor and destroys builds", "checks": {"U10.1": "T1 keep distance or attack and back off", "U10.2": "T2 3 creepers in a row, no explosion"}},
-    {"id": "U11", "branch": "ueberleben", "group": "Applies to every stage", "title": "Avoid drowning, suffocating, fire and falls", "proof": "Run 2: 8 damage from lava and falls in the End", "checks": {"U11.1": "T2 surface in time", "U11.2": "T2 burning: reach water or use a water bucket", "U11.3": "T2 catch a 30 block fall with a water bucket", "U11.4": "T2 get out of deep water with a steep bank", "U11.5": "T1 burning in the Nether (no water to use): step out of the fire cell first"}},
-    {"id": "U12", "branch": "ueberleben", "group": "Applies to every stage", "title": "Replace armor and tools in time", "proof": "after death in run 2 only stone tools were left", "checks": {"U12.1": "T1 replace when less than 10 % durability remains", "U12.2": "T2 always wear the best armor", "U12.3": "T1 calculate tool needs before digging", "U12.4": "T2 keep playing with a second identical armor piece in the inventory", "U12.5": "T2 wear armor, hold a tool and take off armor on request"}},
-    {"id": "U13", "branch": "ueberleben", "group": "Applies to every stage", "title": "Do not anger endermen", "proof": "Run 2: 23 hits from endermen in the End", "checks": {"U13.1": "T1 never look at an enderman's head", "U13.2": "T2 work between endermen for 5 minutes without attack", "U13.3": "T2 defeat an angry enderman under a 2 block high roof"}},
-    {"id": "B1", "branch": "blockmate", "group": "Accompanying", "title": "Follow", "proof": "30 minutes at most 10 blocks away, also through doors, boats and portals", "checks": {"B1.1": "T2 follow through a door and up stairs", "B1.2": "T2 follow in a boat", "B1.3": "T2 follow through a portal"}},
-    {"id": "B2", "branch": "blockmate", "group": "Accompanying", "title": "Wait and come here", "proof": "stays put, comes when called from 200 blocks away", "checks": {"B2.1": "T2 wait without walking away", "B2.2": "T2 come here from 200 blocks away", "B2.3": "T2 walk to a nearby animal by name", "B2.4": "T2 jump on request", "B2.5": "T2 explore the area and find a nearby village", "B2.6": "T2 get into a boat on request", "B2.7": "T2 ride a horse on request"}},
-    {"id": "B3", "branch": "blockmate", "group": "Accompanying", "title": "Protect", "proof": "attacks what attacks Kai, never hits Kai", "checks": {"B3.1": "T1 who attacks Kai?", "B3.2": "T2 defeat two zombies attacking Kai, no hit on Kai"}},
-    {"id": "B4", "branch": "blockmate", "group": "Collecting", "title": "Deliver quantities", "proof": "1000 wood in the right chest, every tree replanted", "checks": {"B4.1": "T1 split quantity into trips", "B4.2": "T2 deliver 64 wood and replant", "B4.3": "T2 plant a sapling on request in a free spot", "B4.4": "T2 fell every started tree completely, no log left hanging", "B4.5": "T2 one tree after the other, never two started at once"}},
-    {"id": "B5", "branch": "blockmate", "group": "Collecting", "title": "Standing order", "proof": "food chest stays at 64 or more for a whole game evening", "checks": {"B5.1": "T1 when to refill?", "B5.2": "T2 empty the chest, bot refills"}},
-    {"id": "B6", "branch": "blockmate", "group": "Farm", "title": "Work a field", "proof": "3 harvests without a gap in the field", "checks": {"B6.1": "T2 harvest a mixed field and replant matching seeds", "B6.2": "T2 repair trampled farmland", "B6.3": "T2 harvest ripe wheat and plant seeds on request"}},
-    {"id": "B7", "branch": "blockmate", "group": "Farm", "title": "Keep livestock", "proof": "10 of each species in the pen, surplus processed", "checks": {"B7.1": "T1 breed or slaughter?", "B7.2": "T2 reduce stock from 14 to 10, spare the young", "B7.3": "T2 milk a cow on request", "B7.4": "T2 breed cows, feed chickens and tame a wolf on request"}},
-    {"id": "B8", "branch": "blockmate", "group": "Storage", "title": "Sort chests", "proof": "every item is in the chest with its sign", "checks": {"B8.1": "T1 assign an item to a sign", "B8.2": "T2 sort a mixed chest into 4 labelled ones, nothing missing", "B8.3": "T2 sort a mixed chest into stacked slots on request"}},
-    {"id": "B9", "branch": "blockmate", "group": "Storage", "title": "Find things again", "proof": "\"where are my diamonds?\": right chest, right amount", "checks": {"B9.1": "T1 update stock list after taking items", "B9.2": "T2 find 3 items in 6 chests", "B9.3": "T2 report what is in a nearby chest"}},
-    {"id": "B10", "branch": "blockmate", "group": "Building", "title": "Nether portal next to the house", "proof": "portal burns, at most 10 blocks from the house, house intact", "checks": {"B10.1": "T1 find a free building spot", "B10.2": "T2 build and light the portal", "B10.3": "T2 build and light a nether portal on request"}},
-    {"id": "B11", "branch": "blockmate", "group": "Building", "title": "Build from a blueprint", "proof": "house from a blueprint file, every block correct", "checks": {"B11.1": "T1 material list and order from the blueprint", "B11.2": "T2 5x5 hut with roof and door, scaffolding removed", "B11.3": "T1 house check: floor, walls, roof, door, light, nothing floating", "B11.4": "T2 half-timbered house 9x11 with pitched roof, every block correct, scaffolding removed", "B11.5": "T1 blueprint meets the measurable building rules from GAME_KNOWLEDGE"}},
-    {"id": "B12", "branch": "blockmate", "group": "Building", "title": "Build from a description", "proof": "shows the plan first, builds after yes, result matches the plan", "checks": {"B12.1": "T1 description yields a valid blueprint", "B12.2": "T2 without yes nothing is built", "B12.3": "T2 build a wall and a bridge over water on request"}},
-    {"id": "B13", "branch": "blockmate", "group": "Building", "title": "Repair damage", "proof": "creeper hole restored to previous state", "checks": {"B13.1": "T1 calculate difference from last state", "B13.2": "T2 close hole in wall and floor", "B13.3": "T2 repair a damaged tool at a nearby anvil on request"}},
-    {"id": "B14", "branch": "blockmate", "group": "Building", "title": "Light up the area", "proof": "nothing hostile can spawn within 32 blocks", "checks": {"B14.1": "T1 as few torches as possible for an area", "B14.2": "T2 find dark spots and light them"}},
-    {"id": "B15", "branch": "blockmate", "group": "Talking", "title": "Understand orders", "proof": "20 example sentences, each correct order or matching question", "checks": {"B15.1": "T1 order is complete, otherwise ask", "B15.2": "T1 list of 20 example sentences", "B15.3": "T2 execute whispered order and deliver to the player", "B15.4": "T2 whole iron set, three things in one sentence, \"give me everything\""}},
-    {"id": "B16", "branch": "blockmate", "group": "Talking", "title": "React immediately", "proof": "\"stop\" and \"what are you doing?\" within 2 seconds, even mid-task", "checks": {"B16.1": "T1 stop always takes priority", "B16.2": "T2 stop while digging"}},
-    {"id": "B17", "branch": "blockmate", "group": "Talking", "title": "Report honestly", "proof": "reports failures with reason, never success without proof", "checks": {"B17.1": "T1 no checkmark without proof", "B17.2": "T2 impossible order reported with reason", "B17.3": "T1 abort after 3 rounds without measurable change"}},
-    {"id": "B18", "branch": "blockmate", "group": "Talking", "title": "Remember", "proof": "knows home, storage and wishes after a restart", "checks": {"B18.1": "T1 save, load, replace stale entries", "B18.2": "T2 after restart \"go home\""}},
-    {"id": "B19", "branch": "blockmate", "group": "Respect", "title": "Protect builds", "proof": "does not break in protected areas or at other people's blocks", "checks": {"B19.1": "T1 may this block go?", "B19.2": "T2 path goes around the house, not through it", "B19.3": "T2 place torch, chest or table next to the player without damaging builds", "B19.4": "T2 dig a 3x3 hole, clear stone and fill a hole on request", "B19.5": "T2 open a door and pull a lever on request"}},
-    {"id": "B20", "branch": "blockmate", "group": "Respect", "title": "Respect other chests", "proof": "takes only from released chests", "checks": {"B20.1": "T1 check release", "B20.2": "T2 foreign chest stays shut, bot asks", "B20.3": "T2 receiver out of sight: items go into an own chest, a known one nearby or a new one"}},
-    {"id": "B21", "branch": "blockmate", "group": "Reference", "title": "Answer questions", "proof": "10 game questions, right answer with source", "checks": {"B21.1": "T1 find page, read section, cite source", "B21.2": "T1 report errors and missing pages cleanly", "B21.3": "T2 answer time of day and who is online from measured state"}},
-    {"id": "B22", "branch": "blockmate", "group": "Reference", "title": "Follow instructions", "proof": "reads a guide, then builds something it did not know", "checks": {"B22.1": "T1 guide yields a valid plan", "B22.2": "T2 plan works in the lab and is saved", "B22.3": "T2 chat builds a curated downloaded web plan"}},
-    {"id": "B23", "branch": "blockmate", "group": "Team", "title": "Share an order", "proof": "two bots deliver 1000 wood together, neither gets in the other's way", "checks": {"B23.1": "T1 split quantity and areas", "B23.2": "T2 two bots, two areas, one chest"}},
-    {"id": "B24", "branch": "blockmate", "group": "Team", "title": "Cover failure", "proof": "one bot drops out, the other takes over its part", "checks": {"B24.1": "T1 part becomes free again after deadline", "B24.2": "T2 stop one bot, order completes"}},
-    {"id": "B25", "branch": "blockmate", "group": "Accompanying", "title": "Keep busy without an order", "proof": "survives a night alone and the field next to the chest stays worked, nothing of the players is touched", "checks": {"B25.1": "T1 what is worth doing, and an order always goes first", "B25.2": "T2 fight back and eat without an order", "B25.3": "T2 harvest and replant a field next to a chest, leave a chest in a house alone, stop for an order", "B25.4": "T2 fell and replant a tree farm next to a chest, leave a log pillar alone"}}
-  ]
+ "next": [
+  "U4"
+ ],
+ "stages": [
+  {
+   "id": "E1",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Wood",
+   "proof": "Wooden pickaxe in the inventory",
+   "checks": {
+    "E1.1": "T1 choose the next reachable tree",
+    "E1.2": "T2 fell a whole tree, nothing left floating",
+    "E1.3": "T2 craft planks, sticks, crafting table and wooden pickaxe",
+    "E1.4": "T2 chop down a tree on request without asking for a count"
+   }
+  },
+  {
+   "id": "E2",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Stone",
+   "proof": "Stone pickaxe in the inventory",
+   "checks": {
+    "E2.1": "T2 mine stone without digging straight down",
+    "E2.2": "T2 craft stone pickaxe, sword and axe",
+    "E2.3": "T2 build a furnace and smelt something",
+    "E2.4": "T2 smelt charcoal with wood as fuel when there is no coal",
+    "E2.5": "T2 craft red dye from a poppy"
+   }
+  },
+  {
+   "id": "E3",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Iron",
+   "proof": "Iron pickaxe in the inventory",
+   "checks": {
+    "E3.1": "T2 mine iron ore and smelt it",
+    "E3.2": "T2 craft bucket, shield and iron pickaxe",
+    "E3.3": "T1 what does the iron buy first: pickaxe, bucket, shield, armor"
+   }
+  },
+  {
+   "id": "E4",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Diamond",
+   "proof": "Diamond pickaxe in the inventory",
+   "checks": {
+    "E4.1": "T2 dig safely to height -54, below are caves full of lava",
+    "E4.2": "T2 mine diamonds next to lava without losing them",
+    "E4.3": "T1 order: pickaxe, sword, armor"
+   }
+  },
+  {
+   "id": "E5",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Nether",
+   "proof": "Enter dimension the_nether",
+   "checks": {
+    "E5.1": "T2 collect lava and water with the bucket",
+    "E5.2": "T2 pour lava and water into a portal and light it",
+    "E5.3": "T2 stand safely after going through and find the portal again",
+    "E5.4": "T1 building the cast: walk to the spot first, only then let Baritone place (more than 4 blocks away)"
+   }
+  },
+  {
+   "id": "E6",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Blaze rods",
+   "proof": "6 blaze rods collected, enough for 12 eyes of ender",
+   "checks": {
+    "E6.1": "T1 choose a search direction for the nether fortress",
+    "E6.2": "T2 defeat a blaze without burning",
+    "E6.3": "T2 keep piglins peaceful with gold armor"
+   }
+  },
+  {
+   "id": "E7",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Eyes of ender",
+   "proof": "12 eyes of ender in the inventory",
+   "checks": {
+    "E7.1": "T2 get pearls from endermen",
+    "E7.2": "T2 trade pearls with piglins for gold",
+    "E7.3": "T2 craft blaze powder and eyes of ender"
+   }
+  },
+  {
+   "id": "E8",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "End portal",
+   "proof": "Enter dimension the_end",
+   "checks": {
+    "E8.1": "T1 calculate the stronghold from two throws",
+    "E8.2": "T2 dig to the stronghold and find the portal room",
+    "E8.3": "T2 fill the portal and walk through",
+    "E8.4": "T2 fast travel: walk through the self-built nether portal even if there was no space at the destination"
+   }
+  },
+  {
+   "id": "E9",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Crystals",
+   "proof": "no end crystal left",
+   "checks": {
+    "E9.1": "T1 check equipment: bow, 64 arrows, food, blocks, water bucket",
+    "E9.2": "T1 which crystal first, from where to shoot",
+    "E9.3": "T2 shoot a crystal on a tower 30 blocks high",
+    "E9.4": "T2 crystal in a cage: build up, destroy, get down safely"
+   }
+  },
+  {
+   "id": "E10",
+   "branch": "drache",
+   "group": "Part 1: Dragon Run",
+   "title": "Dragon",
+   "proof": "Advancement end/kill_dragon",
+   "checks": {
+    "E10.1": "T1 recognize dragon phase: flying, landing, perching",
+    "E10.2": "T1 attack only when no crystal heals it",
+    "E10.3": "T2 leave the dragon breath and stay outside",
+    "E10.4": "T2 hit the perching dragon without getting knocked back",
+    "E10.5": "T1 in the dragon breath: drop a foreign Baritone goal and recompute the escape goal (once a second while the breath is on you)"
+   }
+  },
+  {
+   "id": "M1",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Easy",
+   "title": "Archery",
+   "proof": "8 of 10 arrows hit a target block from 20 blocks away (stat target_hit)",
+   "checks": {
+    "M1.1": "T1 trajectory: angle for distance and height",
+    "M1.2": "T2 hit a stationary target at 10, 20 and 30 blocks",
+    "M1.3": "T2 hit a moving skeleton with lead"
+   }
+  },
+  {
+   "id": "M2",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Easy",
+   "title": "Breed animals",
+   "proof": "2 cows become 10, all in a closed pen (stat animals_bred)",
+   "checks": {
+    "M2.1": "T2 build a pen with a gate that is tight",
+    "M2.2": "T2 lure animals inside with food",
+    "M2.3": "T2 feed them, wait for offspring, nobody escapes"
+   }
+  },
+  {
+   "id": "M3",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Easy",
+   "title": "Fishing",
+   "proof": "10 fish caught (stat fish_caught)",
+   "checks": {
+    "M3.1": "T2 craft a fishing rod and cast at water",
+    "M3.2": "T2 reel in on the bite, 3 catches in a row",
+    "M3.3": "T2 go fishing on request and catch a cod"
+   }
+  },
+  {
+   "id": "M4",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Easy",
+   "title": "Large field",
+   "proof": "9x9 field with water, harvested and replanted twice, 64 wheat in the chest",
+   "checks": {
+    "M4.1": "T1 field plan: every farmland at most 4 blocks from water",
+    "M4.2": "T2 build it without trampling farmland",
+    "M4.3": "T2 harvest only ripe crops and replant immediately"
+   }
+  },
+  {
+   "id": "M5",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Medium",
+   "title": "Trade with villagers",
+   "proof": "10 trades, emeralds earned and spent (stat traded_with_villager)",
+   "checks": {
+    "M5.1": "T1 pick a worthwhile offer",
+    "M5.2": "T2 assign a profession via workstation",
+    "M5.3": "T2 sell and buy, inventory matches afterwards",
+    "M5.4": "T2 trade with a nearby villager on request"
+   }
+  },
+  {
+   "id": "M6",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Medium",
+   "title": "Enchanting",
+   "proof": "Table with 15 bookshelves, diamond tool enchanted at level 30 (advancement story/enchant_item)",
+   "checks": {
+    "M6.1": "T1 layout of the 15 bookshelves",
+    "M6.2": "T2 build the table until level 30 is offered",
+    "M6.3": "T2 enchant a tool with lapis",
+    "M6.4": "T2 enchant a sword at a nearby table on request"
+   }
+  },
+  {
+   "id": "M7",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Medium",
+   "title": "Redstone door",
+   "proof": "2x2 piston door opens and closes by button, 10 out of 10 times",
+   "checks": {
+    "M7.1": "T1 check circuit plan: signal arrives everywhere",
+    "M7.2": "T2 lever switches lamp over 20 blocks with repeater",
+    "M7.3": "T2 build piston door from plan and walk through"
+   }
+  },
+  {
+   "id": "M8",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Medium",
+   "title": "Brew potions",
+   "proof": "3 potions of fire resistance and 3 of healing (advancement nether/brew_potion)",
+   "checks": {
+    "M8.1": "T1 ingredients and order per potion",
+    "M8.2": "T2 operate brewing stand: 3 bottles, blaze powder, ingredient",
+    "M8.3": "T2 drink potion at the right moment",
+    "M8.4": "T2 brew a healing potion at a nearby brewing stand on request"
+   }
+  },
+  {
+   "id": "M9",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Medium",
+   "title": "Automatic sugar cane farm",
+   "proof": "64 sugar cane in the chest without the bot intervening",
+   "checks": {
+    "M9.1": "T2 observer triggers piston",
+    "M9.2": "T2 hoppers bring everything to the chest",
+    "M9.3": "T2 runs for 10 minutes without clogging"
+   }
+  },
+  {
+   "id": "M10",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Hard",
+   "title": "Mob farm",
+   "proof": "64 loot items in the chest and experience level 30",
+   "checks": {
+    "M10.1": "T1 plan the platform so mobs spawn only there",
+    "M10.2": "T2 drop shaft: mobs survive with one heart",
+    "M10.3": "T2 safe place to hit them"
+   }
+  },
+  {
+   "id": "M11",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Hard",
+   "title": "Cure zombie villagers",
+   "proof": "Advancement story/cure_zombie_villager",
+   "checks": {
+    "M11.1": "T2 lock up the zombie villager, keep out the sun",
+    "M11.2": "T2 throw potion of weakness and give golden apple"
+   }
+  },
+  {
+   "id": "M12",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Hard",
+   "title": "Iron farm",
+   "proof": "64 iron per hour in the chest without the bot intervening",
+   "checks": {
+    "M12.1": "T2 bring villagers to their place with boat or minecart",
+    "M12.2": "T2 golem appears and is washed into the trap",
+    "M12.3": "T2 one hour of operation without failure"
+   }
+  },
+  {
+   "id": "M13",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Hard",
+   "title": "Netherite",
+   "proof": "Netherite pickaxe in the inventory",
+   "checks": {
+    "M13.1": "T2 blast ancient debris at height 15 with beds and survive",
+    "M13.2": "T2 craft ingots",
+    "M13.3": "T2 upgrade at the smithing table"
+   }
+  },
+  {
+   "id": "M14",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Hard",
+   "title": "Repel a raid",
+   "proof": "Advancement adventure/hero_of_the_village",
+   "checks": {
+    "M14.1": "T1 target first: evokers before pillagers",
+    "M14.2": "T2 defeat one wave without hitting villagers",
+    "M14.3": "T2 survive all waves"
+   }
+  },
+  {
+   "id": "M15",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Master",
+   "title": "Elytra",
+   "proof": "Advancement end/elytra and 500 blocks flown (stat aviate_one_cm)",
+   "checks": {
+    "M15.1": "T2 walk through the end gate and land safely",
+    "M15.2": "T2 defeat a shulker and survive levitation",
+    "M15.3": "T2 fly with rockets and land without damage"
+   }
+  },
+  {
+   "id": "M16",
+   "branch": "meister",
+   "group": "Part 2: Masterpieces, Master",
+   "title": "Wither and beacon",
+   "proof": "Advancement nether/create_beacon",
+   "checks": {
+    "M16.1": "T2 collect 3 wither skeleton skulls",
+    "M16.2": "T2 defeat the wither in a tunnel",
+    "M16.3": "T2 build the pyramid and activate the beacon"
+   }
+  },
+  {
+   "id": "U1",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Finish eating under fire",
+   "proof": "Death 1 in run 1",
+   "checks": {
+    "U1.1": "T1 never raise the shield in the middle of a bite",
+    "U1.2": "T2 eat under skeleton fire, no bite interrupted by the shield"
+   }
+  },
+  {
+   "id": "U2",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Get to safety at low health",
+   "proof": "Run 1: stood around for 90 seconds at 8.5 health, then died",
+   "checks": {
+    "U2.1": "T1 when to retreat, depending on enemies and food",
+    "U2.2": "T2 retreat, wall in, heal, continue",
+    "U2.3": "T2 continue while hurt as long as no enemy is in sight"
+   }
+  },
+  {
+   "id": "U3",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Defend yourself even when eating",
+   "proof": "Defense was completely off while eating",
+   "checks": {
+    "U3.1": "T1 fight, eat or flee first?",
+    "U3.2": "T2 zombie attacks while eating, bot survives",
+    "U3.3": "T2 kill requested mobs, spare players, tamed and named animals"
+   }
+  },
+  {
+   "id": "U4",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Avoid lava, even in combat",
+   "proof": "Death 2 in run 1, all eyes of ender lost",
+   "checks": {
+    "U4.1": "T1 escape route never runs along lava",
+    "U4.2": "T2 fight on an island in a lava lake without falling",
+    "U4.3": "T2 mine a block next to lava: seal the hole immediately, no damage"
+   }
+  },
+  {
+   "id": "U5",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Collect your items after death",
+   "proof": "no routine existed, items disappear after 5 minutes",
+   "checks": {
+    "U5.1": "T1 is the trip worth it, is there enough time?",
+    "U5.2": "T2 die, run back, collect everything, equip it",
+    "U5.3": "T2 get up again after dying without a running order"
+   }
+  },
+  {
+   "id": "U6",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Secure valuables in a chest first",
+   "proof": "Run 1: 14 eyes of ender lost in lava",
+   "checks": {
+    "U6.1": "T1 what stays in the chest, what comes along?",
+    "U6.2": "T2 fill the chest and find it again"
+   }
+  },
+  {
+   "id": "U7",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Recognize being stuck",
+   "proof": "Run 2: 10 minutes of standing still at 5 health",
+   "checks": {
+    "U7.1": "T1 no progress for 60 seconds: different path, different goal",
+    "U7.2": "T2 start walled in and get out",
+    "U7.3": "T2 walled in on a bridge: break out only onto solid ground",
+    "U7.4": "T1 the search goal follows the bot: new origin when far away or after a failed try",
+    "U7.5": "T2 stuck in a one-block-wide crevice: dig out towards the air",
+    "U7.6": "T1 after a break-out that gained something: short wait, then another direction; with nothing gained: normal rhythm",
+    "U7.7": "T1 going to a nether portal: only the lower, enterable cell is a goal",
+    "U7.8": "T1 progress is measured horizontally: bouncing on the spot is no progress",
+    "U7.9": "T1 a flickering inventory is no progress: a change has to settle first"
+   }
+  },
+  {
+   "id": "U8",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Have enough food with you",
+   "proof": "Run 2: empty in the End after 40 minutes, dead 13 minutes later",
+   "checks": {
+    "U8.1": "T1 requirement per stage: the End needs at least 32 cooked pieces",
+    "U8.2": "T2 stock below 8: refill before continuing",
+    "U8.3": "T2 eat on request and report hunger honestly",
+    "U8.4": "T1 hurt with an enemy nearby that has not hit for 3 s: eats first"
+   }
+  },
+  {
+   "id": "U9",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Survive the night",
+   "proof": "almost all monsters come at night",
+   "checks": {
+    "U9.1": "T1 sleep, wall in or keep working underground?",
+    "U9.2": "T2 one night outdoors without damage",
+    "U9.3": "T2 sleep on request in a nearby bed or one it places"
+   }
+  },
+  {
+   "id": "U10",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Keep distance from creepers",
+   "proof": "one explosion kills without armor and destroys builds",
+   "checks": {
+    "U10.1": "T1 keep distance or attack and back off",
+    "U10.2": "T2 3 creepers in a row, no explosion"
+   }
+  },
+  {
+   "id": "U11",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Avoid drowning, suffocating, fire and falls",
+   "proof": "Run 2: 8 damage from lava and falls in the End",
+   "checks": {
+    "U11.1": "T2 surface in time",
+    "U11.2": "T2 burning: reach water or use a water bucket",
+    "U11.3": "T2 catch a 30 block fall with a water bucket",
+    "U11.4": "T2 get out of deep water with a steep bank",
+    "U11.5": "T1 burning in the Nether (no water to use): step out of the fire cell first"
+   }
+  },
+  {
+   "id": "U12",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Replace armor and tools in time",
+   "proof": "after death in run 2 only stone tools were left",
+   "checks": {
+    "U12.1": "T1 replace when less than 10 % durability remains",
+    "U12.2": "T2 always wear the best armor",
+    "U12.3": "T1 calculate tool needs before digging",
+    "U12.4": "T2 keep playing with a second identical armor piece in the inventory",
+    "U12.5": "T2 wear armor, hold a tool and take off armor on request"
+   }
+  },
+  {
+   "id": "U13",
+   "branch": "ueberleben",
+   "group": "Applies to every stage",
+   "title": "Do not anger endermen",
+   "proof": "Run 2: 23 hits from endermen in the End",
+   "checks": {
+    "U13.1": "T1 never look at an enderman's head",
+    "U13.2": "T2 work between endermen for 5 minutes without attack",
+    "U13.3": "T2 defeat an angry enderman under a 2 block high roof"
+   }
+  },
+  {
+   "id": "B1",
+   "branch": "blockmate",
+   "group": "Accompanying",
+   "title": "Follow",
+   "proof": "30 minutes at most 10 blocks away, also through doors, boats and portals",
+   "checks": {
+    "B1.1": "T2 follow through a door and up stairs",
+    "B1.2": "T2 follow in a boat",
+    "B1.3": "T2 follow through a portal"
+   }
+  },
+  {
+   "id": "B2",
+   "branch": "blockmate",
+   "group": "Accompanying",
+   "title": "Wait and come here",
+   "proof": "stays put, comes when called from 200 blocks away",
+   "checks": {
+    "B2.1": "T2 wait without walking away",
+    "B2.2": "T2 come here from 200 blocks away",
+    "B2.3": "T2 walk to a nearby animal by name",
+    "B2.4": "T2 jump on request",
+    "B2.5": "T2 explore the area and find a nearby village",
+    "B2.6": "T2 get into a boat on request",
+    "B2.7": "T2 ride a horse on request"
+   }
+  },
+  {
+   "id": "B3",
+   "branch": "blockmate",
+   "group": "Accompanying",
+   "title": "Protect",
+   "proof": "attacks what attacks Kai, never hits Kai",
+   "checks": {
+    "B3.1": "T1 who attacks Kai?",
+    "B3.2": "T2 defeat two zombies attacking Kai, no hit on Kai"
+   }
+  },
+  {
+   "id": "B4",
+   "branch": "blockmate",
+   "group": "Collecting",
+   "title": "Deliver quantities",
+   "proof": "1000 wood in the right chest, every tree replanted",
+   "checks": {
+    "B4.1": "T1 split quantity into trips",
+    "B4.2": "T2 deliver 64 wood and replant",
+    "B4.3": "T2 plant a sapling on request in a free spot",
+    "B4.4": "T2 fell every started tree completely, no log left hanging",
+    "B4.5": "T2 one tree after the other, never two started at once"
+   }
+  },
+  {
+   "id": "B5",
+   "branch": "blockmate",
+   "group": "Collecting",
+   "title": "Standing order",
+   "proof": "food chest stays at 64 or more for a whole game evening",
+   "checks": {
+    "B5.1": "T1 when to refill?",
+    "B5.2": "T2 empty the chest, bot refills"
+   }
+  },
+  {
+   "id": "B6",
+   "branch": "blockmate",
+   "group": "Farm",
+   "title": "Work a field",
+   "proof": "3 harvests without a gap in the field",
+   "checks": {
+    "B6.1": "T2 harvest a mixed field and replant matching seeds",
+    "B6.2": "T2 repair trampled farmland",
+    "B6.3": "T2 harvest ripe wheat and plant seeds on request"
+   }
+  },
+  {
+   "id": "B7",
+   "branch": "blockmate",
+   "group": "Farm",
+   "title": "Keep livestock",
+   "proof": "10 of each species in the pen, surplus processed",
+   "checks": {
+    "B7.1": "T1 breed or slaughter?",
+    "B7.2": "T2 reduce stock from 14 to 10, spare the young",
+    "B7.3": "T2 milk a cow on request",
+    "B7.4": "T2 breed cows, feed chickens and tame a wolf on request"
+   }
+  },
+  {
+   "id": "B8",
+   "branch": "blockmate",
+   "group": "Storage",
+   "title": "Sort chests",
+   "proof": "every item is in the chest with its sign",
+   "checks": {
+    "B8.1": "T1 assign an item to a sign",
+    "B8.2": "T2 sort a mixed chest into 4 labelled ones, nothing missing",
+    "B8.3": "T2 sort a mixed chest into stacked slots on request"
+   }
+  },
+  {
+   "id": "B9",
+   "branch": "blockmate",
+   "group": "Storage",
+   "title": "Find things again",
+   "proof": "\"where are my diamonds?\": right chest, right amount",
+   "checks": {
+    "B9.1": "T1 update stock list after taking items",
+    "B9.2": "T2 find 3 items in 6 chests",
+    "B9.3": "T2 report what is in a nearby chest"
+   }
+  },
+  {
+   "id": "B10",
+   "branch": "blockmate",
+   "group": "Building",
+   "title": "Nether portal next to the house",
+   "proof": "portal burns, at most 10 blocks from the house, house intact",
+   "checks": {
+    "B10.1": "T1 find a free building spot",
+    "B10.2": "T2 build and light the portal",
+    "B10.3": "T2 build and light a nether portal on request"
+   }
+  },
+  {
+   "id": "B11",
+   "branch": "blockmate",
+   "group": "Building",
+   "title": "Build from a blueprint",
+   "proof": "house from a blueprint file, every block correct",
+   "checks": {
+    "B11.1": "T1 material list and order from the blueprint",
+    "B11.2": "T2 5x5 hut with roof and door, scaffolding removed",
+    "B11.3": "T1 house check: floor, walls, roof, door, light, nothing floating",
+    "B11.4": "T2 half-timbered house 9x11 with pitched roof, every block correct, scaffolding removed",
+    "B11.5": "T1 blueprint meets the measurable building rules from GAME_KNOWLEDGE"
+   }
+  },
+  {
+   "id": "B12",
+   "branch": "blockmate",
+   "group": "Building",
+   "title": "Build from a description",
+   "proof": "shows the plan first, builds after yes, result matches the plan",
+   "checks": {
+    "B12.1": "T1 description yields a valid blueprint",
+    "B12.2": "T2 without yes nothing is built",
+    "B12.3": "T2 build a wall and a bridge over water on request"
+   }
+  },
+  {
+   "id": "B13",
+   "branch": "blockmate",
+   "group": "Building",
+   "title": "Repair damage",
+   "proof": "creeper hole restored to previous state",
+   "checks": {
+    "B13.1": "T1 calculate difference from last state",
+    "B13.2": "T2 close hole in wall and floor",
+    "B13.3": "T2 repair a damaged tool at a nearby anvil on request"
+   }
+  },
+  {
+   "id": "B14",
+   "branch": "blockmate",
+   "group": "Building",
+   "title": "Light up the area",
+   "proof": "nothing hostile can spawn within 32 blocks",
+   "checks": {
+    "B14.1": "T1 as few torches as possible for an area",
+    "B14.2": "T2 find dark spots and light them"
+   }
+  },
+  {
+   "id": "B15",
+   "branch": "blockmate",
+   "group": "Talking",
+   "title": "Understand orders",
+   "proof": "20 example sentences, each correct order or matching question",
+   "checks": {
+    "B15.1": "T1 order is complete, otherwise ask",
+    "B15.2": "T1 list of 20 example sentences",
+    "B15.3": "T2 execute whispered order and deliver to the player",
+    "B15.4": "T2 whole iron set, three things in one sentence, \"give me everything\""
+   }
+  },
+  {
+   "id": "B16",
+   "branch": "blockmate",
+   "group": "Talking",
+   "title": "React immediately",
+   "proof": "\"stop\" and \"what are you doing?\" within 2 seconds, even mid-task",
+   "checks": {
+    "B16.1": "T1 stop always takes priority",
+    "B16.2": "T2 stop while digging"
+   }
+  },
+  {
+   "id": "B17",
+   "branch": "blockmate",
+   "group": "Talking",
+   "title": "Report honestly",
+   "proof": "reports failures with reason, never success without proof",
+   "checks": {
+    "B17.1": "T1 no checkmark without proof",
+    "B17.2": "T2 impossible order reported with reason",
+    "B17.3": "T1 abort after 3 rounds without measurable change"
+   }
+  },
+  {
+   "id": "B18",
+   "branch": "blockmate",
+   "group": "Talking",
+   "title": "Remember",
+   "proof": "knows home, storage and wishes after a restart",
+   "checks": {
+    "B18.1": "T1 save, load, replace stale entries",
+    "B18.2": "T2 after restart \"go home\""
+   }
+  },
+  {
+   "id": "B19",
+   "branch": "blockmate",
+   "group": "Respect",
+   "title": "Protect builds",
+   "proof": "does not break in protected areas or at other people's blocks",
+   "checks": {
+    "B19.1": "T1 may this block go?",
+    "B19.2": "T2 path goes around the house, not through it",
+    "B19.3": "T2 place torch, chest or table next to the player without damaging builds",
+    "B19.4": "T2 dig a 3x3 hole, clear stone and fill a hole on request",
+    "B19.5": "T2 open a door and pull a lever on request"
+   }
+  },
+  {
+   "id": "B20",
+   "branch": "blockmate",
+   "group": "Respect",
+   "title": "Respect other chests",
+   "proof": "takes only from released chests",
+   "checks": {
+    "B20.1": "T1 check release",
+    "B20.2": "T2 foreign chest stays shut, bot asks",
+    "B20.3": "T2 receiver out of sight: items go into an own chest, a known one nearby or a new one"
+   }
+  },
+  {
+   "id": "B21",
+   "branch": "blockmate",
+   "group": "Reference",
+   "title": "Answer questions",
+   "proof": "10 game questions, right answer with source",
+   "checks": {
+    "B21.1": "T1 find page, read section, cite source",
+    "B21.2": "T1 report errors and missing pages cleanly",
+    "B21.3": "T2 answer time of day and who is online from measured state"
+   }
+  },
+  {
+   "id": "B22",
+   "branch": "blockmate",
+   "group": "Reference",
+   "title": "Follow instructions",
+   "proof": "reads a guide, then builds something it did not know",
+   "checks": {
+    "B22.1": "T1 guide yields a valid plan",
+    "B22.2": "T2 plan works in the lab and is saved",
+    "B22.3": "T2 chat builds a curated downloaded web plan"
+   }
+  },
+  {
+   "id": "B23",
+   "branch": "blockmate",
+   "group": "Team",
+   "title": "Share an order",
+   "proof": "two bots deliver 1000 wood together, neither gets in the other's way",
+   "checks": {
+    "B23.1": "T1 split quantity and areas",
+    "B23.2": "T2 two bots, two areas, one chest"
+   }
+  },
+  {
+   "id": "B24",
+   "branch": "blockmate",
+   "group": "Team",
+   "title": "Cover failure",
+   "proof": "one bot drops out, the other takes over its part",
+   "checks": {
+    "B24.1": "T1 part becomes free again after deadline",
+    "B24.2": "T2 stop one bot, order completes"
+   }
+  },
+  {
+   "id": "B25",
+   "branch": "blockmate",
+   "group": "Accompanying",
+   "title": "Keep busy without an order",
+   "proof": "survives a night alone and the field next to the chest stays worked, nothing of the players is touched",
+   "checks": {
+    "B25.1": "T1 what is worth doing, and an order always goes first",
+    "B25.2": "T2 fight back and eat without an order",
+    "B25.3": "T2 harvest and replant a field next to a chest, leave a chest in a house alone, stop for an order",
+    "B25.4": "T2 fell and replant a tree farm next to a chest, leave a log pillar alone"
+   }
+  }
+ ]
 }

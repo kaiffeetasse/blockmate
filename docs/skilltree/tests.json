@@ -1,662 +1,668 @@
 {
-  "U7.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-20",
-    "note": "body, StuckTest, no progress for 60 s: other path first, then other goal"
-  },
-  "U1.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "body, ShieldTest"
-  },
-  "U1.2": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: 1 Schütze, 2 Schützen"
-  },
-  "B21.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-15",
-    "note": "scripts/test_research.py"
-  },
-  "B21.2": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-15",
-    "note": "scripts/test_research.py"
-  },
-  "E8.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: no space at destination"
-  },
-  "U12.4": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: two golden helmets in the Nether, two diamond chestplates"
-  },
-  "U2.3": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: without shield, with shield, zombie behind walls"
-  },
-  "E9.3": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: open tower 30 high, too close to tower, from a hollow 50 high"
-  },
-  "E9.4": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: cage 18 high, from a hollow, without building material"
-  },
-  "E9.2": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "body, CrystalsTest"
-  },
-  "M1.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "body, BowTest"
-  },
-  "B15.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_understand.py"
-  },
-  "B15.2": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_understand.py"
-  },
-  "B16.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_worker.py"
-  },
-  "B17.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_worker.py"
-  },
-  "B17.3": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_worker.py"
-  },
-  "B15.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-16",
-    "note": "body/lab, scenarios: bring 5 dirt"
-  },
-  "B16.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: while digging"
-  },
-  "B17.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: player too far away"
-  },
-  "E1.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "body, TreesTest"
-  },
-  "B18.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-16",
-    "note": "brain/test_worker.py, places"
-  },
-  "B18.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: home after restart"
-  },
-  "B15.4": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: iron set, three things in one sentence, give me everything"
-  },
-  "B19.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-17",
-    "note": "body/lab, scenarios: house in the way"
-  },
-  "B19.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-17",
-    "note": "body, ProtectTest"
-  },
-  "B11.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-17",
-    "note": "body/lab, scenarios: hut"
-  },
-  "B11.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-17",
-    "note": "body, BlueprintTest, AttachTest"
-  },
-  "B11.3": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-17",
-    "note": "body, HouseCheckTest"
-  },
-  "B11.5": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-17",
-    "note": "body, BeautyTest"
-  },
-  "B11.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-17",
-    "note": "body/lab, scenarios: half-timbered house"
-  },
-  "B12.2": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: no answer, no, wait first then yes"
-  },
-  "B12.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, DesignTest; brain/test_understand.py, test_worker.py (building)"
-  },
-  "B20.2": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: no, yes"
-  },
-  "B20.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, ChestsTest; brain/test_understand.py, test_worker.py (chest)"
-  },
-  "B2.1": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: Kai walks away, pushed away"
-  },
-  "B2.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: from 200 blocks away"
-  },
-  "B3.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: two zombies"
-  },
-  "B3.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, BodyguardTest"
-  },
-  "B14.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, TorchesTest, block light 0 is enough"
-  },
-  "B4.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Birkenwald"
-  },
-  "B4.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "brain/test_worker.py, trips"
-  },
-  "M1.2": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: 10 blocks, 20 blocks, 30 blocks"
-  },
-  "M1.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: moving skeleton"
-  },
-  "E9.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, KitTest"
-  },
-  "U8.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: refill below 8"
-  },
-  "U8.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, ProvisionsTest"
-  },
-  "U3.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: zombie while eating"
-  },
-  "U3.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-18",
-    "note": "body, ThreatTest"
-  },
-  "B22.2": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: imported two-storey house, imported farm"
-  },
-  "B22.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-18",
-    "note": "body/lab, scenarios: curated web plan via chat"
-  },
-  "B20.3": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: neue, dann bekannte Truhe, Holz, auf Wunsch"
-  },
-  "U8.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Essen auf Zuruf"
-  },
-  "E2.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Holzkohle mit Holz"
-  },
-  "U9.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: eigenes Bett, Bett daneben"
-  },
-  "U12.5": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Rüstung an, Schwert in der Hand, Helm aus"
-  },
-  "B19.3": {
-    "passed": 32,
-    "of": 32,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Fackel, Truhe, Werkbank, Wand bleibt"
-  },
-  "U3.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: zwei Kühe, Benannte bleibt"
-  },
-  "B21.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Tag und Nacht, Wer ist online"
-  },
-  "E1.4": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B4.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "E2.5": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B7.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B2.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B2.4": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B9.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B8.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Deutsch, Englisch"
-  },
-  "B6.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Weizen ernten, Samen saeen"
-  },
-  "B19.4": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: 3x3 Loch, Steine weg, Loch zu"
-  },
-  "B12.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Mauer, Bruecke"
-  },
-  "B10.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Netherportal"
-  },
-  "B19.5": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Tür, Hebel"
-  },
-  "B2.5": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Erkunden, Dorf"
-  },
-  "B7.4": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Züchten, Füttern, Zähmen"
-  },
-  "M3.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Angeln"
-  },
-  "B14.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: dunkle Wiese"
-  },
-  "M5.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Handeln"
-  },
-  "M6.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Verzaubern"
-  },
-  "U2.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, RetreatTest, Gesundheit, Gegner, Essen und Uebermacht (ab 3 Gegnern 7 Herzen)"
-  },
-  "U2.2": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Rueckzug und heilen, beim Herauskommen getroffen"
-  },
-  "M8.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-19",
-    "note": "body/lab, scenarios: Brauen"
-  },
-  "U7.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Eingemauert"
-  },
-  "B13.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Reparieren"
-  },
-  "B2.6": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Boot"
-  },
-  "B2.7": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Pferd"
-  },
-  "U5.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: ohne Auftrag gestorben"
-  },
-  "B25.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-20",
-    "note": "brain/test_idle.py; body, HomesteadTest"
-  },
-  "B25.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Zombie und Hunger"
-  },
-  "B25.3": {
-    "passed": 24,
-    "of": 24,
-    "date": "2026-12-20",
-    "note": "body/lab, scenarios: Feld mit Truhe, Truhe im Haus bleibt, Auftrag geht vor"
-  },
-  "B25.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Baumfarm mit Truhe"
-  },
-  "B4.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Ganzer Baum"
-  },
-  "U7.3": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Bruecke"
-  },
-  "U8.4": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, ThreatTest"
-  },
-  "B4.5": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Einer nach dem anderen"
-  },
-  "U4.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, LavaTest, escape route never over or along lava"
-  },
-  "E10.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, DragonTest"
-  },
-  "E10.2": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, DragonTest"
-  },
-  "E10.3": {
-    "passed": 16,
-    "of": 16,
-    "date": "2026-12-23",
-    "note": "body/lab, scenarios: Atemwolke, Atemwolke im Kampf"
-  },
-  "E10.4": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Sitzender Drache"
-  },
-  "U5.2": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: zurueck zum Todesort"
-  },
-  "U5.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, DeathRunTest"
-  },
-  "U7.4": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, WanderTest"
-  },
-  "U7.5": {
-    "passed": 8,
-    "of": 8,
-    "date": "2026-12-21",
-    "note": "body/lab, scenarios: Spalt"
-  },
-  "U7.6": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, StuckTest, kurze Frist nach wirksamem Ausbruch, sonst normale Frist"
-  },
-  "U12.1": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-21",
-    "note": "body, ToolWearTest, Ersatz unter 10 % Haltbarkeit, wenn das Material schon da ist"
-  },
-  "U7.7": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, PortalCellTest, untere Portalszelle als Ziel"
-  },
-  "U11.5": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, FireTest, im Feuer ohne Wasser zuerst raus"
-  },
-  "U7.8": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, StuckTest, Fortschritt nur waagerecht (Huepfen zaehlt nicht)"
-  },
-  "U7.9": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, StuckTest, Inventaraenderung zaehlt erst wenn sie steht"
-  },
-  "E5.4": {
-    "passed": 1,
-    "of": 1,
-    "date": "2026-12-22",
-    "note": "body, BuildTest, erst hingehen, dann bauen (ueber 4 Bloecke)"
-  }
+ "U7.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-20",
+  "note": "body, StuckTest, no progress for 60 s: other path first, then other goal"
+ },
+ "U1.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "body, ShieldTest"
+ },
+ "U1.2": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: 1 Schütze, 2 Schützen"
+ },
+ "B21.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-15",
+  "note": "scripts/test_research.py"
+ },
+ "B21.2": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-15",
+  "note": "scripts/test_research.py"
+ },
+ "E8.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: no space at destination"
+ },
+ "U12.4": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: two golden helmets in the Nether, two diamond chestplates"
+ },
+ "U2.3": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: without shield, with shield, zombie behind walls"
+ },
+ "E9.3": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: open tower 30 high, too close to tower, from a hollow 50 high"
+ },
+ "E9.4": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: cage 18 high, from a hollow, without building material"
+ },
+ "E9.2": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "body, CrystalsTest"
+ },
+ "M1.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "body, BowTest"
+ },
+ "B15.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_understand.py"
+ },
+ "B15.2": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_understand.py"
+ },
+ "B16.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_worker.py"
+ },
+ "B17.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_worker.py"
+ },
+ "B17.3": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_worker.py"
+ },
+ "B15.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-16",
+  "note": "body/lab, scenarios: bring 5 dirt"
+ },
+ "B16.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: while digging"
+ },
+ "B17.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: player too far away"
+ },
+ "E1.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "body, TreesTest"
+ },
+ "B18.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-16",
+  "note": "brain/test_worker.py, places"
+ },
+ "B18.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: home after restart"
+ },
+ "B15.4": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: iron set, three things in one sentence, give me everything"
+ },
+ "B19.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-17",
+  "note": "body/lab, scenarios: house in the way"
+ },
+ "B19.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-17",
+  "note": "body, ProtectTest"
+ },
+ "B11.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-17",
+  "note": "body/lab, scenarios: hut"
+ },
+ "B11.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-17",
+  "note": "body, BlueprintTest, AttachTest"
+ },
+ "B11.3": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-17",
+  "note": "body, HouseCheckTest"
+ },
+ "B11.5": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-17",
+  "note": "body, BeautyTest"
+ },
+ "B11.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-17",
+  "note": "body/lab, scenarios: half-timbered house"
+ },
+ "B12.2": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: no answer, no, wait first then yes"
+ },
+ "B12.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, DesignTest; brain/test_understand.py, test_worker.py (building)"
+ },
+ "B20.2": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: no, yes"
+ },
+ "B20.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, ChestsTest; brain/test_understand.py, test_worker.py (chest)"
+ },
+ "B2.1": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: Kai walks away, pushed away"
+ },
+ "B2.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: from 200 blocks away"
+ },
+ "B3.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: two zombies"
+ },
+ "B3.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, BodyguardTest"
+ },
+ "B14.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, TorchesTest, block light 0 is enough"
+ },
+ "B4.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Birkenwald"
+ },
+ "B4.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "brain/test_worker.py, trips"
+ },
+ "M1.2": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: 10 blocks, 20 blocks, 30 blocks"
+ },
+ "M1.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: moving skeleton"
+ },
+ "E9.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, KitTest"
+ },
+ "U8.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: refill below 8"
+ },
+ "U8.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, ProvisionsTest"
+ },
+ "U3.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: zombie while eating"
+ },
+ "U3.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-18",
+  "note": "body, ThreatTest"
+ },
+ "B22.2": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: imported two-storey house, imported farm"
+ },
+ "B22.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-18",
+  "note": "body/lab, scenarios: curated web plan via chat"
+ },
+ "B20.3": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: neue, dann bekannte Truhe, Holz, auf Wunsch"
+ },
+ "U8.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Essen auf Zuruf"
+ },
+ "E2.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Holzkohle mit Holz"
+ },
+ "U9.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: eigenes Bett, Bett daneben"
+ },
+ "U12.5": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Rüstung an, Schwert in der Hand, Helm aus"
+ },
+ "B19.3": {
+  "passed": 32,
+  "of": 32,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Fackel, Truhe, Werkbank, Wand bleibt"
+ },
+ "U3.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: zwei Kühe, Benannte bleibt"
+ },
+ "B21.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Tag und Nacht, Wer ist online"
+ },
+ "E1.4": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B4.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "E2.5": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B7.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B2.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B2.4": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B9.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B8.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Deutsch, Englisch"
+ },
+ "B6.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Weizen ernten, Samen saeen"
+ },
+ "B19.4": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: 3x3 Loch, Steine weg, Loch zu"
+ },
+ "B12.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Mauer, Bruecke"
+ },
+ "B10.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Netherportal"
+ },
+ "B19.5": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Tür, Hebel"
+ },
+ "B2.5": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Erkunden, Dorf"
+ },
+ "B7.4": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Züchten, Füttern, Zähmen"
+ },
+ "M3.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Angeln"
+ },
+ "B14.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: dunkle Wiese"
+ },
+ "M5.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Handeln"
+ },
+ "M6.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Verzaubern"
+ },
+ "U2.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, RetreatTest, Gesundheit, Gegner, Essen und Uebermacht (ab 3 Gegnern 7 Herzen)"
+ },
+ "U2.2": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Rueckzug und heilen, beim Herauskommen getroffen"
+ },
+ "M8.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-19",
+  "note": "body/lab, scenarios: Brauen"
+ },
+ "U7.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Eingemauert"
+ },
+ "B13.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Reparieren"
+ },
+ "B2.6": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Boot"
+ },
+ "B2.7": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Pferd"
+ },
+ "U5.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: ohne Auftrag gestorben"
+ },
+ "B25.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-20",
+  "note": "brain/test_idle.py; body, HomesteadTest"
+ },
+ "B25.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Zombie und Hunger"
+ },
+ "B25.3": {
+  "passed": 24,
+  "of": 24,
+  "date": "2026-12-20",
+  "note": "body/lab, scenarios: Feld mit Truhe, Truhe im Haus bleibt, Auftrag geht vor"
+ },
+ "B25.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Baumfarm mit Truhe"
+ },
+ "B4.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Ganzer Baum"
+ },
+ "U7.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Bruecke"
+ },
+ "U8.4": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, ThreatTest"
+ },
+ "B4.5": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Einer nach dem anderen"
+ },
+ "U4.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, LavaTest, escape route never over or along lava"
+ },
+ "E10.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, DragonTest"
+ },
+ "E10.2": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, DragonTest"
+ },
+ "E10.3": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-23",
+  "note": "body/lab, scenarios: Atemwolke, Atemwolke im Kampf"
+ },
+ "E10.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Sitzender Drache"
+ },
+ "U5.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: zurueck zum Todesort"
+ },
+ "U5.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, DeathRunTest"
+ },
+ "U7.4": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, WanderTest"
+ },
+ "U7.5": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-21",
+  "note": "body/lab, scenarios: Spalt"
+ },
+ "U7.6": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, StuckTest, kurze Frist nach wirksamem Ausbruch, sonst normale Frist"
+ },
+ "U12.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-21",
+  "note": "body, ToolWearTest, Ersatz unter 10 % Haltbarkeit, wenn das Material schon da ist"
+ },
+ "U7.7": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, PortalCellTest, untere Portalszelle als Ziel"
+ },
+ "U11.5": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, FireTest, im Feuer ohne Wasser zuerst raus"
+ },
+ "U7.8": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, StuckTest, Fortschritt nur waagerecht (Huepfen zaehlt nicht)"
+ },
+ "U7.9": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, StuckTest, Inventaraenderung zaehlt erst wenn sie steht"
+ },
+ "E5.4": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-22",
+  "note": "body, BuildTest, erst hingehen, dann bauen (ueber 4 Bloecke)"
+ },
+ "E10.5": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-23",
+  "note": "body, BreathTest, fremdes Ziel wegwerfen und Fluchtziel neu rechnen"
+ }
 }

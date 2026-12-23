@@ -187,7 +187,12 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   same spot) and took 4 damage per hit (`indirectMagic`), 20 → 16 → 12 → 8 → 4 → 1 → dead, moving only 5 blocks
   in 8 s. E10.3 (leave the breath) is T2 green as an idle, open-plateau scene; the added scene "Atemwolke im
   Kampf" (sitting dragon, `drache` task running) is green too — 0 damage in 6.3 s of breath — so it does not
-  reproduce the death yet. Not fixed.
+  reproduce the death yet. Log evidence for the cause: no Baritone A* line at all in 02:36:2x–4x, and the chain was
+  Mob Defense — the escape task ran but never set a goal: `CustomGoalProcess.isActive()` is `state != NONE`, and
+  the rail task had left an unreachable goal (fountain spot three blocks below the surface) in state GOAL_SET, so
+  `CustomBaritoneGoalTask` never called `setGoalAndPath`. Fix (E10.5, T1): RunAwayFromDragonsBreathTask drops a
+  foreign Baritone goal and recomputes its own escape goal (at most once a second while the breath is on it).
+  Still not lab-reproduced (the flat lab has no bedrock fountain and no unreachable rail goal).
 - **Burned in a fortress, then stuck at a crafting table without food** (run 22, E1–E5 by 26 min, standstill after
   49 min, 1 death): at 22:31 in the Nether a blaze fireball set him on fire; he kept fighting (chain Mob Defense,
   shield up, diamond sword) while burning for 6 s and died (11.3 → 0, also hit by a zombified piglin). The
