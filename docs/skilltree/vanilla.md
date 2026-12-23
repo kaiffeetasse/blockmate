@@ -33,7 +33,7 @@ Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Iron pickaxe in the inventory
 
-Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E3.1` T2 mine iron ore and smelt it
 - ⬜ `E3.2` T2 craft bucket, shield and iron pickaxe
@@ -43,7 +43,7 @@ Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.0 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **8.0 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **7.1 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -64,7 +64,7 @@ Points: **8.1 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **6.0 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **5.0 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -314,3 +314,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-23 | 2026-12-23 | 1.21.1, body 5381416 | E1, E2, E3, E4, E5, E6, E7, E8, E9 | was killed by Ender Dragon using magic | yes | standstill after 84 min |
 | run-24 | 2026-12-23 | 1.21.1, body b706bbc | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 80 min |
 | run-25 | 2026-12-23 | 1.21.1, body ac0d918 | E1, E2, E3, E4, E5 | was burned to a crisp while fighting Wither Skeleton; was slain by Breeze | yes | standstill after 57 min |
+| run-26 | 2026-12-23 | 1.21.1, body 209fa85 | E1, E2 | none | yes | standstill after 12 min |
