@@ -181,6 +181,13 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   blaze powder in the bag) and the standstill limit ended the run at 77 min. The old "stuck" reaction (other way,
   other goal) fired but could not move him. Fixed (U7.4): the search origin follows the bot; run 15 found the
   warped forest and the fortress and had 14 eyes of ender by min 41 without a single failed search.
+- **Stuck walking to a crafting table two blocks below** (run 26, E1–E2 by 2 min, no death, standstill after
+  12 min): it wanted to cook 5 beef in a smoker and craft the smoker at the crafting table at (−108, 62, −14) but
+  stood at (−106.9, 64.0, −13.2) for 9 minutes ("Doing stuff in [smoker] container: cooked_beef x 5 → Doing stuff
+  in crafting_table container: [[smoker]] → Walking to container... −108, 62, −14 → CraftGenericWithRecipeBooksTask
+  (w/ RECIPE): Recipe{minecraft:smoker} → Receiving output → Quick moving output"); `[stuck]` fired every 60 s and
+  the break-out found nothing, and only one `movements considered` line in the whole log — Baritone was not even
+  asked. Open.
 - **Burned to death in a fortress, then a Breeze in a trial chamber** (run 25, E1–E5 by 16 min, 2 deaths,
   standstill after 57 min): in the Nether at 13.6 hp a blaze fireball set him on fire; every fireball re-ignites
   (5 s, 1 hp/s) and a wither skeleton joined: 16.9 → 0 in ~10 s while `hand=bread` (trying to eat and burning),
