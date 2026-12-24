@@ -56,6 +56,14 @@ Also see the generated **Next up** line in the [README](../README.md#progress) f
 `U4.2` (T2) fight on an island in a lava lake without falling; `U4.3` (T2) mine a block next to lava:
 seal the hole immediately, no damage.
 
+**Run 28 (2026-12-24):** falling into lava again, this time in open ground — digging at y ≈ −19 he broke a stone wall
+in front of a lava source, the lava ran into his tunnel and he burned from 20 to 0 in ~20 s with a water bucket in
+his inventory. `U4.3` (T2, lab scene "Loch neben Lava", 8 of 8) is green: `SealLavaTask` breaks with `DestroyBlockTask`
+and puts a throwaway block back into the hole at once (`Placement.placeAt` no longer walks there, also used by the
+retreat wall); `Lava.mayDig` stops `DigTask` and `MineAndCollectTask` from breaking a block next to lava when there is
+nothing to seal it with. Without the fix the scene dies in 10 s (`burned: 8`). Still open: U4.2 (fighting on an island
+in a lava lake), the water bucket rescue when already in lava, and a real run that proves U4.3 without the lab.
+
 ### U7 Recognize being stuck (done in tests)
 
 **Problem:** Runs 2, 9 and 10 stood still until the run ended (run 10: standstill after 63 min).

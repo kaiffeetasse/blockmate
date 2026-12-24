@@ -41,6 +41,22 @@ public final class Lava {
     }
 
     /**
+     * U4.3: Abbauen neben Lava oeffnet die Wand zur Lava. Wer zuschuetten kann, darf ran, sonst nicht.
+     * Run 28: er brach beim Graben eine Wand zu einer Lavaquelle, die Lava lief in den Gang, 20 -> 0 in 20 s.
+     *
+     * @param lavaNextTo an einer Flaeche des Blocks liegt Lava
+     * @param sealBlock  ein Block zum Zuschuetten im Gepaeck
+     */
+    public static boolean mayDig(boolean lavaNextTo, boolean sealBlock) {
+        return !lavaNextTo || sealBlock;
+    }
+
+    /** U4.3: Nach dem Abbau wird das Loch sofort zugemacht, sobald Lava am Block lag und ein Block da ist. */
+    public static boolean sealAfterBreak(boolean lavaNextTo, boolean hasBlock) {
+        return lavaNextTo && hasBlock;
+    }
+
+    /**
      * @param ground     Boden der Schritte je Himmelsrichtung
      * @param besideLava Lava neben diesen Schritten je Himmelsrichtung
      * @return erste sichere Richtung 0 bis 3, sonst {@link #NONE}

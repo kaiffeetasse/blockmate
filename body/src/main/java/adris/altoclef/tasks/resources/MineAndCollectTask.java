@@ -6,7 +6,6 @@ import adris.altoclef.multiversion.blockpos.BlockPosVer;
 import adris.altoclef.multiversion.ToolMaterialVer;
 import adris.altoclef.tasks.AbstractDoToClosestObjectTask;
 import adris.altoclef.tasks.ResourceTask;
-import adris.altoclef.tasks.construction.DestroyBlockTask;
 import adris.altoclef.tasks.movement.PickupDroppedItemTask;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.ItemTarget;
@@ -17,6 +16,8 @@ import adris.altoclef.util.progresscheck.MovementProgressChecker;
 import adris.altoclef.util.slots.CursorSlot;
 import adris.altoclef.util.slots.PlayerSlot;
 import adris.altoclef.util.time.TimerGame;
+import gg.kai.body.SealLavaTask;
+import gg.kai.body.decide.Lava;
 import gg.kai.body.decide.Trees;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -282,7 +283,7 @@ public class MineAndCollectTask extends ResourceTask {
                 }
                 miningPos = newPos;
                 if (AltoClef.getInstance().getWorld().getBlockState(newPos).isIn(BlockTags.LOGS)) treeAt = newPos;
-                return new DestroyBlockTask(miningPos);
+                return new SealLavaTask(miningPos);
             }
             if (obj instanceof ItemEntity) {
                 miningPos = null;
@@ -294,7 +295,8 @@ public class MineAndCollectTask extends ResourceTask {
         @Override
         protected boolean isValid(AltoClef mod, Object obj) {
             if (obj instanceof BlockPos b) {
-                return mod.getBlockScanner().isBlockAtPosition(b, _blocks) && WorldHelper.canBreak(b);
+                return mod.getBlockScanner().isBlockAtPosition(b, _blocks) && WorldHelper.canBreak(b)
+                        && Lava.mayDig(SealLavaTask.lavaNextTo(mod, b), StorageHelper.getNumberOfThrowawayBlocks(mod) > 0);
             }
             if (obj instanceof ItemEntity drop) {
                 Item item = drop.getStack().getItem();

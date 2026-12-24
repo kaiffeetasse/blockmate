@@ -45,6 +45,17 @@ class LavaTest {
     }
 
     @Test
+    @DisplayName("U4.3: neben Lava nur graben, wenn das Loch sofort zugemacht werden kann")
+    void digsNextToLavaOnlyWithASealBlock() {
+        assertTrue(Lava.mayDig(false, false), "keine Lava am Block: immer graben");
+        assertTrue(Lava.mayDig(true, true), "Lava am Block, Block im Gepaeck: graben und sofort zumachen");
+        assertFalse(Lava.mayDig(true, false), "Lava am Block, nichts zum Zuschuetten: stehen lassen");
+        assertTrue(Lava.sealAfterBreak(true, true));
+        assertFalse(Lava.sealAfterBreak(true, false), "ohne Block kann er nicht zumachen");
+        assertFalse(Lava.sealAfterBreak(false, true), "ohne Lava am Block nichts zuschuetten");
+    }
+
+    @Test
     @DisplayName("keine sichere Richtung oder zu kurz: NONE")
     void noWayIsNone() {
         int[][] ground = {{H, S, S}, {S, S, L}, {S, S}, {S, S, S}};

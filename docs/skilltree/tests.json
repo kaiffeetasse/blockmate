@@ -682,5 +682,11 @@
   "of": 1,
   "date": "2026-12-23",
   "note": "body, CookingTest, Rauchfang oder Ofen"
+ },
+ "U4.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-24",
+  "note": "body/lab, scenarios: Loch neben Lava"
  }
 }
