@@ -712,5 +712,11 @@
   "of": 8,
   "date": "2026-12-24",
   "note": "body/lab, scenarios: Wertsachen in die Truhe"
+ },
+ "U6.3": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-24",
+  "note": "body/lab, scenarios: Wertsachen vor dem Nether"
  }
 }

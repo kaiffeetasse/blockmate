@@ -90,8 +90,13 @@ emeralds, diamond tools, obsidian stay in the chest; food, torches, bucket, iron
 `StoreNearbyTask`): puts those items into his own chest (places one with the chest item), keeps food, torches,
 water bucket and iron pickaxe, and takes the eyes out of the same chest again. Started through the body API and
 the `Commands.KNOWN` list, and from chat: "secure the valuables" / "sicher die wertsachen" (art `sichern` in
-understand/planner/worker/tools, survey case `chest-secure` works through the web path in 6 s). Still open: the
-automatic hook before a risky trip (calling `secure` on its own before Nether/End mining) and a real-run proof.
+understand/planner/worker/tools, survey case `chest-secure` works through the web path in 6 s).
+`U6.3` (T2, scene "Wertsachen vor dem Nether", 8 of 8): `ValuableChain` (priority 52) sees the user task tree going
+to the Nether (`EnterNetherPortalTask`, or the portal build `ConstructNetherPortalBucketTask`/`ObsidianTask` - with
+no portal nearby the tree carries the build, not the enter task) and runs `SecureValuablesTask` once if valuables
+are in the bag and he can store them (chest or planks); `Valuables.beforeRiskyTrip` gates it. Two pitfalls: a chain
+whose `isActive()` is false is never asked for its priority, and after `/stopp` no user task means no hook. Still
+open: the same before the End and before a deep mining trip, and a real-run proof.
 
 ### U7 Recognize being stuck (done in tests)
 

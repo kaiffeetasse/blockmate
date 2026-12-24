@@ -32,4 +32,14 @@ class ValuablesTest {
         assertFalse(Valuables.goesToChest("iron_pickaxe"));
         assertFalse(Valuables.goesToChest("stick"), "wertlos: bleibt, wo es ist");
     }
+
+    @Test
+    @DisplayName("vor dem Nether sichert er von sich aus, aber nur einmal und nur mit Truhe")
+    void securesBeforeARiskyTrip() {
+        assertTrue(Valuables.beforeRiskyTrip(true, true, true, false));
+        assertFalse(Valuables.beforeRiskyTrip(false, true, true, false), "kein Risiko, kein Umweg");
+        assertFalse(Valuables.beforeRiskyTrip(true, false, true, false), "nichts Wertvolles dabei");
+        assertFalse(Valuables.beforeRiskyTrip(true, true, false, false), "ohne Truhe oder Bretter geht es nicht");
+        assertFalse(Valuables.beforeRiskyTrip(true, true, true, true), "schon gesichert");
+    }
 }

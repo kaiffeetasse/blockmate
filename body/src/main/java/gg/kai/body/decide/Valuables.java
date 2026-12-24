@@ -31,4 +31,9 @@ public final class Valuables {
     public static boolean goesToChest(String itemPath) {
         return staysInChest(itemPath) && !comesAlong(itemPath);
     }
+
+    /** U6.3: vor einer gefaehrlichen Reise von sich aus sichern - nicht, wenn schon gesichert oder nichts da ist. */
+    public static boolean beforeRiskyTrip(boolean riskyTrip, boolean hasValuables, boolean canStore, boolean alreadySecured) {
+        return riskyTrip && hasValuables && canStore && !alreadySecured;
+    }
 }

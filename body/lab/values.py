@@ -99,4 +99,32 @@ def security(lab) -> dict:
             "seconds": secure_seconds}
 
 
-SECURE = {"Wertsachen in die Truhe": security}
+def risky_trip(lab) -> dict:
+    """U6.3: Er geht in den Nether - vorher legt er die Wertsachen von sich aus in eine Truhe."""
+    from talk import ask, prepare
+
+    kai = prepare(lab)
+    lab.rc("gamerule doDaylightCycle false", "time set day")
+    lab.rc(f"give {BOT} minecraft:ender_eye 6", f"give {BOT} minecraft:diamond 4",
+           f"give {BOT} minecraft:chest 1", f"give {BOT} minecraft:bread 8")
+    time.sleep(1)
+    start = time.time()
+    try:
+        ask(kai, "geh in den nether", "On it", 10)
+    except Exception:
+        pass
+    spot = None
+    while time.time() - start < 90:
+        time.sleep(0.5)
+        spot = chest_pos(lab)
+        if spot and content(lab, spot, "ender_eye") == 6:
+            break
+    seconds = round(time.time() - start, 1)
+    eyes = content(lab, spot, "ender_eye") if spot else -1
+    stop(lab)
+    time.sleep(1)
+    reset(lab)
+    return {"ok": eyes == 6, "chest": list(spot) if spot else None, "eyes": eyes, "seconds": seconds}
+
+
+SECURE = {"Wertsachen in die Truhe": security, "Wertsachen vor dem Nether": risky_trip}
