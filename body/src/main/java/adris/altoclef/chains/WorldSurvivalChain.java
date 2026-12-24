@@ -54,6 +54,14 @@ public class WorldSurvivalChain extends SingleTaskChain {
 
         // Lava Escape
         if (isInLavaOhShit(mod) && mod.getBehaviour().shouldEscapeLava()) {
+            // U4.4: Mit Wasser-Eimer in der Oberwelt erst Wasser auf die Fuesse setzen (die Lava kuehlt ab);
+            // klappt der Klick nicht, laeuft er wie bisher weg. Der Klickweg ist noch offen (ROADMAP).
+            if (gg.kai.body.decide.Lava.quench(true, mod.getItemStorage().hasItem(Items.WATER_BUCKET),
+                    mod.getWorld().getDimension().ultrawarm(), WorldHelper.isSolidBlock(mod.getPlayer().getBlockPos().down()))
+                    && quenchWithWater(mod)) {
+                setTask(null);
+                return 100;
+            }
             setTask(new EscapeFromLavaTask(mod));
             return 100;
         }
@@ -142,6 +150,19 @@ public class WorldSurvivalChain extends SingleTaskChain {
             mod.getInputControls().release(Input.JUMP);
             //mod.getClientBaritone().getInputOverrideHandler().setInputForceState(Input.JUMP, false);
         }
+    }
+
+    /** U4.4: Wasser auf den Block unter den Fuessen setzen. Direkt geklickt: in Lava blockiert der Reach-Raycast. */
+    private boolean quenchWithWater(AltoClef mod) {
+        BlockPos feet = mod.getPlayer().getBlockPos();
+        if (!mod.getSlotHandler().forceEquipItem(Items.WATER_BUCKET)) return false;
+        net.minecraft.util.math.Vec3d hitPos = net.minecraft.util.math.Vec3d.ofCenter(feet);
+        LookHelper.lookAt(mod, hitPos);
+        net.minecraft.util.hit.BlockHitResult hit = new net.minecraft.util.hit.BlockHitResult(hitPos, Direction.UP, feet, false);
+        net.minecraft.util.ActionResult result = mod.getController().interactBlock(mod.getPlayer(), net.minecraft.util.Hand.MAIN_HAND, hit);
+        if (result.shouldSwingHand()) mod.getPlayer().swingHand(net.minecraft.util.Hand.MAIN_HAND);
+        _extinguishWaterPosition = feet;
+        return result.isAccepted();
     }
 
     private boolean isInLavaOhShit(AltoClef mod) {

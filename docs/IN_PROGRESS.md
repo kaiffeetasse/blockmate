@@ -5,4 +5,3 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| U4.4 | Hermes | 24.12.2026 |

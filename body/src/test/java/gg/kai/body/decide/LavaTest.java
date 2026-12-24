@@ -63,6 +63,16 @@ class LavaTest {
     }
 
     @Test
+    @DisplayName("U4.4: in Lava mit Wasser-Eimer in der Oberwelt das Wasser setzen")
+    void quenchOnlyInOverworldWithBucketAndGround() {
+        assertTrue(Lava.quench(true, true, false, true));
+        assertFalse(Lava.quench(true, false, false, true), "ohne Eimer kein Wasser");
+        assertFalse(Lava.quench(true, true, true, true), "Nether: Wasser verdampft");
+        assertFalse(Lava.quench(true, true, false, false), "ohne Boden unter den Fuessen kein Setzen");
+        assertFalse(Lava.quench(false, true, false, true), "nicht in Lava");
+    }
+
+    @Test
     @DisplayName("keine sichere Richtung oder zu kurz: NONE")
     void noWayIsNone() {
         int[][] ground = {{H, S, S}, {S, S, L}, {S, S}, {S, S, S}};

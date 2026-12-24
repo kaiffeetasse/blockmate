@@ -72,6 +72,14 @@ block per zombie hit into the lava (idle, chain `User Tasks`, `MobDefenseChain` 
 3x3 island two hits are enough to push him over the edge (1 of 8) - keeping him off the lava edge in a fight is
 still open.
 
+**U4.4 water bucket (2026-12-24, partial):** `Lava.quench` (T1 in `LavaTest`: in lava, bucket in the inventory,
+overworld, solid block below) and the hook in `WorldSurvivalChain` are in: with a bucket it tries to place the water
+at his feet, otherwise `EscapeFromLavaTask` as before. The lab scene "Wasser in Lava" (`body/lab/lava.py`, register
+`"U4.4": lava.QUENCH`) is still red: the bucket is in his hand and the quench branch runs, but the water is not
+placed before he burns (20 -> 0 in ~4 s). Two things learned on the way: the survival chains are only polled once a
+user task runs (after `/stopp` the `TaskRunner` sits still - same reason the bot did not defend himself idle in
+U4.2), and the bucket click into the lava block is the part still to fix.
+
 ### U7 Recognize being stuck (done in tests)
 
 **Problem:** Runs 2, 9 and 10 stood still until the run ended (run 10: standstill after 63 min).

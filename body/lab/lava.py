@@ -124,3 +124,41 @@ def island(lab) -> dict:
 
 
 ISLAND = {"Insel im Lavasee": island}
+
+
+def quench(lab) -> dict:
+    """U4.4: er steht in Lava und hat einen Wasser-Eimer. Statt in der Lava umherzulaufen setzt er das
+    Wasser auf die Fuesse: die Lava kuehlt ab, das Brennen hoert auf, er lebt (Run 28 hatte einen Eimer)."""
+    stop(lab)
+    y = GROUND
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
+           "fill -12 -63 -12 12 -63 12 minecraft:bedrock",
+           "fill -12 -62 -12 12 -62 12 minecraft:stone",
+           f"fill -4 {y - 1} -4 4 {y - 1} 4 minecraft:lava",
+           f"fill -12 {y} -12 12 {y + 5} 12 minecraft:air",
+           f"clear {BOT}", f"effect clear {BOT}",
+           "gamerule naturalRegeneration false",
+           f"give {BOT} minecraft:water_bucket 1",
+           f"give {BOT} minecraft:cooked_beef 16",
+           f"tp {BOT} 0.5 {y - 1} 0.5 0 0")
+    order(lab, f"goto 0 {y} 0")
+    deaths, start = lab.deaths(BOT), time.time()
+    health = lab.number(BOT, "Health")
+    while time.time() - start < 15:
+        time.sleep(0.25)
+        health = min(health, lab.number(BOT, "Health"))
+        if lab.deaths(BOT) > deaths:
+            break
+        if "passed" in lab.rc(f"execute unless block 0 {y - 1} 0 minecraft:lava")[0]:
+            break
+    time.sleep(1)
+    health = lab.number(BOT, "Health")
+    lava = "passed" in lab.rc(f"execute if block 0 {y - 1} 0 minecraft:lava")[0]
+    died = lab.deaths(BOT) > deaths
+    stop(lab)
+    reset(lab)
+    return {"ok": not died and health > 0 and not lava, "died": died, "health": health, "lava": lava,
+            "seconds": round(time.time() - start, 1)}
+
+
+QUENCH = {"Wasser in Lava": quench}

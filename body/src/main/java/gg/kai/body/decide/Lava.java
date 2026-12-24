@@ -60,6 +60,15 @@ public final class Lava {
         return direction != NONE;
     }
 
+    /**
+     * U4.4: In Lava hilft der Wasser-Eimer: in der Oberwelt (Wasser verdampft im Nether), mit Eimer im Gepaeck
+     * und festem Boden unter den Fuessen. Dann Wasser auf die Fuesse setzen statt weiterzubrennen. Run 28:
+     * er hatte einen Eimer im Gepaeck und ist in der Lava verbrannt.
+     */
+    public static boolean quench(boolean inLava, boolean waterBucket, boolean ultrawarm, boolean solidGround) {
+        return inLava && waterBucket && !ultrawarm && solidGround;
+    }
+
     /** U4.3: Nach dem Abbau wird das Loch sofort zugemacht, sobald Lava am Block lag und ein Block da ist. */
     public static boolean sealAfterBreak(boolean lavaNextTo, boolean hasBlock) {
         return lavaNextTo && hasBlock;
