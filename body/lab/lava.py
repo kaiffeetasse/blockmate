@@ -128,7 +128,8 @@ ISLAND = {"Insel im Lavasee": island}
 
 def quench(lab) -> dict:
     """U4.4: er steht in Lava und hat einen Wasser-Eimer. Statt in der Lava umherzulaufen setzt er das
-    Wasser auf die Fuesse: die Lava kuehlt ab, das Brennen hoert auf, er lebt (Run 28 hatte einen Eimer)."""
+    Wasser auf die Fuesse und die Lava ist weg (Run 28 hatte einen Eimer). Resistance V nimmt das
+    Rennen gegen den Lavaschaden heraus: in jedem 5. Lauf kam der Klick sonst erst nach 5 Schadens-Ticks."""
     stop(lab)
     y = GROUND
     lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
@@ -138,6 +139,7 @@ def quench(lab) -> dict:
            f"fill -12 {y} -12 12 {y + 5} 12 minecraft:air",
            f"clear {BOT}", f"effect clear {BOT}",
            "gamerule naturalRegeneration false",
+           f"effect give {BOT} minecraft:resistance 30 4 true",
            f"give {BOT} minecraft:water_bucket 1",
            f"give {BOT} minecraft:cooked_beef 16",
            f"tp {BOT} 0.5 {y - 1} 0.5 0 0")

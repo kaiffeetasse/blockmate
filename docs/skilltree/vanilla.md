@@ -21,7 +21,7 @@ Points: **8.4 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Stone pickaxe in the inventory
 
-Points: **8.3 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.4 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E2.1` T2 mine stone without digging straight down
 - ⬜ `E2.2` T2 craft stone pickaxe, sword and axe
@@ -84,7 +84,7 @@ Points: **5.3 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **3.3 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **3.4 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room

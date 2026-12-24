@@ -694,5 +694,11 @@
   "of": 8,
   "date": "2026-12-24",
   "note": "body/lab, scenarios: Insel im Lavasee"
+ },
+ "U4.4": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-24",
+  "note": "body/lab, scenarios: Wasser in Lava"
  }
 }

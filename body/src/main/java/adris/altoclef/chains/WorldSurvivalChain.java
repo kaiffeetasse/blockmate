@@ -31,6 +31,7 @@ public class WorldSurvivalChain extends SingleTaskChain {
     private final TimerGame wasInLavaTimer = new TimerGame(1);
     private final TimerGame portalStuckTimer = new TimerGame(5);
     private boolean wasAvoidingDrowning;
+    private static long debugLast;
 
     private BlockPos _extinguishWaterPosition;
 
@@ -155,12 +156,21 @@ public class WorldSurvivalChain extends SingleTaskChain {
     /** U4.4: Wasser auf den Block unter den Fuessen setzen. Direkt geklickt: in Lava blockiert der Reach-Raycast. */
     private boolean quenchWithWater(AltoClef mod) {
         BlockPos feet = mod.getPlayer().getBlockPos();
+        // Baritone darf nicht dazwischenfunken: seine Look-Pakete drehen den Blick sonst zurueck (Flake 2 von 16).
+        mod.getClientBaritone().getPathingBehavior().forceCancel();
         if (!mod.getSlotHandler().forceEquipItem(Items.WATER_BUCKET)) return false;
         net.minecraft.util.math.Vec3d hitPos = net.minecraft.util.math.Vec3d.ofCenter(feet);
         LookHelper.lookAt(mod, hitPos);
+        // Der Server arbeitet mit der Blickrichtung aus dem letzten Look-Paket: ohne das dreht der Eimer ins Leere.
+        mod.getPlayer().networkHandler.sendPacket(new net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround(
+                mod.getPlayer().getYaw(), mod.getPlayer().getPitch(), mod.getPlayer().isOnGround()));
         net.minecraft.util.hit.BlockHitResult hit = new net.minecraft.util.hit.BlockHitResult(hitPos, Direction.UP, feet, false);
         net.minecraft.util.ActionResult result = mod.getController().interactBlock(mod.getPlayer(), net.minecraft.util.Hand.MAIN_HAND, hit);
         if (result.shouldSwingHand()) mod.getPlayer().swingHand(net.minecraft.util.Hand.MAIN_HAND);
+        // Der Eimer arbeitet in Item.use (Fluid-Raycast), nicht in useOnBlock: der Block-Klick allein gibt PASS.
+        if (result == net.minecraft.util.ActionResult.PASS) {
+            result = mod.getController().interactItem(mod.getPlayer(), net.minecraft.util.Hand.MAIN_HAND);
+        }
         _extinguishWaterPosition = feet;
         return result.isAccepted();
     }

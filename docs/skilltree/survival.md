@@ -37,6 +37,7 @@ Why: Death 2 in run 1, all eyes of ender lost
 - ✅ `U4.1` T1 escape route never runs along lava (1 of 1, 2026-12-21)
 - ✅ `U4.2` T2 fight on an island in a lava lake without falling (8 of 8, 2026-12-24)
 - ✅ `U4.3` T2 mine a block next to lava: seal the hole immediately, no damage (8 of 8, 2026-12-24)
+- ✅ `U4.4` T2 in lava with a water bucket: water at his feet, lava gone, survives (8 of 8, 2026-12-24)
 
 ### U5 Collect your items after death
 

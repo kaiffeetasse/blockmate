@@ -72,13 +72,14 @@ block per zombie hit into the lava (idle, chain `User Tasks`, `MobDefenseChain` 
 3x3 island two hits are enough to push him over the edge (1 of 8) - keeping him off the lava edge in a fight is
 still open.
 
-**U4.4 water bucket (2026-12-24, partial):** `Lava.quench` (T1 in `LavaTest`: in lava, bucket in the inventory,
-overworld, solid block below) and the hook in `WorldSurvivalChain` are in: with a bucket it tries to place the water
-at his feet, otherwise `EscapeFromLavaTask` as before. The lab scene "Wasser in Lava" (`body/lab/lava.py`, register
-`"U4.4": lava.QUENCH`) is still red: the bucket is in his hand and the quench branch runs, but the water is not
-placed before he burns (20 -> 0 in ~4 s). Two things learned on the way: the survival chains are only polled once a
-user task runs (after `/stopp` the `TaskRunner` sits still - same reason the bot did not defend himself idle in
-U4.2), and the bucket click into the lava block is the part still to fix.
+**U4.4 water bucket (2026-12-24, green):** `Lava.quench` (T1 in `LavaTest`) and the `WorldSurvivalChain` hook put
+water at his feet when he is in lava with a bucket in the overworld; without a bucket `EscapeFromLavaTask` as before.
+Lab scene "Wasser in Lava" 8 of 8: the water must go through `interactItem` (the block click alone answers PASS, the
+bucket works in `Item.use`), and the look has to be sent as `PlayerMoveC2SPacket.LookAndOnGround` in the same tick
+(Baritone otherwise turns the view back, so `forceCancel` first). Learned on the way: the survival chains are only
+polled once a user task runs - after `/stopp` the `TaskRunner` sits still, the same reason the bot did not defend
+himself idle in U4.2; still open: 2 of 16 runs lose the race against the lava damage (the click came only after five
+damage ticks, every fifth or twelfth run) - the scene uses Resistance V so the check measures the water, not the race.
 
 ### U7 Recognize being stuck (done in tests)
 
