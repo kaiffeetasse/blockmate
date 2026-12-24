@@ -148,6 +148,10 @@ LICHT = re.compile(r"(?:light|brighten) (?:up )?(?:this |the |the whole )?(?:are
                    r"leucht(?:e)? (?:hier |mal |bitte )?(?:die |das )?(?:gegend|fläche|flaeche|umgebung|ecke|area)(?: aus)?|"
                    r"mach(?:e)? (?:hier |es )?(?:licht|hell)(?: an)?|"
                    r"beleucht(?:e)? (?:die |das )?(?:gegend|fläche|flaeche|umgebung|ecke|area)")
+WERTSACHEN = re.compile(r"(?:secure|stash|store|put away|deposit) (?:the |your |my )?(?:valuables|treasures?)(?: in (?:the |a )?chests?)?|"
+                        r"sicher(?:e)? (?:die |deine |meine )?(?:wertsachen|wertgegenstände|wertgegenstaende|schätze|schaetze)(?: in (?:die |eine )?truhe)?|"
+                        r"(?:die |deine |meine )?(?:wertsachen|wertgegenstände|wertgegenstaende) (?:sichern|einlagern|wegräumen|wegraeumen|verstauen)|"
+                        r"leg(?:e)? (?:die |deine |meine )?(?:wertsachen|wertgegenstände|wertgegenstaende) (?:weg|in (?:die |eine )?truhe)")
 ZUECHTEN = re.compile(r"(?:breed|mate) (?:the |my |your )?(?P<was>cows?|sheep|pigs?|chickens?|rabbits?)|"
                       r"zücht(?:e)? (?:die |meine |deine )?(?P<de>kühe|kuehe|schafe|schweine|hühner|huehner|hasen|kaninchen)")
 FUETTERN = re.compile(r"feed (?:the |my |your )?(?P<was>chickens?|cows?|pigs?|sheep)|"
@@ -482,6 +486,8 @@ def _en_clause(s: str) -> str:
     elif m := re.fullmatch(r"(?:go|walk|run|travel|head|return|come) (?:back )?to (?:the )?(.+)", s):
         s = f"geh zu {m[1]}"
     # Storing
+    elif re.fullmatch(r"(?:secure|stash|store|put away|deposit) (?:the |your |my )?(?:valuables|treasures?)(?: in (?:the |a )?chests?)?", s):
+        s = "sicher die wertsachen"
     elif m := (re.fullmatch(r"(?:put|store|stash|deposit|drop|place) (.+?) (?:away )?(?:in|into|inside) "
                             r"(?:(?:the|1|your|my|our|this) )?(?:chests?|box)", s)
                or re.fullmatch(r"(?:store|stash|deposit) (.+)", s)):
@@ -669,6 +675,8 @@ class Etappe:
             return "ride the horse"
         if self.art == "licht":
             return "light up the area"
+        if self.art == "sichern":
+            return "secure the valuables"
         was = f"{self.anzahl} {wort(self.was)}"
         if self.art == "truhe":
             return f"get {was} from the chest" + (f" at {' '.join(map(str, self.ziel))}" if self.ziel else "")
@@ -1084,6 +1092,8 @@ def verstehe(satz: str, spieler: str, katalog: dict[str, list[str]], bekannte: I
         return Verstanden("auftrag", [Etappe("verzaubern", was=ding, anzahl=1)])
     if LICHT.fullmatch(kurz):
         return Verstanden("auftrag", [Etappe("licht", anzahl=16)])
+    if WERTSACHEN.fullmatch(kurz):
+        return Verstanden("auftrag", [Etappe("sichern")])
     if treffer := PLATZIEREN.fullmatch(kurz):
         if was := _gegenstand(treffer["was"], katalog):
             return Verstanden("auftrag", [Etappe("platzieren", was=was)])

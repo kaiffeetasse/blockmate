@@ -41,7 +41,7 @@ AKTIONEN = {
     "explore": ("erkunden", ""), "breed": ("zuechten", ""), "feed": ("fuettern", ""), "tame_wolf": ("zahmen", "wolf"),
     "fish": ("angeln", ""), "trade": ("handeln", ""), "enchant": ("verzaubern", ""),
     "brew_healing_potion": ("brauen", "healing_potion"), "repair": ("reparieren", ""), "get_in_boat": ("boot", ""),
-    "ride_horse": ("pferd", ""), "light_area": ("licht", ""), "store_in_chest": ("ablegen", ""),
+    "ride_horse": ("pferd", ""), "light_area": ("licht", ""), "secure_valuables": ("sichern", ""), "store_in_chest": ("ablegen", ""),
     "look_in_chest": ("truhe_lesen", ""), "sort_chest": ("truhe_sortieren", ""),
 }
 SCHEMAS = {

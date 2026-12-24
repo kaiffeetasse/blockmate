@@ -748,6 +748,19 @@ class Licht(Fall):
         self.assertEqual("fertig", self.letzter["status"])
 
 
+class Wertsachen(Fall):
+    """U6: Wertsachen sichern heisst secure, fertig erst wenn der Koerper den Auftrag fertig meldet."""
+
+    def test_secure_the_valuables(self):
+        self.sagt("secure the valuables")
+        self.weiter()
+        self.assertEqual(["secure"], self.k.befehle)
+        self.assertEqual("laeuft", self.letzter["status"])
+        self.k.auftrag_["status"] = "fertig"
+        self.weiter()
+        self.assertEqual("fertig", self.letzter["status"])
+
+
 class Handeln(Fall):
     """M5.4: Handel zaehlt erst, wenn der Koerper wirklich getauscht hat."""
 

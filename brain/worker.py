@@ -1140,7 +1140,7 @@ class Arbeiter:
     def _bestand(self, etappe: dict) -> float:
         if etappe["art"] == "springen":
             return int(self.zustand.get("spruenge", 0))
-        if etappe["art"] in ("bauen", "pflanzen", "schlafen", "anziehen", "ausziehen", "platzieren", "toeten", "hintier", "truhe_lesen", "truhe_sortieren", "ernten", "saen", "loch", "wegraeumen", "fuellen", "mauer", "bruecke", "portal", "benutzen", "dorf", "erkunden", "zuechten", "fuettern", "zahmen", "angeln", "licht"):
+        if etappe["art"] in ("bauen", "pflanzen", "schlafen", "anziehen", "ausziehen", "platzieren", "toeten", "hintier", "truhe_lesen", "truhe_sortieren", "ernten", "saen", "loch", "wegraeumen", "fuellen", "mauer", "bruecke", "portal", "benutzen", "dorf", "erkunden", "zuechten", "fuettern", "zahmen", "angeln", "licht", "sichern"):
             return 0
         if etappe["art"] == "essen":
             return self.zustand["essen"]
@@ -1263,6 +1263,9 @@ class Arbeiter:
         if art == "licht":
             koerper = self.zustand["auftrag"]
             return None, koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig"
+        if art == "sichern":
+            koerper = self.zustand["auftrag"]
+            return None, koerper["id"] == etappe["befehl"] and koerper["status"] == "fertig"
         if art in ("mauer", "bruecke"):
             info, koerper = self.zustand.get("gebaut") or {}, self.zustand["auftrag"]
             soll = "wall" if art == "mauer" else "bridge"
@@ -1360,6 +1363,7 @@ class Arbeiter:
                   "boot": lambda: "boat",
                   "pferd": lambda: "horse",
                   "licht": lambda: f"light {int(etappe['anzahl'] or 16)}",
+                  "sichern": lambda: "secure",
                   "truhe": lambda: " ".join(["take", *map(str, etappe["ziel"]), was,
                                              str(etappe["basis"] + etappe["anzahl"])])}[art]()
         # Die Zeit macht die Nummer eindeutig, auch nach einem Neustart des Gehirns.

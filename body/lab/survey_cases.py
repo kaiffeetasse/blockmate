@@ -158,6 +158,7 @@ CASES = [
     C("use-lever", "Building", "pull the lever", "leg den hebel um", "block 5 -60 5 lever[powered=true]", ("setblock 5 -60 5 minecraft:lever[face=floor]",)),
     # ---------------------------------------------------------------- chests
     C("chest-put", "Chests", "put your dirt in a chest", "leg deine erde in eine truhe", "lost dirt;reply in the chest at", give("dirt 5", "oak_log 4")),
+    C("chest-secure", "Chests", "secure the valuables", "sicher die wertsachen", "lost ender_eye", give("ender_eye 3", "diamond 2", "chest 1")),
     C("chest-take", "Chests", "get me 2 iron from the chest", "hol mir 2 eisen aus der truhe", "kai iron_ingot 2",
       ("setblock 13 -60 3 minecraft:chest[facing=north]", "item replace block 13 -60 3 container.0 with minecraft:iron_ingot 5"), ("yes",), limit=90),
     C("chest-look", "Chests", "what is in the chest?", "was ist in der truhe?", "reply (?i)iron",

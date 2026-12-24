@@ -1759,6 +1759,24 @@
   "seconds": 11,
   "date": "2026-12-19"
  },
+ "chest-secure": {
+  "verdict": "works",
+  "rules": true,
+  "rules_de": true,
+  "by": "rules",
+  "plan": [
+   "secure the valuables"
+  ],
+  "said": [
+   "Completed: secure the valuables"
+  ],
+  "why": [],
+  "measured": [
+   "bot has 0 ender_eye"
+  ],
+  "seconds": 6,
+  "date": "2026-12-24"
+ },
  "chest-take": {
   "verdict": "works",
   "rules": true,

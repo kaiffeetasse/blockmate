@@ -89,8 +89,9 @@ emeralds, diamond tools, obsidian stay in the chest; food, torches, bucket, iron
 `U6.2` (T2, scene "Wertsachen in die Truhe", 8 of 8) body command `secure` (`SecureValuablesTask` over
 `StoreNearbyTask`): puts those items into his own chest (places one with the chest item), keeps food, torches,
 water bucket and iron pickaxe, and takes the eyes out of the same chest again. Started through the body API and
-the `Commands.KNOWN` list. Still open: the brain sentence ("secure the valuables"), the automatic hook before a
-risky trip (calling `secure` on its own before Nether/End mining) and a real-run proof.
+the `Commands.KNOWN` list, and from chat: "secure the valuables" / "sicher die wertsachen" (art `sichern` in
+understand/planner/worker/tools, survey case `chest-secure` works through the web path in 6 s). Still open: the
+automatic hook before a risky trip (calling `secure` on its own before Nether/End mining) and a real-run proof.
 
 ### U7 Recognize being stuck (done in tests)
 

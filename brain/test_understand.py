@@ -257,6 +257,13 @@ class ErstUnverstanden(unittest.TestCase):
                 self.assertEqual([Etappe("licht", anzahl=16)],
                                  verstehe(satz, "Kai", KATALOG).etappen, satz)
 
+    def test_secure_the_valuables(self):
+        for satz in ("secure the valuables", "stash the valuables", "sicher die wertsachen",
+                     "leg die wertsachen in die truhe", "wertsachen sichern"):
+            with self.subTest(satz):
+                self.assertEqual([Etappe("sichern")],
+                                 verstehe(satz, "Kai", KATALOG).etappen, satz)
+
     def test_care_for_animals(self):
         for satz, art, mob in (("breed the cows", "zuechten", "cow"), ("züchte die kühe", "zuechten", "cow"),
                                ("feed the chickens", "fuettern", "chicken"), ("fütter die hühner", "fuettern", "chicken"),

@@ -16,7 +16,7 @@ A line here is **not** a skilltree checkmark. Those come only from `lab.py` with
 
 ## In one minute
 
-**Works:** talking about himself, gathering, crafting, smelting (also with wood as fuel), eating on request, sleeping, wearing and taking off equipment, placing blocks, lighting up an area with torches, planting saplings, milking cows, walking to animals, jumping, killing requested mobs, answering time and who is online, bringing, chests (put in, take out), following, waiting,
+**Works:** talking about himself, gathering, crafting, smelting (also with wood as fuel), eating on request, sleeping, wearing and taking off equipment, placing blocks, lighting up an area with torches, planting saplings, milking cows, walking to animals, jumping, killing requested mobs, answering time and who is online, bringing, chests (put in, take out, securing valuables), following, waiting,
 protecting, going to coordinates and remembered places, exploring the area, finding a nearby village, breeding cows, feeding chickens, taming wolves, going fishing, trading with villagers, enchanting a tool at a table, brewing a healing potion, repairing tools at an anvil, getting into a boat, riding a horse, the Nether, nether portals, doors and levers, houses from a description, stop / again / "make it 4".
 
 **Does not work:** everything where he should *use* something instead of *getting* it. Also missing: fields, animals, digging and filling, simple walls and bridges,
@@ -135,7 +135,7 @@ rejected because of an unreplaced wood name; one downloaded blueprint broke the 
 ## All results
 
 <!-- survey:begin, written by body/lab/survey.py -->
-Measured on 2026-12-20 in the real game (Minecraft 1.21.1), 128 wishes: 127 ✅ works, 0 ⚠️ says done, is not, 1 🟠 tries, fails, 0 ❌ cannot.
+Measured on 2026-12-24 in the real game (Minecraft 1.21.1), 129 wishes: 128 ✅ works, 0 ⚠️ says done, is not, 1 🟠 tries, fails, 0 ❌ cannot.
 
 | Area | ✅ works | ⚠️ says done, is not | 🟠 tries, fails | ❌ cannot |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ Measured on 2026-12-20 in the real game (Minecraft 1.21.1), 128 wishes: 127 ✅ 
 | [Sleeping](#sleeping) | 2 |  |  |  |
 | [Farming](#farming) | 9 |  |  |  |
 | [Building](#building) | 12 |  |  |  |
-| [Chests](#chests) | 4 |  |  |  |
+| [Chests](#chests) | 5 |  |  |  |
 | [Moving](#moving) | 14 |  |  |  |
 | [Later game](#later-game) | 5 |  |  |  |
 | [Control](#control) | 9 |  | 1 |  |
@@ -298,6 +298,7 @@ Measured on 2026-12-20 in the real game (Minecraft 1.21.1), 128 wishes: 127 ✅ 
 | Wish | Result | Understood by | German | What happened | Id |
 |---|---|---|---|---|---|
 | "put your dirt in a chest" | ✅ works | rules | yes | bot has 0 dirt; reply | `chest-put` |
+| "secure the valuables" | ✅ works | rules | yes | bot has 0 ender_eye | `chest-secure` |
 | "get me 2 iron from the chest" → yes | ✅ works | rules | yes | Kai has 2 iron_ingot | `chest-take` |
 | "what is in the chest?" | ✅ works | rules | yes | reply | `chest-look` |
 | "sort the chest" | ✅ works | rules | yes | reply | `chest-sort` |
