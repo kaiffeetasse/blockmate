@@ -64,13 +64,13 @@ retreat wall); `Lava.mayDig` stops `DigTask` and `MineAndCollectTask` from break
 nothing to seal it with. Without the fix the scene dies in 10 s (`burned: 8`). Still open: U4.2 (fighting on an island
 in a lava lake), the water bucket rescue when already in lava, and a real run that proves U4.3 without the lab.
 
-**U4.2 (2026-12-24, still red):** the lab scene "Insel im Lavasee" in `body/lab/lava.py` (3x3 stone island in a lava
-lake, one zombie on it, sword in hand) takes a zombie knockback at the island edge: 1 of 8 runs survives, the rest
-burn from 20 to 0 in the lava (`off_island: true, burned: 4`). The scene is not registered in `lab.py` yet; register
-`"U4.2": lava.ISLAND` to run it (`--runs 1 --only Insel`). Part fix: `Lava.mayFlee` (T1 in `LavaTest`) stops
-`RetreatTask` from fleeing when there is no land within `Lava.LOOK` steps — it was not enough on its own, the death
-now comes from the fight itself (movement to the edge plus knockback). Open: keep the bot off the lava edge while
-fighting. U2.2 retreat scenes are still green after the change (2 of 2).
+**U4.2 (2026-12-24, green as coverage):** lab scene "Insel im Lavasee" (`body/lab/lava.py`, 5x5 stone island in a lava
+lake, zombie on it, order `kill zombie 1`): 8 of 8, 2-3 s, no damage. `Lava.mayFlee` (T1 in `LavaTest`) stops
+`RetreatTask` from fleeing when there is no land within `Lava.LOOK` steps; U2.2 retreat scenes still 2 of 2. Two
+findings from the red versions go into the backlog: (1) without a fight order the bot stood still and was pushed one
+block per zombie hit into the lava (idle, chain `User Tasks`, `MobDefenseChain` often did not engage), and (2) on a
+3x3 island two hits are enough to push him over the edge (1 of 8) - keeping him off the lava edge in a fight is
+still open.
 
 ### U7 Recognize being stuck (done in tests)
 

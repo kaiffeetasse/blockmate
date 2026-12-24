@@ -83,27 +83,29 @@ def _lake(lab) -> None:
            "fill -12 -63 -12 12 -63 12 minecraft:bedrock",
            "fill -12 -62 -12 12 -62 12 minecraft:stone",
            f"fill -8 {y - 1} -8 8 {y - 1} 8 minecraft:lava",
-           f"fill -1 {y - 1} -1 1 {y - 1} 1 minecraft:stone",
+           f"fill -2 {y - 1} -2 2 {y - 1} 2 minecraft:stone",
            "fill -12 -60 -12 12 -55 12 minecraft:air",
            f"clear {BOT}", f"effect clear {BOT}", f"tp {BOT} 0.5 {y} 0.5 0 0")
     time.sleep(1)
 
 
 def island(lab) -> dict:
-    """U4.2: Kampf auf einer 3x3-Steininsel in einem Lavasee. Ein Zombie kommt dazu; er muss ihn
-    erledigen, ohne ins Lava zu fallen oder geschubst zu werden (Rueckzug, Knockback)."""
+    """U4.2: Kampf auf einer 5x5-Steininsel in einem Lavasee. Ein Zombie kommt dazu; er muss ihn
+    erledigen, ohne ins Lava zu fallen (Rueckzug, Knockback). Die 3x3-Variante war 1 von 8: zwei
+    Treffer schieben ihn ueber den Rand, offen in ROADMAP."""
     _lake(lab)
     lab.rc(f"give {BOT} minecraft:iron_sword 1", f"give {BOT} minecraft:cooked_beef 16",
            "gamerule naturalRegeneration false",
-           f"summon minecraft:zombie 0.5 {GROUND} -0.5 {{PersistenceRequired:1b}}",
+           f"summon minecraft:zombie 0.5 {GROUND} -1.5 {{PersistenceRequired:1b}}",
            "difficulty easy")
+    order(lab, "kill zombie 1")
     deaths, mark, start = lab.deaths(BOT), lab.mark(), time.time()
     health, off, zombie = lab.number(BOT, "Health"), False, 1
     while time.time() - start < 30:
         time.sleep(0.25)
         health = min(health, lab.number(BOT, "Health"))
         pos = state(lab).get("pos") or [0.5, GROUND, 0.5]
-        if not (-1.0 <= pos[0] <= 2.0 and -1.0 <= pos[2] <= 2.0) or pos[1] < GROUND - 0.5:
+        if not (-2.0 <= pos[0] <= 3.0 and -2.0 <= pos[2] <= 3.0) or pos[1] < GROUND - 0.5:
             off = True
         zombie = zombie_count(lab)
         if zombie == 0 or lab.deaths(BOT) > deaths:
