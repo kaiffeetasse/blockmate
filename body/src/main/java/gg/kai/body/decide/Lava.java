@@ -51,6 +51,15 @@ public final class Lava {
         return !lavaNextTo || sealBlock;
     }
 
+    /**
+     * U4.2: Weglaufen ist nur ein Weg, wenn {@link #pick} eine sichere Richtung findet. Auf einer Insel in
+     * einem Lavasee gibt es keine; weglaufen fuehrte in die Lava (Labor "Insel im Lavasee", 1 von 8), und
+     * Kaempfen oder Mauern ist dann besser.
+     */
+    public static boolean mayFlee(int direction) {
+        return direction != NONE;
+    }
+
     /** U4.3: Nach dem Abbau wird das Loch sofort zugemacht, sobald Lava am Block lag und ein Block da ist. */
     public static boolean sealAfterBreak(boolean lavaNextTo, boolean hasBlock) {
         return lavaNextTo && hasBlock;

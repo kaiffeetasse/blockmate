@@ -7,9 +7,10 @@ laeuft die Lava in den Gang und verbrennt ihn; richtig ist: Loch auf, Block rein
 """
 from __future__ import annotations
 
+import re
 import time
 
-from stuck import order, stop
+from stuck import order, state, stop
 
 BOT = "LabBot"
 GROUND = -60
@@ -68,3 +69,56 @@ def sealing(lab) -> dict:
 
 
 SEAL = {"Loch neben Lava": sealing}
+
+
+def zombie_count(lab) -> int:
+    match = re.search(r"count: (\d+)", lab.rc("execute if entity @e[type=minecraft:zombie]")[0])
+    return int(match[1]) if match else 0
+
+
+def _lake(lab) -> None:
+    stop(lab)
+    y = GROUND
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
+           "fill -12 -63 -12 12 -63 12 minecraft:bedrock",
+           "fill -12 -62 -12 12 -62 12 minecraft:stone",
+           f"fill -8 {y - 1} -8 8 {y - 1} 8 minecraft:lava",
+           f"fill -1 {y - 1} -1 1 {y - 1} 1 minecraft:stone",
+           "fill -12 -60 -12 12 -55 12 minecraft:air",
+           f"clear {BOT}", f"effect clear {BOT}", f"tp {BOT} 0.5 {y} 0.5 0 0")
+    time.sleep(1)
+
+
+def island(lab) -> dict:
+    """U4.2: Kampf auf einer 3x3-Steininsel in einem Lavasee. Ein Zombie kommt dazu; er muss ihn
+    erledigen, ohne ins Lava zu fallen oder geschubst zu werden (Rueckzug, Knockback)."""
+    _lake(lab)
+    lab.rc(f"give {BOT} minecraft:iron_sword 1", f"give {BOT} minecraft:cooked_beef 16",
+           "gamerule naturalRegeneration false",
+           f"summon minecraft:zombie 0.5 {GROUND} -0.5 {{PersistenceRequired:1b}}",
+           "difficulty easy")
+    deaths, mark, start = lab.deaths(BOT), lab.mark(), time.time()
+    health, off, zombie = lab.number(BOT, "Health"), False, 1
+    while time.time() - start < 30:
+        time.sleep(0.25)
+        health = min(health, lab.number(BOT, "Health"))
+        pos = state(lab).get("pos") or [0.5, GROUND, 0.5]
+        if not (-1.0 <= pos[0] <= 2.0 and -1.0 <= pos[2] <= 2.0) or pos[1] < GROUND - 0.5:
+            off = True
+        zombie = zombie_count(lab)
+        if zombie == 0 or lab.deaths(BOT) > deaths:
+            break
+    time.sleep(1)
+    lines = lab.lines(mark)
+    burned = [line for line in lines if "by lava" in line or "inLava=true" in line]
+    died = lab.deaths(BOT) > deaths
+    health = min(health, lab.number(BOT, "Health"))
+    lab.rc("kill @e[type=zombie]", "gamerule naturalRegeneration true", "difficulty peaceful")
+    stop(lab)
+    reset(lab)
+    return {"ok": zombie == 0 and not died and not off and not burned and health > 0,
+            "zombies_left": zombie, "died": died, "off_island": off, "burned": len(burned),
+            "health": health, "seconds": round(time.time() - start, 1)}
+
+
+ISLAND = {"Insel im Lavasee": island}

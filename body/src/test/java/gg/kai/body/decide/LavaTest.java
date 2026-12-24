@@ -56,6 +56,13 @@ class LavaTest {
     }
 
     @Test
+    @DisplayName("U4.2: auf einer Insel in Lava ist Weglaufen kein Weg")
+    void noFleeingWithoutLand() {
+        assertFalse(Lava.mayFlee(Lava.NONE), "keine sichere Richtung: nicht weglaufen");
+        assertTrue(Lava.mayFlee(0), "Land in einer Richtung: weglaufen ist ein Weg");
+    }
+
+    @Test
     @DisplayName("keine sichere Richtung oder zu kurz: NONE")
     void noWayIsNone() {
         int[][] ground = {{H, S, S}, {S, S, L}, {S, S}, {S, S, S}};

@@ -7,6 +7,7 @@ import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.helpers.StorageHelper;
 import adris.altoclef.util.slots.Slot;
+import gg.kai.body.decide.Lava;
 import gg.kai.body.decide.Retreat;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -70,6 +72,42 @@ public class RetreatTask extends Task {
         }
     }
 
+    /** U4.2: Die erste Richtung, in die er LOOK Schritte weit sicher laufen kann, sonst {@link Lava#NONE}. */
+    private static int landDirection(AltoClef mod) {
+        BlockPos feet = mod.getPlayer().getBlockPos();
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        int[][] ground = new int[4][Lava.LOOK];
+        boolean[][] beside = new boolean[4][Lava.LOOK];
+        for (int d = 0; d < 4; d++) {
+            for (int i = 0; i < Lava.LOOK; i++) {
+                BlockPos step = new BlockPos(feet.getX() + dirs[d][0] * (i + 1), feet.getY(), feet.getZ() + dirs[d][1] * (i + 1));
+                ground[d][i] = groundAt(mod, step);
+                beside[d][i] = lavaBeside(mod, step, dirs[d][0], dirs[d][1]);
+            }
+        }
+        return Lava.pick(ground, beside);
+    }
+
+    /** Boden unter einem Schritt: fest und begehbar, Lava oder Loch. */
+    private static int groundAt(AltoClef mod, BlockPos step) {
+        BlockState feet = mod.getWorld().getBlockState(step);
+        if (feet.isOf(Blocks.LAVA)) return Lava.LAVA;
+        if (feet.blocksMovement()) return Lava.HOLE;
+        BlockPos below = step.down();
+        BlockState floor = mod.getWorld().getBlockState(below);
+        if (floor.isOf(Blocks.LAVA)) return Lava.LAVA;
+        return floor.isSolidBlock(mod.getWorld(), below) ? Lava.SOLID : Lava.HOLE;
+    }
+
+    /** Links oder rechts neben dem Schritt liegt Lava: dort rutscht er hinein. */
+    private static boolean lavaBeside(AltoClef mod, BlockPos step, int dx, int dz) {
+        for (int s = -1; s <= 1; s += 2) {
+            BlockPos side = new BlockPos(step.getX() - dz * s, step.getY() - 1, step.getZ() + dx * s);
+            if (mod.getWorld().getBlockState(side).isOf(Blocks.LAVA)) return true;
+        }
+        return false;
+    }
+
     /** Einen Block direkt neben den Spieler setzen, ohne dass er dafuer laeuft. */
     private boolean placeAt(AltoClef mod, BlockPos pos) {
         return Placement.placeAt(mod, pos);
@@ -91,7 +129,8 @@ public class RetreatTask extends Task {
                     yield null;
                 }
                 double nearest = Math.sqrt(nearest(mod));
-                if (canWall && (nearest > SAFE || Retreat.wallNow(mod.getPlayer().getHealth(), nearest,
+                boolean land = Lava.mayFlee(landDirection(mod));
+                if (canWall && (nearest > SAFE || !land || Retreat.wallNow(mod.getPlayer().getHealth(), nearest,
                         System.currentTimeMillis() - since))) {
                     // In die Mitte des Blocks ruecken, sonst haengt die Wand am eigenen Koerper.
                     BlockPos c = mod.getPlayer().getBlockPos();
@@ -104,6 +143,12 @@ public class RetreatTask extends Task {
                     healSince = System.currentTimeMillis();
                     nextTry = 0;
                     phase = wall.isEmpty() ? Phase.HEAL : Phase.WALL;
+                    yield null;
+                }
+                if (!land) {
+                    // U4.2: Insel in einem Lavasee, es gibt keinen Weg. Weglaufen lief in die Lava (1 von 8),
+                    // also bleibt er stehen und die Verteidigung kaempft.
+                    finished = true;
                     yield null;
                 }
                 setDebugState("Weg von den Gegnern");
