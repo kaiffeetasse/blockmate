@@ -88,12 +88,15 @@ class DienstUebergabe(unittest.TestCase):
         self.enterContext(mock.patch.object(nightly, "LOCK", folder / "lock"))
         self.enterContext(mock.patch.object(nightly, "BUCH", self.buch))
         self.laeuft = True
+        self.eingerichtet = True
         self.befehle = []
         self.sperre = None
         self.addCleanup(lambda: self.sperre and self.sperre.close())
 
         def systemctl(*args: str) -> bool:
             self.befehle.append(" ".join(args))
+            if "is-enabled" in args:
+                return self.eingerichtet
             if "stop" in args:
                 self.laeuft = False
                 if self.sperre is not None:
@@ -114,9 +117,17 @@ class DienstUebergabe(unittest.TestCase):
     def test_sleeping_service_is_stopped_for_the_run_and_started_again(self):
         self.besetzt()
         self.assertEqual(nightly.main([]), 0)
-        self.assertEqual(["is-active --quiet blockmate.service", "stop blockmate.service", "start blockmate.service"],
-                         self.befehle)
+        self.assertEqual(["is-active --quiet blockmate.service", "stop blockmate.service",
+                          "is-enabled --quiet blockmate.service", "start blockmate.service"], self.befehle)
         self.assertTrue(self.laeuft)
+
+    def test_a_service_that_is_off_by_default_stays_off(self):
+        self.besetzt()
+        self.eingerichtet = False
+        self.assertEqual(nightly.main([]), 0)
+        self.assertIn("stop blockmate.service", self.befehle)
+        self.assertNotIn("start blockmate.service", self.befehle)
+        self.assertFalse(self.laeuft)
 
     def test_an_open_order_keeps_the_service_and_the_run_waits(self):
         self.besetzt([{"nr": 1, "status": "laeuft", "etappen": []}])

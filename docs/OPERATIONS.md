@@ -32,8 +32,11 @@ Required: Python 3.10, Java 21, `xvfb` and about 3 GB of free memory while the b
    cp deploy/blockmate.service ~/.config/systemd/user/ && systemctl --user daemon-reload
    ```
    ```bash
-   systemctl --user enable --now blockmate
+   systemctl --user start blockmate
    ```
+
+   The service stays off across reboots on purpose (the night run at 01:30 must not be blocked). Enable it only if
+   the bot should come back by itself: `systemctl --user enable blockmate`.
 
 `loginctl show-user $USER -p Linger` must say `yes`, otherwise the service ends when you log out.
 
@@ -58,6 +61,8 @@ cd ~/workspace/blockmate-service/body && JAVA_HOME=~/.local/jdk-21 ./gradlew lab
 - **Bot and night run at the same time do not work**, memory is not enough. Whoever gets there first wins: the bot
   plays at 01:30, the night run stops `blockmate.service` and starts it again afterwards — but only while the bot has
   no open order (`plant`/`wartet`/`laeuft` in `book.json`). With an open order the night run is skipped. If the night
-  run is active, "Join" refuses with a reason.
+  run is active, "Join" refuses with a reason. **Stays off by default:** a service that is not enabled (or left
+  stopped, `systemctl --user disable --now blockmate`) is never started by the night run, so the bot blocks no run
+  until someone enables or joins him on purpose.
 - **One account, one server.** If the same name logs in a second time, the first one is kicked.
 - Logs: `journalctl --user -u blockmate` and `~/.local/share/blockmate/game/minecraft.log`

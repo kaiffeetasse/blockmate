@@ -47,6 +47,12 @@ def systemctl(*args: str) -> bool:
     return subprocess.run(["systemctl", "--user", *args], capture_output=True).returncode == 0
 
 
+def start_wenn_gewollt() -> None:
+    """Nur starten, wenn der Dienst eingerichtet ist: standardmaessig ist der Bot aus und blockiert keinen Lauf."""
+    if systemctl("is-enabled", "--quiet", DIENST):
+        systemctl("start", DIENST)
+
+
 def offene_auftraege() -> int:
     try:
         buch = json.loads(BUCH.read_text(encoding="utf-8"))
@@ -66,7 +72,7 @@ def freigeben() -> bool:
                 return True
         except Stop:
             time.sleep(1)
-    systemctl("start", DIENST)
+    start_wenn_gewollt()
     return False
 
 
@@ -150,7 +156,7 @@ def main(argv: list[str]) -> int:
         return error.code
     finally:
         if freigegeben:
-            systemctl("start", DIENST)
+            start_wenn_gewollt()
     return 0
 
 
