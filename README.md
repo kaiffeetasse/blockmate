@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** U4 Avoid lava, even in combat
+**Next up:** U6 Secure valuables in a chest first
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
