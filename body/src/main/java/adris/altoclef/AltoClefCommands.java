@@ -43,6 +43,7 @@ public class AltoClefCommands {
                 new GiveCommand(),
                 new TakeCommand(),
                 new StoreCommand(),
+                new SecureCommand(),
                 new ProtectCommand(),
                 new ReplantCommand(),
                 new SleepCommand(),

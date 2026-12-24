@@ -700,5 +700,17 @@
   "of": 8,
   "date": "2026-12-24",
   "note": "body/lab, scenarios: Wasser in Lava"
+ },
+ "U6.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-24",
+  "note": "body, ValuablesTest, was bleibt in der Truhe und was kommt mit"
+ },
+ "U6.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-24",
+  "note": "body/lab, scenarios: Wertsachen in die Truhe"
  }
 }

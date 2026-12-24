@@ -29,6 +29,12 @@ class CommandsTest {
     }
 
     @Test
+    void securesValuables() {
+        assertTrue(Commands.allowed("secure")); // U6
+        assertFalse(Commands.allowed("secure; gamer"));
+    }
+
+    @Test
     void protectsAPlayer() {
         assertTrue(Commands.allowed("protect Kai")); // B3
     }
