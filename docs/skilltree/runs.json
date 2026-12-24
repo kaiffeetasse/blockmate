@@ -25,5 +25,6 @@
   {"id": "run-24", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body b706bbc", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 80 min"},
   {"id": "run-25", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body ac0d918", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was burned to a crisp while fighting Wither Skeleton", "was slain by Breeze"], "end": "standstill after 57 min"},
   {"id": "run-26", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body 209fa85", "reached": ["E1", "E2"], "xray": true, "deaths": [], "end": "standstill after 12 min"},
-  {"id": "run-27", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body 87f0687", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 86 min"}
+  {"id": "run-27", "date": "2026-12-23", "kind": "drache", "version": "1.21.1, body 87f0687", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 86 min"},
+  {"id": "run-28", "date": "2026-12-24", "kind": "drache", "version": "1.21.1, body ead0382", "reached": ["E1", "E2", "E3", "E4"], "xray": true, "deaths": ["tried to swim in lava"], "end": "standstill after 51 min"}
 ]
