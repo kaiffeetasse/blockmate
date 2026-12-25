@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** U6 Secure valuables in a chest first
+**Next up:** U9 Survive the night
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
