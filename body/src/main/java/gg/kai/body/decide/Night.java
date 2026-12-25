@@ -23,6 +23,11 @@ public final class Night {
         return storm || (time >= DUSK && time < DAWN);
     }
 
+    /** U9: Ein Bett hilft nur in der Oberwelt; im Nether und im End explodiert es beim Schlafen. */
+    public static boolean bedWorks(boolean overworld, boolean bed) {
+        return overworld && bed;
+    }
+
     /**
      * @param timeOfDay   Tageszeit, world.getTimeOfDay() % 24000
      * @param storm       Gewitter: auch mittags dunkel

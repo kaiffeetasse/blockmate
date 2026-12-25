@@ -3,6 +3,7 @@ package adris.altoclef.chains;
 import adris.altoclef.AltoClef;
 import adris.altoclef.Debug;
 import adris.altoclef.tasksystem.Task;
+import adris.altoclef.tasksystem.TaskChain;
 import adris.altoclef.tasksystem.TaskRunner;
 import gg.kai.body.BreakOutTask;
 import gg.kai.body.decide.Stuck;
@@ -107,6 +108,15 @@ public class StuckChain extends SingleTaskChain {
 
         UserTaskChain user = mod.getUserTaskChain();
         if (player.isSleeping() || !user.isActive() || user.isRunningIdleTask() || user.getCurrentTask() == null) {
+            observedTask = null;
+            anchorPos = null;
+            attempts = 0;
+            return Float.NEGATIVE_INFINITY;
+        }
+        // U9.2: Fuehrt eine andere Kette den Spieler (Nachtmauer, Rueckzug ...), heisst Stillstehen nicht
+        // steckengeblieben - sonst reisst StuckChain die Mauer nach 60 s wieder auf, mitten in der Nacht.
+        TaskChain current = mod.getTaskRunner().getCurrentTaskChain();
+        if (current != null && current != user && current != this) {
             observedTask = null;
             anchorPos = null;
             attempts = 0;

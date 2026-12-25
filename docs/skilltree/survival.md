@@ -84,7 +84,7 @@ Why: Run 2: empty in the End after 40 minutes, dead 13 minutes later
 Why: almost all monsters come at night
 
 - ✅ `U9.1` T1 sleep, wall in or keep working underground? (1 of 1, 2026-12-25)
-- ⬜ `U9.2` T2 one night outdoors without damage
+- ✅ `U9.2` T2 one night outdoors without damage (8 of 8, 2026-12-25)
 - ✅ `U9.3` T2 sleep on request in a nearby bed or one it places (16 of 16, 2026-12-19)
 
 ### U10 Keep distance from creepers

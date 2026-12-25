@@ -38,6 +38,14 @@ class NightTest {
     }
 
     @Test
+    @DisplayName("ein Bett hilft nur in der Oberwelt, im Nether explodiert es")
+    void bedsOnlyInOverworld() {
+        assertTrue(Night.bedWorks(true, true));
+        assertFalse(Night.bedWorks(false, true));
+        assertFalse(Night.bedWorks(true, false));
+    }
+
+    @Test
     @DisplayName("unter der Erde arbeitet er weiter, ein Bett beendet die Nacht trotzdem")
     void undergroundKeepsWorking() {
         assertEquals(Night.Choice.KEEP_WORKING, Night.choose(18000, false, true, false, true));

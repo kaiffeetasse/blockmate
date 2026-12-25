@@ -11,18 +11,18 @@ What it can and cannot do, and how to add something: [CAPABILITIES.md](docs/CAPA
 
 <!-- skilltree:start -->
 ```
-Dragon Run      ███████████░░░░░░░░░  56 %
-Vanilla total   █████░░░░░░░░░░░░░░░  25 %
+Dragon Run      ███████████░░░░░░░░░  57 %
+Vanilla total   █████░░░░░░░░░░░░░░░  26 %
 Blockmate       ███████░░░░░░░░░░░░░  33 %
 Mods            later
 ```
 
-**Next up:** U9 Survive the night
+**Next up:** U10 Keep distance from creepers
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
 | [Vanilla](docs/skilltree/vanilla.md) | 23 of 89 | 10 of 26 |
-| [Survival](docs/skilltree/survival.md) | 39 of 51 | counts in every dragon run |
+| [Survival](docs/skilltree/survival.md) | 40 of 51 | counts in every dragon run |
 | [Blockmate](docs/skilltree/blockmate.md) | 59 of 81 | 0 of 25 |
 | [Mods](docs/skilltree/mods.md) | later | later |
 <!-- skilltree:end -->

@@ -724,5 +724,11 @@
   "of": 1,
   "date": "2026-12-25",
   "note": "body, NightTest, schlafen, einmauern oder unter der Erde weiterarbeiten"
+ },
+ "U9.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-25",
+  "note": "body/lab, scenarios: Nacht draussen"
  }
 }
