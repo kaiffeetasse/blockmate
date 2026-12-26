@@ -91,8 +91,8 @@ Why: almost all monsters come at night
 
 Why: one explosion kills without armor and destroys builds
 
-- ⬜ `U10.1` T1 keep distance or attack and back off
-- ⬜ `U10.2` T2 3 creepers in a row, no explosion
+- ✅ `U10.1` T1 keep distance or attack and back off (1 of 1, 2026-12-26)
+- ✅ `U10.2` T2 3 creepers in a row, no explosion (8 of 8, 2026-12-26)
 
 ### U11 Avoid drowning, suffocating, fire and falls
 

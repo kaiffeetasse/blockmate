@@ -2,6 +2,7 @@ package adris.altoclef.chains;
 
 import gg.kai.body.RetreatTask;
 import gg.kai.body.decide.Retreat;
+import gg.kai.body.decide.Creeper;
 import gg.kai.body.decide.Shield;
 import gg.kai.body.decide.Threat;
 import gg.kai.body.decide.Wounded;
@@ -239,6 +240,23 @@ public class MobDefenseChain extends SingleTaskChain {
                 runAwayTask = new RunAwayFromCreepersTask(CREEPER_KEEP_DISTANCE);
                 setTask(runAwayTask);
                 return 50 + blowingUp.getClientFuseTime(1) * 50;
+            }
+        }
+        // U10: Auch ein Creeper ohne Zuendung ist gefaehrlich. Mit Waffe aus Reichweite schlagen,
+        // sobald die Zuendschnur brennt oder keine Waffe da ist, Abstand holen (U10.1).
+        if (blowingUp == null && !doingFunkyStuff) {
+            CreeperEntity nearCreeper = getClosestCreeper(mod, Creeper.SAFE);
+            if (nearCreeper != null) {
+                Creeper.Action action = Creeper.choose(nearCreeper.distanceTo(mod.getPlayer()), false,
+                        getBestSword(mod) != null);
+                doingFunkyStuff = true;
+                if (action == Creeper.Action.BACK_OFF) {
+                    runAwayTask = new RunAwayFromCreepersTask(CREEPER_KEEP_DISTANCE);
+                    setTask(runAwayTask);
+                } else {
+                    setTask(new KillEntitiesTask(CreeperEntity.class));
+                }
+                return 56;
             }
         }
         boolean projectileClose;
@@ -541,6 +559,25 @@ public class MobDefenseChain extends SingleTaskChain {
         killAura.tickEnd(mod);
     }
 
+
+    /** U10: der naechste lebende Creeper innerhalb von range, oder null. */
+    private CreeperEntity getClosestCreeper(AltoClef mod, double range) {
+        CreeperEntity nearest = null;
+        double best = range * range;
+        try {
+            for (CreeperEntity creeper : mod.getEntityTracker().getTrackedEntities(CreeperEntity.class)) {
+                if (creeper == null || !creeper.isAlive()) continue;
+                double distance = creeper.squaredDistanceTo(mod.getPlayer());
+                if (distance <= best) {
+                    best = distance;
+                    nearest = creeper;
+                }
+            }
+        } catch (ConcurrentModificationException | ArrayIndexOutOfBoundsException | NullPointerException e) {
+            return nearest;
+        }
+        return nearest;
+    }
 
     private CreeperEntity getClosestFusingCreeper(AltoClef mod) {
         double worstSafety = Float.POSITIVE_INFINITY;

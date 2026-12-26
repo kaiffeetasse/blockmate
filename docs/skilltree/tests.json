@@ -730,5 +730,17 @@
   "of": 8,
   "date": "2026-12-25",
   "note": "body/lab, scenarios: Nacht draussen"
+ },
+ "U10.1": {
+  "passed": 1,
+  "of": 1,
+  "date": "2026-12-26",
+  "note": "body, CreeperTest, Abstand halten oder schlagen und dann weg"
+ },
+ "U10.2": {
+  "passed": 8,
+  "of": 8,
+  "date": "2026-12-26",
+  "note": "body/lab, scenarios: drei Creeper"
  }
 }
