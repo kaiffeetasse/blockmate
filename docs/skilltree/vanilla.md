@@ -64,7 +64,7 @@ Points: **5.7 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **4.7 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.7 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -74,7 +74,7 @@ Points: **4.7 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **4.7 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.7 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E7.1` T2 get pearls from endermen
 - ⬜ `E7.2` T2 trade pearls with piglins for gold
@@ -84,7 +84,7 @@ Points: **4.7 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **3.8 of 10**, reached in 0 of the last 5 runs (5 played)
+Points: **4.8 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E8.1` T1 calculate the stronghold from two throws
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
@@ -318,3 +318,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-27 | 2026-12-23 | 1.21.1, body 87f0687 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 86 min |
 | run-28 | 2026-12-24 | 1.21.1, body ead0382 | E1, E2, E3, E4 | tried to swim in lava | yes | standstill after 51 min |
 | run-29 | 2026-12-25 | 1.21.1, body 7898425 | E1, E2 | was shot by Pillager | yes | standstill after 12 min |
+| run-30 | 2026-12-26 | 1.21.1, body 7b94eea | E1, E2, E3, E4, E5, E6, E7, E8 | was killed by Ender Dragon using magic; was slain by Zombie | yes | ended after 150 min |
