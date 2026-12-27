@@ -742,5 +742,11 @@
   "of": 8,
   "date": "2026-12-26",
   "note": "body/lab, scenarios: drei Creeper"
+ },
+ "U11.1": {
+  "passed": 16,
+  "of": 16,
+  "date": "2026-12-27",
+  "note": "body/lab, scenarios: Auftauchen, Unterwasser"
  }
 }

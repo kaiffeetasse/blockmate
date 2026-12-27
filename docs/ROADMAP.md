@@ -168,6 +168,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
 
 ## Open
 
+- **Swimming under a ceiling (U11.1):** in a water tank with a glass ceiling just above the surface the bot holds
+  jump against the ceiling under a `goto` task (head never gets out of the water) and drowns; it does not look for an
+  opening to the side. The lab check U11.1 (`body/lab/water.py`, two scenes with an open top) is green with the old
+  body and counts as coverage; the closed-ceiling variant was 0 of 1 (drowned after 24 s) and is not fixed.
 - **Daily lab run:** it was cancelled at its 2.5 hour limit on 19. and 20.12.2026 because it always played everything. Since
   20.12.2026 it only plays the tests concerned by the last day (`lab.py changed`). The full suite (about 3 hours estimated)
   only runs on demand and has not been complete since then.

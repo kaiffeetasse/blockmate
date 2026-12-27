@@ -31,6 +31,12 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Emergency kit: water bucket, cobblestone to plug holes, food, shield.
 - Fortune III yields about 2.2 diamonds instead of 1 on average. Fortune and Silk Touch do not go together.
 
+## Water and drowning
+
+- Under water the air supply lasts 15 seconds (300 ticks). After that the player takes 2 damage per second.
+  (minecraft.wiki, Damage: Drowning; checked December 2026)
+- Air refills at once when the head is out of the water; holding jump swims up.
+
 ## Path to the dragon
 
 Wood, stone, iron (bucket, shield, armor), bed, food, diamond, Nether (blaze rods, pearls), eyes of ender,
