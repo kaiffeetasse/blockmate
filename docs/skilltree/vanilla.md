@@ -33,7 +33,7 @@ Points: **8.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Iron pickaxe in the inventory
 
-Points: **6.9 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **7.9 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E3.1` T2 mine iron ore and smelt it
 - ⬜ `E3.2` T2 craft bucket, shield and iron pickaxe
@@ -43,7 +43,7 @@ Points: **6.9 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **6.9 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **7.9 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **6.9 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **5.9 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **6.9 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -319,3 +319,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-28 | 2026-12-24 | 1.21.1, body ead0382 | E1, E2, E3, E4 | tried to swim in lava | yes | standstill after 51 min |
 | run-29 | 2026-12-25 | 1.21.1, body 7898425 | E1, E2 | was shot by Pillager | yes | standstill after 12 min |
 | run-30 | 2026-12-26 | 1.21.1, body 7b94eea | E1, E2, E3, E4, E5, E6, E7, E8 | was killed by Ender Dragon using magic; was slain by Zombie | yes | ended after 150 min |
+| run-31 | 2026-12-27 | 1.21.1, body 7c4b230 | E1, E2, E3, E4, E5 | tried to swim in lava; was slain by Hoglin; was shot by Piglin | yes | 3 deaths, stopped after 70 min |
