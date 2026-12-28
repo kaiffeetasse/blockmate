@@ -37,6 +37,12 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
   (minecraft.wiki, Damage: Drowning; checked December 2026)
 - Air refills at once when the head is out of the water; holding jump swims up.
 
+## Fire
+
+- Standing in a fire block deals contact damage but does not set the player on fire (`Fire` stays 0);
+  lava sets `Fire` ticks. Measured in the lab, U11.2 (`body/lab/fire.py`), December 2026.
+- Water ends burning at once, whether by pouring a bucket at the feet or walking into it (U11.2).
+
 ## Path to the dragon
 
 Wood, stone, iron (bucket, shield, armor), bed, food, diamond, Nether (blaze rods, pearls), eyes of ender,

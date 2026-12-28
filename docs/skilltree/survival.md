@@ -99,7 +99,7 @@ Why: one explosion kills without armor and destroys builds
 Why: Run 2: 8 damage from lava and falls in the End
 
 - ✅ `U11.1` T2 surface in time (16 of 16, 2026-12-27)
-- ⬜ `U11.2` T2 burning: reach water or use a water bucket
+- ✅ `U11.2` T2 burning: reach water or use a water bucket (16 of 16, 2026-12-28)
 - ⬜ `U11.3` T2 catch a 30 block fall with a water bucket
 - ⬜ `U11.4` T2 get out of deep water with a steep bank
 - ✅ `U11.5` T1 burning in the Nether (no water to use): step out of the fire cell first (1 of 1, 2026-12-22)
