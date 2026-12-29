@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** U13 Do not anger endermen
+**Next up:** E7 Eyes of ender
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
