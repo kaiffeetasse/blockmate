@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** U11 Avoid drowning, suffocating, fire and falls
+**Next up:** U12 Replace armor and tools in time
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
