@@ -1,6 +1,7 @@
 package adris.altoclef.chains;
 
 import gg.kai.body.RetreatTask;
+import gg.kai.body.RoofTask;
 import gg.kai.body.decide.Retreat;
 import gg.kai.body.decide.Creeper;
 import gg.kai.body.decide.Shield;
@@ -71,6 +72,7 @@ public class MobDefenseChain extends SingleTaskChain {
     private boolean wasPuttingOutFire = false;
     private CustomBaritoneGoalTask runAwayTask;
     private RetreatTask retreatTask;
+    private RoofTask roofTask;
     private float prevHealth = 20;
     /** U8.4: wann er zuletzt Schaden nahm. */
     private long lastHurtMs = 0;
@@ -340,6 +342,15 @@ public class MobDefenseChain extends SingleTaskChain {
             setTask(retreatTask);
             return 72;
         }
+        // U13.3: ein wuetender Enderman - unter ein 2 hohes Dach, statt wegzulaufen oder im Freien zu kaempfen.
+        if (roofTask == null || roofTask.isFinished()) roofTask = RoofTask.consider(mod);
+        if (roofTask != null) {
+            runAwayTask = null;
+            needsChangeOnAttack = false;
+            lockedOnEntity = null;
+            setTask(roofTask);
+            return 66;
+        }
         // Dodge all mobs cause we boutta die son
         if (isInDanger(mod) && !escapeDragonBreath(mod) && !mod.getFoodChain().isShouldStop()) {
             if (targetEntity == null || WorldHelper.isSurroundedByHostiles()) {
@@ -538,6 +549,8 @@ public class MobDefenseChain extends SingleTaskChain {
             for (Entity entity : entities) {
                 boolean shouldForce = false;
                 if (mod.getBehaviour().shouldExcludeFromForcefield(entity)) continue;
+                // U13.3: unterm Dach schlaegt nur der RoofTask: der Zielblick hier geht zum Kopf, dann bleibt er stehen.
+                if (entity instanceof EndermanEntity && mainTask instanceof RoofTask && !mainTask.isFinished()) continue;
                 if (entity instanceof MobEntity) {
                     if (EntityHelper.isProbablyHostileToPlayer(mod, entity)) {
                         if (LookHelper.seesPlayer(entity, mod.getPlayer(), 10)) {

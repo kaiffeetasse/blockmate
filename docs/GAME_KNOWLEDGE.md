@@ -20,6 +20,18 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - **Which rotation counts:** the pitch of the last packet, but the head yaw, which follows one tick later.
   `PlayerInteractItemC2SPacket` (bucket, bow, pearl) sets the server's rotation too. Attacking carries none.
 - A calm enderman teleports away in daylight and rain or water; in peaceful it is removed.
+- **Size and health:** 0.6 wide, 2.9 tall (eyes 2.55), 40 health. It does not fit under a roof 2 blocks high.
+- **Its hit:** 7 damage (easy 4.5, normal 7, hard 10.5), once a second. A mob reaches its hitbox widened by 0.83 to
+  the sides, so it hits a player (0.6 wide) whose centre is less than 1.43 from its own in x **and** z, and only
+  with line of sight. Under a roof its centre stays 0.3 outside the edge: a 3x3 roof centred on the player (edge
+  1.5) is safe on all sides, a player at the edge of the roof is hit.
+- **Your hit:** reach 3.0 from the eyes to its hitbox (the server allows 1 more), so the legs are in reach from
+  the middle of that roof.
+- **Teleports:** always on a projectile, in water or rain, in daylight under open sky. A melee hit by a player
+  does not make it teleport. One that hunts you teleports to you from more than 16 blocks, and away if you stare
+  at it from less than 4.
+- **Anger:** while its target is a living player the anger time does not count down. The client only sees that it
+  is angry, not at whom. `AngryAt` plus `AngerTime` as NBT on summon make it angry.
 
 ## Mining
 

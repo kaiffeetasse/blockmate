@@ -103,3 +103,76 @@ def work(lab) -> dict:
 
 
 SCENES = {"Zwischen Endermen": work}
+
+
+# U13.3: ein Enderman ist trotzdem wuetend. Er bekaempft ihn unter einem 2 hohen Dach und laeuft dann weiter.
+# Ein Treffer ist 7 Schaden (normal); mehr als einer ist zu viel, der offene Kampf kostet ein Vielfaches.
+ROOF_DAMAGE = 70       # damage_taken zaehlt in Zehnteln
+ROOF_GOAL = 24
+ROOF_TIMEOUT = 60
+STANDING = (-4, 4)     # x, z des vorhandenen Dachs
+
+
+def stat(lab, name: str, criterion: str) -> int:
+    lab.rc(f"scoreboard objectives add {name} {criterion}")
+    match = re.search(r"has (\d+)", lab.rc(f"scoreboard players get {BOT} {name}")[0])
+    return int(match[1]) if match else 0
+
+
+def under_roof(lab) -> bool:
+    return any("passed" in lab.rc(f"execute at {BOT} if block ~ ~2 ~ minecraft:{block}")[0]
+               for block in ("cobblestone", "stone"))
+
+
+def angry_one(lab, roof: bool) -> dict:
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set 18000", "weather clear",
+           "gamerule doDaylightCycle false", "gamerule mobGriefing false",
+           f"fill -24 {GROUND - 1} -12 36 {GROUND - 1} 12 minecraft:grass_block",
+           f"fill -24 {GROUND} -12 36 {GROUND + 8} 12 minecraft:air",
+           f"clear {BOT}", f"effect clear {BOT}", f"tp {BOT} 0.5 {GROUND} 0.5 -90 0",
+           f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"give {BOT} minecraft:iron_sword", f"give {BOT} minecraft:cooked_beef 16")
+    if roof:
+        x, z = STANDING
+        lab.rc(f"fill {x - 1} {GROUND + 2} {z - 1} {x + 1} {GROUND + 2} {z + 1} minecraft:stone",
+               f"fill {x - 1} {GROUND} {z - 1} {x - 1} {GROUND + 1} {z - 1} minecraft:stone")
+    else:
+        lab.rc(f"give {BOT} minecraft:cobblestone 32")
+    time.sleep(1)
+    uuid = re.search(r"\[I;[^\]]*\]", lab.rc(f"data get entity {BOT} UUID")[0])[0].replace(" ", "")
+    deaths, damage = lab.deaths(BOT), hurt(lab)
+    kills = stat(lab, "labEnderman", "minecraft.killed:minecraft.enderman")
+    lab.rc("difficulty normal", f"summon minecraft:enderman 10.5 {GROUND} 0.5 "
+                                f"{{PersistenceRequired:1b,AngerTime:6000,AngryAt:{uuid}}}")
+    order(lab, f"goto {ROOF_GOAL} {GROUND} 0")
+    start, health, under, came, arrived = time.time(), 40.0, False, False, False
+    hits_under = hits_open = 0
+    while time.time() - start < ROOF_TIMEOUT and not arrived and lab.deaths(BOT) == deaths:
+        was, under = under, under_roof(lab)
+        alive = count(lab, "@e[type=minecraft:enderman]") > 0
+        came = came or count(lab, "@e[type=minecraft:enderman,distance=..4]", f"at {BOT} ") > 0
+        now = lab.number("@e[type=minecraft:enderman,limit=1]", "Health") if alive else 0.0
+        if now < health:  # ein Treffer (oder der Tod) seit der letzten Messung
+            if under or was:
+                hits_under += 1
+            else:
+                hits_open += 1
+        health = now
+        pos = state(lab).get("pos")
+        arrived = not alive and bool(pos) and abs(pos[0] - ROOF_GOAL - 0.5) < 1.5
+        time.sleep(0.2)
+    seconds = round(time.time() - start, 1)
+    killed = stat(lab, "labEnderman", "minecraft.killed:minecraft.enderman") - kills
+    damage = hurt(lab) - damage
+    died = lab.deaths(BOT) > deaths
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "gamerule mobGriefing true")
+    ok = (came and killed == 1 and hits_under > 0 and hits_open == 0 and damage <= ROOF_DAMAGE
+          and not died and arrived)
+    return {"ok": ok, "came": came, "killed": killed, "hits_under_roof": hits_under, "hits_open": hits_open,
+            "damage": damage / 10, "died": died, "arrived": arrived, "seconds": seconds}
+
+
+ROOF = {"Wuetender Enderman": lambda lab: angry_one(lab, False),
+        "Dach steht schon": lambda lab: angry_one(lab, True)}

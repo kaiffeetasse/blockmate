@@ -802,5 +802,11 @@
     "of": 1,
     "date": "2026-12-29",
     "note": "GazeTest"
+  },
+  "U13.3": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: Wuetender Enderman, Dach steht schon"
   }
 }
