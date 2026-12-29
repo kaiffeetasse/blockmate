@@ -69,7 +69,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.8` T1 progress is measured horizontally: bouncing on the spot is no progress (1 of 1, 2026-12-22)
 - ✅ `U7.9` T1 a flickering inventory is no progress: a change has to settle first (1 of 1, 2026-12-22)
 - ✅ `U7.10` T2 the server hangs for seconds: goto is only done once the server has confirmed the arrival (16 of 16, 2026-12-29)
-- ⬜ `U7.11` T2 no floor beside the portal in the Nether: place it from inside and walk on
+- ✅ `U7.11` T2 no floor beside the portal in the Nether: place it from inside and walk on (8 of 8, 2026-12-29)
 
 ### U8 Have enough food with you
 

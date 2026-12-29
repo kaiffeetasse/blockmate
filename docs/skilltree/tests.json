@@ -778,5 +778,11 @@
     "of": 16,
     "date": "2026-12-29",
     "note": "body/lab, scenarios: Freier Weg, Erdwand"
+  },
+  "U7.11": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: kein Boden am Portal"
   }
 }

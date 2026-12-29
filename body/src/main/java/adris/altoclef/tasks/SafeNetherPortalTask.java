@@ -7,6 +7,7 @@ import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.time.TimerGame;
 import baritone.api.utils.input.Input;
+import gg.kai.body.Placement;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
@@ -160,6 +161,8 @@ public class SafeNetherPortalTask extends Task {
 
         private final BlockPos pos;
         private boolean finished = false;
+        private final TimerGame click = new TimerGame(0.25);
+        private int clicks = 0;
 
         public ReplaceSafeBlock(BlockPos pos) {
             this.pos = pos;
@@ -177,6 +180,15 @@ public class SafeNetherPortalTask extends Task {
 
             if (mod.getWorld().getBlockState(pos).isAir()) {
                 setDebugState("Placing block...");
+                // U7.11: von innen setzen. PlaceBlockTask will erst schleichend aus dem Portal, und schleichend
+                // kommt keiner ueber die Kante, die der fehlende Boden ist. Nach 5 Klicks ohne Block wie frueher.
+                if (clicks < 5) {
+                    if (click.elapsed()) {
+                        click.reset();
+                        clicks = Placement.placeAt(mod, pos) ? clicks + 1 : 5;
+                    }
+                    return null;
+                }
                 return new PlaceStructureBlockTask(pos);
             }
 

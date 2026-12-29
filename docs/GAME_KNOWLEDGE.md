@@ -65,6 +65,7 @@ Wood, stone, iron (bucket, shield, armor), bed, food, diamond, Nether (blaze rod
 stronghold, crystals, dragon.
 
 - 1 block in the Nether is 8 in the overworld.
+- Nether portal: a survival player stands in it for 80 ticks (4 s) before travelling; arriving in the Nether, an existing portal within 16 blocks of the converted spot is used. (minecraft.wiki, Nether portal; checked December 2026)
 - One piece of gold armor keeps piglins peaceful.
 - Dropped items lie for 5 minutes (6000 ticks) and only despawn while their chunk is loaded. That is the clock for any trip back to a death spot; a different dimension (Nether, 8 blocks there per block here) does not fit into it on foot (U5.1).
 - Beds explode in the Nether and the End. That is weapon and danger at once.
