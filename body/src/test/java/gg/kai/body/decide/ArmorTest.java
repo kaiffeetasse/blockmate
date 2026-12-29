@@ -59,4 +59,13 @@ class ArmorTest {
         assertFalse(Armor.better("chestplate", "iron_chestplate", null));
         assertFalse(Armor.better("helmet", "", "diamond_leggings"));
     }
+
+    @Test
+    void goldStaysOnWherePiglinsAre() {   // E7.2
+        assertFalse(Armor.better("boots", "golden_boots", "iron_boots", true));
+        assertFalse(Armor.better("helmet", "golden_helmet", "diamond_helmet", true));
+        assertTrue(Armor.better("boots", "golden_boots", "iron_boots", false));
+        assertTrue(Armor.better("boots", "leather_boots", "iron_boots", true));
+        assertTrue(Armor.better("boots", "", "iron_boots", true));
+    }
 }

@@ -35,6 +35,19 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - **Drop:** 0 or 1 ender pearl, 50 % each without looting (loot table `entities/enderman.json`); looting adds up to
   1 per level.
 
+## Piglin bartering (1.21.1, read in the game data and code, 29.12.2026)
+
+- **Loot** (`loot_table/gameplay/piglin_bartering.json`): one entry per ingot, ender pearls have weight 10 of 459
+  (2.18 %) and come as 2 to 4. About 46 ingots per hit; potions, iron boots and books (8.5 %) do not stack.
+- **Time:** a piglin admires one ingot for 119 ticks (6 s), then throws the result towards the nearest visible player.
+  Adults only; a piglin that is admiring or was hit by a player in the last 400 ticks takes none.
+- **Gold armour:** any worn piece is enough. Without it they attack; they drop that target once a piece is on.
+- **Anger:** besides being hit, mining or opening `guarded_by_piglins` blocks (gold blocks and ores, chests, barrels,
+  shulker boxes) angers idle piglins within 16 blocks, gold armour or not.
+- **Babies** do not barter.
+- **Overworld:** after more than 300 ticks a piglin turns into a zombified piglin, unless `IsImmuneToZombification`.
+- Iron boots from bartering would replace golden boots as "better armour": the armor guard keeps gold on (E7.2).
+
 ## Mining
 
 | Ore | Best height |

@@ -43,6 +43,12 @@ public final class Armor {
         return defense(candidate) > defense(worn);
     }
 
+    /** E7.2: wo Piglins sind, bleibt ein getragenes Goldteil an, sonst greifen sie an. */
+    public static boolean better(String slot, String worn, String candidate, boolean piglins) {
+        boolean goldOff = worn != null && worn.startsWith("golden_") && !String.valueOf(candidate).startsWith("golden_");
+        return !(piglins && goldOff) && better(slot, worn, candidate);
+    }
+
     private static int slot(String piece) {
         return switch (piece) {
             case "helmet" -> 0;

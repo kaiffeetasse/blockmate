@@ -3,11 +3,13 @@ package gg.kai.body.lab;
 import adris.altoclef.AltoClef;
 import adris.altoclef.multiversion.item.ItemVer;
 import adris.altoclef.tasks.movement.FastTravelTask;
+import adris.altoclef.tasks.resources.TradeWithPiglinsTask;
 import adris.altoclef.tasks.speedrun.KillEnderDragonTask;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.item.Items;
 import net.minecraft.util.math.BlockPos;
 
 /**
@@ -49,11 +51,17 @@ public final class Lab {
             Files.delete(COMMAND);
             System.out.println("[lab] Befehl " + command);
             if (command.startsWith("schnellreise ")) fastTravel(command.split(" "));
+            else if (command.startsWith("tauschen ")) barter(Integer.parseInt(command.split(" ")[1]));
             else if (command.equals("drache")) AltoClef.getInstance().runUserTask(new KillEnderDragonTask());
             else AltoClef.getCommandExecutor().execute(command);
         } catch (IOException e) {
             System.out.println("[lab] Befehl nicht lesbar: " + e);
         }
+    }
+
+    /** "tauschen n": bei den Piglins Gold gegen n Enderperlen tauschen. */
+    private static void barter(int pearls) {
+        AltoClef.getInstance().runUserTask(new TradeWithPiglinsTask(32, Items.ENDER_PEARL, pearls));
     }
 
     /** "schnellreise x z": durch den Nether zu diesem Ort in der Oberwelt, wie auf dem Weg zur Festung. */

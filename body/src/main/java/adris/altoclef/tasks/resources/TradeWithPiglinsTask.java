@@ -21,6 +21,7 @@ import net.minecraft.util.Hand;
 import java.util.HashSet;
 import java.util.Optional;
 
+/** Tauscht Gold bei Piglins. Labortest E7.2. */
 public class TradeWithPiglinsTask extends ResourceTask {
 
     // TODO: Settings? Custom parameter?
