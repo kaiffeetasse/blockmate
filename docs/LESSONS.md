@@ -51,7 +51,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | Without a running order the TaskRunner asks no chain, not even eating. A lab scene without an order is red for the wrong reason. Also check that a scene really starts what it tests: a zombie behind glass never started the defence | `U8.4` |
 | A search that starts at a block must also check that block. `Forester.next` left out the log it was aiming at, jumped upwards and then moved to the next tree | `B4.5` |
 | An ability with many lab tests is not a shared file. `affected.py` counted the expanded lab tests, and "B4" with four tests fell back to the smoke tests | `B4` |
-| The bot cannot get out of water with a steep bank on its own. Break or pile up bank blocks | `U11.4` |
+| Water with a steep bank was a trap for the old bot. AltoClef digs its way up a dirt bank 3 blocks high, with bare hands in up to 35 s. Not tested: a stone bank without a pickaxe | `U11.4` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
 | Keep at least 3 blocks distance when pouring, behind a corner. Check line of sight first, not just distance | `E5.2` |
