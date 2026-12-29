@@ -61,6 +61,7 @@ public class ReceiveCraftingOutputSlotTask extends Task implements ITaskUsesCraf
 
         int craftCount = inOutput.getCount() * getCraftMultipleCount(mod);
         int weWantToAddToInventory = _toTake - mod.getItemStorage().getItemCountInventoryOnly(inOutput.getItem());
+        if (weWantToAddToInventory <= 0) return null; // E7.3: the cursor counts too, one click more wastes materials
         boolean takeAll = weWantToAddToInventory >= craftCount;
         if (takeAll && mod.getItemStorage().getSlotThatCanFitInPlayerInventory(inOutput, true).isPresent()) {
             setDebugState("Quick moving output");

@@ -112,6 +112,7 @@ stronghold, crystals, dragon.
 - Repair is not at the enchanting table, but from librarians, fishing and chests.
 - At the anvil, combine books first, then apply them to the tool: every round doubles the extra cost.
 - 1 blaze powder is enough for 20 brewing operations. Almost every potion starts with nether wart.
+- 1 blaze rod gives 2 blaze powder; 1 ender pearl and 1 blaze powder give 1 eye of ender. Both recipes are shapeless and fit the 2x2 inventory grid (1.21.1 game data, `data/minecraft/recipe/`).
 - Redstone extends, glowstone strengthens, gunpowder makes a splash potion.
 - Replacing a workstation rerolls the offers as long as no trade has been made yet.
 - Curing a zombie villager with weakness and a golden apple gives a permanent discount.

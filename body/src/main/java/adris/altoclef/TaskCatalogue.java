@@ -299,6 +299,7 @@ public class TaskCatalogue {
             shapedRecipe2x2("writable_book", Items.WRITABLE_BOOK, 1, "book", "ink_sac", o, "feather");
             alias("book_and_quill", "writable_book");
             shapedRecipe3x3("bowl", Items.BOWL, 4, p, o, p, o, p, o, o, o, o);
+            // E7.3: rods to powder, powder and pearls to eyes
             shapedRecipe2x2("blaze_powder", Items.BLAZE_POWDER, 2, "blaze_rod", o, o, o);
             shapedRecipe2x2("ender_eye", Items.ENDER_EYE, 1, "blaze_powder", "ender_pearl", o, o);
             alias("eye_of_ender", "ender_eye");
