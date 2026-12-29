@@ -21,6 +21,7 @@
     "WorldBlockModifiedMixin"
   ],
   "client": [
+    "BuilderPathEndMixin",
     "ChatInputMixin",
     "ChatInputSuggestorMixin",
     "ChatReadMixin",
