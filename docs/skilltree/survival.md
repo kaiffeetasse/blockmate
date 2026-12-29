@@ -120,6 +120,6 @@ Why: after death in run 2 only stone tools were left
 
 Why: Run 2: 23 hits from endermen in the End
 
-- ⬜ `U13.1` T1 never look at an enderman's head
-- ⬜ `U13.2` T2 work between endermen for 5 minutes without attack
+- ✅ `U13.1` T1 never look at an enderman's head (1 of 1, 2026-12-29)
+- ✅ `U13.2` T2 work between endermen for 5 minutes without attack (8 of 8, 2026-12-29)
 - ⬜ `U13.3` T2 defeat an angry enderman under a 2 block high roof

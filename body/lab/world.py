@@ -60,7 +60,7 @@ class LabError(RuntimeError):
 
 class Rcon:
     def __init__(self, port: int, password: str) -> None:
-        self.sock = socket.create_connection(("127.0.0.1", port), timeout=20)
+        self.sock = socket.create_connection(("127.0.0.1", port), timeout=60)  # a busy machine hung for over 20 s
         if self._send(3, password)[0] == -1:
             raise LabError("RCON-Anmeldung abgelehnt")
 

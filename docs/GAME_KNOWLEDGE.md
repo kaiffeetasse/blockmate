@@ -11,6 +11,16 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Torch 14, lantern and glowstone 15. Light drops by 1 per block. Nothing spawns on lower slabs and glass.
 - In a corridor, one torch every 10 to 12 blocks. Always place on the left while walking in; the right side leads back.
 
+## Endermen (1.21.1, read in the game code, 29.12.2026)
+
+- **Staring:** the server takes the player's rotation and the line from his eyes to the enderman's eyes (2.55 above
+  its feet). Staring if the dot product is above `1 - 0.025 / distance` and the line of sight is free (about 13
+  degrees at 1 block, 4 at 10, 1.6 at 64). A carved pumpkin on the head exempts.
+- It gets angry only if the stare still holds after a short warm-up (5 ticks).
+- **Which rotation counts:** the pitch of the last packet, but the head yaw, which follows one tick later.
+  `PlayerInteractItemC2SPacket` (bucket, bow, pearl) sets the server's rotation too. Attacking carries none.
+- A calm enderman teleports away in daylight and rain or water; in peaceful it is removed.
+
 ## Mining
 
 | Ore | Best height |

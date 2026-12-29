@@ -38,6 +38,7 @@ import dragon
 import dig
 import dye
 import eat
+import enderman
 import fall
 import fire
 import farm
@@ -87,7 +88,7 @@ import wounded
 import water
 from world import BODY, DEFAULT_PORT, Lab, LabError
 
-CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.3": wounded.SCENES, "E8.4": portal.SCENES, "U12.4": armor.SCENES,
+CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.3": wounded.SCENES, "E8.4": portal.SCENES, "U12.4": armor.SCENES, "U13.2": enderman.SCENES,
           "U8.2": provisions.SCENES, "U3.2": fight.SCENES,
           "M1.2": bow.SCENES, "M1.3": bow.MOVING,
           "E9.3": crystal.SHOOT, "E9.4": crystal.CLIMB,

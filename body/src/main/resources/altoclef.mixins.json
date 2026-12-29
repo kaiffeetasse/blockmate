@@ -28,6 +28,7 @@
     "ClientOpenScreenMixin",
     "ClientTickMixin",
     "DrawableHelperInvoker",
+    "EndermanGazeMixin",
     "EntryMixin",
     "LoadChunkMixin",
     "MixinLocalPlayer",
