@@ -11,18 +11,18 @@ What it can and cannot do, and how to add something: [CAPABILITIES.md](docs/CAPA
 
 <!-- skilltree:start -->
 ```
-Dragon Run      █████████████░░░░░░░  66 %
+Dragon Run      █████████████░░░░░░░  67 %
 Vanilla total   ██████░░░░░░░░░░░░░░  29 %
 Blockmate       ███████░░░░░░░░░░░░░  33 %
 Mods            later
 ```
 
-**Next up:** U12 Replace armor and tools in time
+**Next up:** U13 Do not anger endermen
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
 | [Vanilla](docs/skilltree/vanilla.md) | 23 of 89 | 10 of 26 |
-| [Survival](docs/skilltree/survival.md) | 49 of 53 | counts in every dragon run |
+| [Survival](docs/skilltree/survival.md) | 50 of 53 | counts in every dragon run |
 | [Blockmate](docs/skilltree/blockmate.md) | 59 of 81 | 0 of 25 |
 | [Mods](docs/skilltree/mods.md) | later | later |
 <!-- skilltree:end -->

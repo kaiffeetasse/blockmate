@@ -1,5 +1,6 @@
 package gg.kai.body.decide;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -29,5 +30,20 @@ class ToolWearTest {
         assertFalse(ToolWear.replaceNow(true, 2, 9, 9, true), "zu wenig Diamanten");
         assertFalse(ToolWear.replaceNow(true, 9, 1, 9, true), "zu wenig Stoecke");
         assertFalse(ToolWear.replaceNow(true, 4, 2, 3, false), "weder Werkbank noch 4 Planken (Run 15)");
+    }
+
+    @Test
+    @DisplayName("U12.3 vor dem Graben so viele Steinhacken wie noetig")
+    void missingStonePickaxes() {
+        assertEquals(0, ToolWear.missingStonePickaxes(0), "nichts zu graben (oder nur Erde), keine Hacke");
+        assertEquals(1, ToolWear.missingStonePickaxes(1), "ein Stein, keine Hacke");
+        assertEquals(0, ToolWear.missingStonePickaxes(10, 10), "genau genug");
+        assertEquals(1, ToolWear.missingStonePickaxes(11, 10), "eine Nutzung zu wenig");
+        assertEquals(0, ToolWear.missingStonePickaxes(20, 3, 7, 10), "mehrere abgenutzte zusammen");
+        assertEquals(1, ToolWear.missingStonePickaxes(131), "eine neue reicht fuer 131");
+        assertEquals(2, ToolWear.missingStonePickaxes(132), "132 brauchen zwei");
+        assertEquals(3, ToolWear.missingStonePickaxes(300, 5), "300 Bloecke, 5 Nutzungen da");
+        assertEquals(0, ToolWear.missingStonePickaxes(200, 1561), "Diamanthacke zaehlt mit");
+        assertEquals(1, ToolWear.missingStonePickaxes(10, -20, 5), "geschonte Reserve zieht nichts ab");
     }
 }

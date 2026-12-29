@@ -784,5 +784,11 @@
     "of": 8,
     "date": "2026-12-29",
     "note": "body/lab, scenarios: kein Boden am Portal"
+  },
+  "U12.3": {
+    "passed": 1,
+    "of": 1,
+    "date": "2026-12-29",
+    "note": "ToolWearTest"
   }
 }

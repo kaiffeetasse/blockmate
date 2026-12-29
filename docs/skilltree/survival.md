@@ -112,7 +112,7 @@ Why: after death in run 2 only stone tools were left
 
 - ✅ `U12.1` T1 replace when less than 10 % durability remains (1 of 1, 2026-12-21)
 - ✅ `U12.2` T2 always wear the best armor (8 of 8, 2026-12-29)
-- ⬜ `U12.3` T1 calculate tool needs before digging
+- ✅ `U12.3` T1 calculate tool needs before digging (1 of 1, 2026-12-29)
 - ✅ `U12.4` T2 keep playing with a second identical armor piece in the inventory (16 of 16, 2026-12-16)
 - ✅ `U12.5` T2 wear armor, hold a tool and take off armor on request (24 of 24, 2026-12-19)
 
