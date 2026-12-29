@@ -18,6 +18,7 @@ import net.minecraft.world.RaycastContext;
 
 import java.util.Optional;
 
+/** Faengt einen Sturz mit dem Wassereimer ab. Labortest: U11.3. */
 @SuppressWarnings("UnnecessaryLocalVariable")
 public class MLGBucketFallChain extends SingleTaskChain implements ITaskOverridesGrounded {
 

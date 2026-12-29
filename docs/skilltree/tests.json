@@ -754,5 +754,11 @@
     "of": 16,
     "date": "2026-12-28",
     "note": "body/lab, scenarios: Eimer, Wasser"
+  },
+  "U11.3": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: Mitte, Kante"
   }
 }
