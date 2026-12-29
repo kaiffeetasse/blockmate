@@ -5,3 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
+| U13.3 (gap: enderman already next to him) | Claude Code | 2026-12-29 |
