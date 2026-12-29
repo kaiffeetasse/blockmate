@@ -112,7 +112,7 @@ public class LocateStrongholdCoordinatesTask extends Task {
             Vec3d throwOrigin2 = _cachedEyeDirection2.getOrigin();
             Vec3d throwDelta = _cachedEyeDirection.getDelta();
             Vec3d throwDelta2 = _cachedEyeDirection2.getDelta();
-            // E8.1: der Winkelvergleich davor verwarf jeden Wurf, wenn die Festung genau im Norden lag.
+            // E8.1: der Winkelvergleich davor verwarf einen guten Wurf, wenn Norden genau zwischen beiden lag.
             double[] found = Stronghold.locate(throwOrigin.x, throwOrigin.z, throwDelta.x, throwDelta.z,
                     throwOrigin2.x, throwOrigin2.z, throwDelta2.x, throwDelta2.z);
             if (found == null) {
