@@ -5,6 +5,7 @@
   python3 lab/lab.py U1.2              # 8 runs per scenario
   python3 lab/lab.py U1.2 --write      # enter the result in the skilltree (8 runs per scene)
   python3 lab/lab.py U1.2 --runs 1 --only eat   # quick check: one scene, one run
+  python3 lab/lab.py U1.2 --write --parallel      # same, two scenes at a time on a machine that is not busy
   python3 lab/lab.py changed --runs 3  # only tests concerned by changes since origin/main (or --from REV)
   python3 lab/lab.py all --runs 3      # replay all previously green lab tests
 """
@@ -13,9 +14,12 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
+import queue
 import signal
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import affected
 import agentflow
@@ -80,7 +84,7 @@ import wait
 import wear
 import wounded
 import water
-from world import BODY, Lab, LabError
+from world import BODY, DEFAULT_PORT, Lab, LabError
 
 CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.3": wounded.SCENES, "E8.4": portal.SCENES, "U12.4": armor.SCENES,
           "U8.2": provisions.SCENES, "U3.2": fight.SCENES,
@@ -108,10 +112,39 @@ def modules() -> dict[str, str]:
     return {check: next(iter(scenes.values())).__module__ for check, scenes in CHECKS.items()}
 
 
+def chosen(check: str, only: list[str] | None) -> list[str]:
+    """Der genaue Name geht vor, sonst zaehlt das Teilwort."""
+    names = list(CHECKS[check])
+    return [name for name in names if not only or name in only
+            or any(word not in names and word.lower() in name.lower() for word in only)]
+
+
+def side_by_side(check: str, runs: int, scenes: list[str]) -> int:
+    """Je Szene ein eigenes Labor, zwei gleichzeitig. Unter Last haengt der Server (U7.10), dann nacheinander."""
+    labs = 2 if os.getloadavg()[0] < os.cpu_count() / 2 else 1
+    ports: queue.SimpleQueue[int] = queue.SimpleQueue()
+    for number in range(labs):
+        ports.put(DEFAULT_PORT + 10 * number)
+
+    def one(scene: str) -> int:
+        port = ports.get()
+        try:
+            done = subprocess.run([sys.executable, __file__, check, "--runs", str(runs), "--only", scene],
+                                  env={**os.environ, "BLOCKMATE_LAB_PORT": str(port)}, capture_output=True, text=True)
+        finally:
+            ports.put(port)
+        print(done.stdout + done.stderr, end="", flush=True)
+        if done.returncode not in (0, 1) or "Traceback" in done.stderr:
+            raise LabError(f"{scene}: exit {done.returncode}")
+        return done.stdout.count("\nok  ") + done.stdout.startswith("ok  ")
+
+    with ThreadPoolExecutor(labs) as pool:
+        return sum(pool.map(one, scenes))
+
+
 def play(check: str, runs: int, only: list[str] | None = None) -> int:
     """Jeder Test bekommt eine frische Welt, sonst stoert der eine den naechsten."""
-    scenes = {name: scene for name, scene in CHECKS[check].items()
-              if not only or any(word.lower() in name.lower() for word in only)}
+    scenes = {name: CHECKS[check][name] for name in chosen(check, only)}
     if not scenes:
         raise SystemExit(f"keine Szene passt zu {only} (vorhanden: {', '.join(CHECKS[check])})")
     passed = 0
@@ -155,11 +188,14 @@ def main() -> int:
     parser.add_argument("--only", action="append", default=None,
                         help="nur Szenen, deren Name diesen Text enthaelt (Teilwort, mehrfach erlaubt)")
     parser.add_argument("--write", action="store_true", help="enter the result in docs/skilltree/tests.json")
+    parser.add_argument("--parallel", action="store_true", help="two scenes at a time, each in its own lab (about 12 GB)")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
     if args.write and args.check in ("all", "changed"):
         parser.error("--write only with a single test")
+    if args.parallel and args.check in ("all", "changed"):
+        parser.error("--parallel only with a single test")
     if args.write and args.only:
         parser.error("--write needs all scenes; --only is for quick checks")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # damit Lab aufraeumt
@@ -175,12 +211,13 @@ def main() -> int:
             red = [check for check in checks if not still_green(check, args.runs)]
             print(f"RED: {', '.join(red)}" if red else f"All green: {', '.join(checks)}")
             return 1 if red else 0
-        scenes = [name for name in CHECKS[args.check]
-                  if not args.only or any(word.lower() in name.lower() for word in args.only)]
+        scenes = chosen(args.check, args.only)
         if not scenes:
             print(f"keine Szene passt zu {args.only} (vorhanden: {', '.join(CHECKS[args.check])})", file=sys.stderr)
             return 2
-        passed, total = play(args.check, args.runs, args.only), args.runs * len(scenes)
+        total = args.runs * len(scenes)
+        passed = (side_by_side(args.check, args.runs, scenes) if args.parallel
+                  else play(args.check, args.runs, args.only))
     except LabError as error:
         print(f"Lab aborted: {error}", file=sys.stderr)
         return 2

@@ -21,7 +21,8 @@ from pathlib import Path
 
 BODY = Path(__file__).resolve().parent.parent
 # A second run on the same machine (lab and full run side by side) moves to other ports: BLOCKMATE_LAB_PORT=25581.
-PORT = int(os.environ.get("BLOCKMATE_LAB_PORT", "25571"))
+DEFAULT_PORT = 25571
+PORT = int(os.environ.get("BLOCKMATE_LAB_PORT", DEFAULT_PORT))
 RCON_PORT, API_PORT = PORT + 1, PORT + 2
 PROPERTIES = """server-ip=127.0.0.1
 server-port={port}
@@ -142,6 +143,8 @@ class Lab:
     def __enter__(self) -> Lab:
         self.started: list[subprocess.Popen] = []
         commands = json.loads((BODY / "build/lab.json").read_text())
+        for run in commands.values():  # another port means another lab beside this one: never share its world
+            run["dir"] += "" if PORT == DEFAULT_PORT else f"-{PORT}"
         self.server, self.client = Path(commands["server"]["dir"]), Path(commands["client"]["dir"])
         self.server_log, self.client_log = self.server / "lab.log", self.client / "lab.log"
         wait_free((PORT, RCON_PORT, API_PORT), 30)

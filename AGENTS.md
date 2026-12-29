@@ -20,6 +20,7 @@ This also sets the author and the Git hooks (`.githooks`, [scripts/hooks.py](scr
 | `scripts/check.sh --all` | all fast Python and Java unit tests | 1 minute |
 | `scripts/check.sh --java` | also build the mod and run logic tests (T1) | 1 minute, 10 the first time |
 | `scripts/check.sh --lab U1.2` | also one test in the real game (T2) | 5 minutes |
+| `python3 body/lab/lab.py U1.2 --parallel` | two scenes at a time, each in its own lab; one after the other when the machine is busy | about half |
 | `scripts/check.sh --lab changed` | only the lab tests concerned by the change, 3 runs each | minutes |
 | `scripts/check.sh --lab all` | explicitly all lab tests that were already green (not on every push) | about 3 hours |
 | `python3 body/lab/run.py --minutes 5` | short trial run in a fresh world, does not count | 8 minutes |

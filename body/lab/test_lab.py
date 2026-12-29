@@ -22,6 +22,12 @@ class Green(unittest.TestCase):
         with mock.patch.object(lab, "play", side_effect=passed) as play, mock.patch("builtins.print"):
             return lab.still_green("U12.4", 3), [call.args for call in play.call_args_list]
 
+    def test_exact_scene_name_beats_part_of_a_name(self):
+        with mock.patch.dict(lab.CHECKS, {"X": {"Eimer": None, "Eimer leer": None}}):
+            self.assertEqual(lab.chosen("X", ["Eimer"]), ["Eimer"])
+            self.assertEqual(lab.chosen("X", ["eimer"]), ["Eimer", "Eimer leer"])
+            self.assertEqual(lab.chosen("X", None), ["Eimer", "Eimer leer"])
+
     def test_green_is_played_once(self):
         self.assertEqual(self.again(6), (True, [("U12.4", 3)]))
 
