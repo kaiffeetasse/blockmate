@@ -32,6 +32,8 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
   at it from less than 4.
 - **Anger:** while its target is a living player the anger time does not count down. The client only sees that it
   is angry, not at whom. `AngryAt` plus `AngerTime` as NBT on summon make it angry.
+- **Drop:** 0 or 1 ender pearl, 50 % each without looting (loot table `entities/enderman.json`); looting adds up to
+  1 per level.
 
 ## Mining
 
