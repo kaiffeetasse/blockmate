@@ -11,6 +11,7 @@ import adris.altoclef.util.Dimension;
 import adris.altoclef.util.ItemTarget;
 import adris.altoclef.util.helpers.WorldHelper;
 import adris.altoclef.util.time.TimerGame;
+import gg.kai.body.decide.PearlWait;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.EndermanEntity;
@@ -20,11 +21,15 @@ import net.minecraft.util.math.BlockPos;
 import java.util.Optional;
 import java.util.function.Predicate;
 
+/** Labortest E7.1. */
 public class KillEndermanTask extends ResourceTask {
 
     private final int _count;
 
     private final TimerGame _lookDelay = new TimerGame(0.2);
+    // Seit wann kein Enderman da ist.
+    private final TimerGame _noEnderman = new TimerGame(PearlWait.SECONDS);
+    private boolean _waiting;
 
     public KillEndermanTask(int count) {
         super(new ItemTarget(Items.ENDER_PEARL, count));
@@ -39,13 +44,16 @@ public class KillEndermanTask extends ResourceTask {
 
     @Override
     protected void onResourceStart(AltoClef mod) {
+        _waiting = false;
 
     }
 
     @Override
     protected Task onResourceTick(AltoClef mod) {
         // Dimension
-        if (!mod.getEntityTracker().entityFound(EndermanEntity.class)) {
+        boolean found = mod.getEntityTracker().entityFound(EndermanEntity.class);
+        if (found) _waiting = false;
+        if (!found) {
             if (WorldHelper.getCurrentDimension() != Dimension.NETHER) {
                 return getToCorrectDimensionTask(mod);
             }
@@ -53,8 +61,16 @@ public class KillEndermanTask extends ResourceTask {
             Optional<BlockPos> nearest = mod.getBlockScanner().getNearestBlock(Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_HYPHAE, Blocks.WARPED_NYLIUM);
             if (nearest.isPresent()) {
                 if (WorldHelper.inRangeXZ(nearest.get(), mod.getPlayer().getBlockPos(), 40)) {
-                    setDebugState("Waiting for endermen to spawn...");
-                    return null;
+                    if (!_waiting) {
+                        _waiting = true;
+                        _noEnderman.reset();
+                    }
+                    if (!PearlWait.lookAround(_noEnderman.getDuration())) {
+                        setDebugState("Waiting for endermen to spawn...");
+                        return null;
+                    }
+                    setDebugState("Looking around for endermen");
+                    return new TimeoutWanderTask();
                 }
 
                 setDebugState("Getting to warped forest biome");

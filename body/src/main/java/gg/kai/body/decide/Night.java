@@ -42,4 +42,15 @@ public final class Night {
         if (blocks) return Choice.WALL_IN;
         return Choice.KEEP_WORKING;
     }
+
+    /**
+     * E7.1: Endermen gibt es in der Oberwelt nur nachts; wer sie gerade jagt, mauert sich nicht ein.
+     *
+     * @param nightHunt er jagt Endermen und einer ist da
+     */
+    public static Choice choose(long timeOfDay, boolean storm, boolean underground, boolean bed, boolean blocks,
+                                boolean nightHunt) {
+        if (nightHunt) return Choice.KEEP_WORKING;
+        return choose(timeOfDay, storm, underground, bed, blocks);
+    }
 }

@@ -234,12 +234,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   pearl, then stood at (−4.5, 56, −243.5) from 16:28 with "Waiting for endermen to spawn..." — `getEnderPearlTask`
   returns null when no enderman is reachable — while `[stuck]` fired every 60 s until the standstill. Inside the
   warped forest it should keep walking after a short wait. Open.
-- **E7.1 pearl hunt, 14 of 16, not merged** (2026-12-29): lab scenes "Ruhige Endermen" (8 of 8) and "Keiner da" (6 of 8,
-  one death at the roof gap below, the round after it did nothing). What it showed: with no enderman near warped blocks
-  `KillEndermanTask` stands still for good (0 blocks in 40 s); walking around after 10 s fixes that. Ordered at night
-  he walls himself in instead of hunting; `NightChain` has to stay out while an enderman is there. In the open he died
-  in 1 of 8 rounds, so the hunt needs the roof too, and that needs the gap below closed first. The code is in a local
-  stash of the clone it was written in ("E7.1 pearl hunt"). Open.
+- **E7.1 pearl hunt: one slow round** (2026-12-29, lab 16 of 16): with no enderman near warped blocks he now walks around
+  after 10 s instead of standing still for good, does not wall himself in at night while one is there, and fights under the
+  roof. One Nether round took 236 of 240 s: about 40 s on an enderman that had teleported onto the ceiling of the test
+  room, and about 42 s to pick up the pearl at the end. Why the pickup was slow is not known. Open.
 - **An angry enderman that already stands next to him** (found and fixed 2026-12-29, U13.3, lab 24 of 24): the roof was
   built around its head and locked it in with him. Now he knocks it out first and keeps its side open until it is outside.
   Still open: if a roof fails for another reason he has none for 30 s (`RoofTask.pausedUntil`); several angry endermen at

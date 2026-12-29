@@ -3,6 +3,7 @@ package adris.altoclef.chains;
 import adris.altoclef.AltoClef;
 import adris.altoclef.tasks.misc.SleepThroughNightTask;
 import adris.altoclef.tasks.movement.IdleTask;
+import adris.altoclef.tasks.resources.KillEndermanTask;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.tasksystem.TaskRunner;
 import adris.altoclef.util.helpers.StorageHelper;
@@ -11,6 +12,7 @@ import gg.kai.body.decide.Night;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.EndermanEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.math.BlockPos;
@@ -22,7 +24,7 @@ import net.minecraft.world.World;
  * schlaeft er in einem Bett, sonst mauert er sich mit Bloecken ein; unter der Erde arbeitet er weiter.
  * Ohne laufenden Auftrag (Leerlauf) oder wenn ein Gegner nah ist, bleibt er raus: dann ist die
  * Verteidigung (MobDefenseChain) dran, sonst stoert es jede Labor-Szene bei Nacht.
- * Der Labortest ist U9.2.
+ * Der Labortest ist U9.2; nachts auf Endermenjagd bleibt er draussen (E7.1).
  */
 public class NightChain extends SingleTaskChain {
     private static final float PRIORITY = 52;
@@ -83,7 +85,12 @@ public class NightChain extends SingleTaskChain {
         boolean overworld = world.getRegistryKey() == World.OVERWORLD;
         boolean bed = Night.bedWorks(overworld, hasBed(mod));
         boolean blocks = StorageHelper.getNumberOfThrowawayBlocks(mod) >= NightShelterTask.WALL_BLOCKS;
-        Night.Choice choice = Night.choose(world.getTimeOfDay(), world.isThundering(), underground, bed, blocks);
+        // userTask extra: vor dem ersten Tick des Auftrags ist getTasks() noch leer.
+        boolean nightHunt = (userTask instanceof KillEndermanTask
+                || user.getTasks().stream().anyMatch(task -> task instanceof KillEndermanTask))
+                && mod.getEntityTracker().entityFound(EndermanEntity.class);
+        Night.Choice choice = Night.choose(world.getTimeOfDay(), world.isThundering(), underground, bed, blocks,
+                nightHunt);
         return switch (choice) {
             case SLEEP -> {
                 setTask(new SleepThroughNightTask());

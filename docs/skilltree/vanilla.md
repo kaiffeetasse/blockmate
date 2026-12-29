@@ -74,9 +74,9 @@ Points: **5.7 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **5.9 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **6.0 of 10**, reached in 1 of the last 5 runs (5 played)
 
-- ⬜ `E7.1` T2 get pearls from endermen
+- ✅ `E7.1` T2 get pearls from endermen (16 of 16, 2026-12-29)
 - ✅ `E7.2` T2 trade pearls with piglins for gold (16 of 16, 2026-12-29)
 - ✅ `E7.3` T2 craft blaze powder and eyes of ender (16 of 16, 2026-12-29)
 

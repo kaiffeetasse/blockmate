@@ -195,3 +195,119 @@ def next_to_him(lab) -> dict:
 ROOF = {"Wuetender Enderman": lambda lab: angry_one(lab, False),
         "Dach steht schon": lambda lab: angry_one(lab, True),
         "Enderman steht neben ihm": next_to_him}
+
+
+# E7.1: Perlen von Endermen holen. Ein Enderman laesst ohne Pluenderung 0 oder 1 Perle fallen (je 50 %), darum
+# stehen immer vier ruhige da (getoetete werden ersetzt). Gemessen sind etwa 13 s je Kill, in 240 s also 18 Kills:
+# weniger als die 2 Perlen hat man dann in 19/262144 = 0,007 % der Durchgaenge.
+HUNT_TIMEOUT = 240
+HUNT_DAMAGE = 200       # Zehntel: ein Lebensbalken. Unterm Dach gemessen 0, offen einmal 35 und tot.
+HUNT_SPOTS = ((8, 0), (-14, 6), (4, -18), (20, 14), (-18, -14), (16, -8))
+KEEP = 4
+
+
+def top_up(lab, at: str, spots, y: int) -> None:
+    """Haelt KEEP Endermen am Leben; neue erscheinen an den vom Bot entferntesten Plaetzen."""
+    missing = KEEP - count(lab, "@e[type=minecraft:enderman]")
+    if missing <= 0:
+        return
+    pos = state(lab).get("pos") or [0, y, 0]
+    far = sorted(spots, key=lambda s: -math.dist((s[0], s[1]), (pos[0], pos[2])))
+    lab.rc(*(f"{at}summon minecraft:enderman {x + 0.5} {y} {z + 0.5} {{PersistenceRequired:1b}}"
+             for x, z in far[:missing]))
+
+
+def pearls(lab) -> int:
+    match = re.search(r"Found (\d+)", lab.rc(f"clear {BOT} minecraft:ender_pearl 0")[0])
+    return int(match[1]) if match else 0
+
+
+def arm(lab) -> None:
+    lab.rc(f"clear {BOT}", f"effect clear {BOT}", f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"effect give {BOT} minecraft:saturation 1 20 true", f"give {BOT} minecraft:iron_sword",
+           f"give {BOT} minecraft:cooked_beef 16", f"give {BOT} minecraft:cobblestone 32")
+
+
+def hunt(lab, wanted: int, at: str, spots, y: int, deaths: int, damage: int, kills: int) -> dict:
+    """Wartet, bis der Auftrag entschieden ist, und misst auf dem Server."""
+    start, status, got = time.time(), "laeuft", 0
+    while time.time() - start < HUNT_TIMEOUT and lab.deaths(BOT) == deaths and status == "laeuft":
+        top_up(lab, at, spots, y)
+        time.sleep(0.5)
+        status = state(lab)["auftrag"]["status"]
+    seconds = round(time.time() - start, 1)
+    got = pearls(lab)
+    killed = stat(lab, "labEnderman", "minecraft.killed:minecraft.enderman") - kills
+    damage = hurt(lab) - damage
+    died = lab.deaths(BOT) > deaths
+    ok = got >= wanted and killed >= wanted and not died and damage <= HUNT_DAMAGE and status == "fertig"
+    return {"ok": ok, "pearls": got, "killed": killed, "damage": damage / 10, "died": died, "status": status,
+            "seconds": seconds}
+
+
+def measures(lab) -> tuple:
+    return lab.deaths(BOT), hurt(lab), stat(lab, "labEnderman", "minecraft.killed:minecraft.enderman")
+
+
+def calm_hunt(lab) -> dict:
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set 18000", "weather clear",
+           "gamerule doDaylightCycle false", "gamerule mobGriefing false",
+           f"fill -30 {GROUND - 1} -30 30 {GROUND - 1} 30 minecraft:grass_block",
+           f"fill -30 {GROUND} -30 30 {GROUND + 7} 30 minecraft:air",
+           f"tp {BOT} 0.5 {GROUND} 0.5 -90 0")
+    arm(lab)
+    time.sleep(1)
+    before = measures(lab)
+    lab.rc("difficulty normal")
+    top_up(lab, "", HUNT_SPOTS, GROUND)
+    order(lab, "get ender_pearl 2")
+    result = hunt(lab, 2, "", HUNT_SPOTS, GROUND, *before)
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "gamerule mobGriefing true")
+    return result
+
+
+# Run 27: im Warped Forest ist gerade kein Enderman da. Er darf nicht stehen bleiben, und wenn dann welche
+# erscheinen, holt er die Perle. Plattform im Nether mit Warped Nylium, eingefasst.
+NETHER = "execute in minecraft:the_nether run "
+FLOOR = 100
+WAIT_SECONDS = 40
+MOVED = 12              # so weit muss er sich beim Suchen vom Warteplatz entfernt haben
+NETHER_SPOTS = ((24, 24), (-24, 24), (24, -24), (-24, -24))
+
+
+def empty_forest(lab) -> dict:
+    stop(lab)
+    lab.rc("difficulty peaceful", "gamerule mobGriefing false", f"{NETHER}forceload add -32 -32 31 31")
+    lab.wait(lambda: "passed" in lab.rc("execute in minecraft:the_nether if loaded -32 100 -32 "
+                                        "if loaded 31 100 31")[0], 60, "Nether laedt nicht")
+    lab.rc(f"{NETHER}fill -32 {FLOOR} -32 31 {FLOOR + 4} 31 minecraft:bedrock hollow",
+           # Mit Decke: in manchen Welten liegt darueber Lava und lief auf seinen Platz (0 von 8).
+           f"{NETHER}fill -32 {FLOOR + 5} -32 31 {FLOOR + 8} 31 minecraft:bedrock",
+           f"{NETHER}fill -31 {FLOOR + 1} -31 30 {FLOOR + 7} 30 minecraft:air",
+           f"{NETHER}fill -31 {FLOOR} -31 30 {FLOOR} 30 minecraft:netherrack",
+           f"{NETHER}fill -4 {FLOOR} -4 4 {FLOOR} 4 minecraft:warped_nylium",
+           f"{NETHER}tp {BOT} 0.5 {FLOOR + 1} 0.5 -90 0")
+    time.sleep(3)
+    lab.rc("kill @e[type=!player]")
+    arm(lab)
+    time.sleep(1)
+    before = measures(lab)
+    lab.rc("difficulty normal")
+    order(lab, "get ender_pearl 1")
+    start, moved = time.time(), 0.0
+    while time.time() - start < WAIT_SECONDS:
+        time.sleep(0.5)
+        pos = state(lab).get("pos")
+        if pos:
+            moved = max(moved, math.dist((pos[0], pos[2]), (0.5, 0.5)))
+    result = hunt(lab, 1, NETHER, NETHER_SPOTS, FLOOR + 1, *before)
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "gamerule mobGriefing true",
+           f"tp {BOT} 0.5 {GROUND} 0.5", f"{NETHER}forceload remove all")
+    result["ok"] = result["ok"] and moved >= MOVED
+    return {**result, "moved_while_none": round(moved, 1)}
+
+
+PEARLS = {"Ruhige Endermen": calm_hunt, "Keiner da": empty_forest}

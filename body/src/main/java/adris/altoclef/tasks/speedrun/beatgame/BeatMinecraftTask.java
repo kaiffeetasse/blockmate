@@ -1898,20 +1898,8 @@ public class BeatMinecraftTask extends Task {
             return new TradeWithPiglinsTask(32, Items.ENDER_PEARL, count);
         }
 
-        boolean endermanFound = mod.getEntityTracker().entityFound(EndermanEntity.class);
-        boolean pearlDropped = mod.getEntityTracker().itemDropped(Items.ENDER_PEARL);
-
-        // Check if we have found an Enderman or Ender Pearl and have enough Twisting Vines.
-        if (endermanFound || pearlDropped) {
-            Optional<Entity> toKill = mod.getEntityTracker().getClosestEntity(EndermanEntity.class);
-            if (toKill.isPresent() && mod.getEntityTracker().isEntityReachable(toKill.get())) {
-                return new KillEndermanTask(count);
-            }
-        }
-
-        // Search for Ender Pearls within the warped forest biome.
-        setDebugState("Waiting for endermen to spawn... ");
-        return null;
+        // E7.1: KillEndermanTask wartet nur kurz und sucht dann; hier stehen blieb er bis zum Abbruch (Run 27).
+        return new KillEndermanTask(count);
     }
 
     /**

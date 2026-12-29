@@ -3,7 +3,6 @@ package gg.kai.body;
 import adris.altoclef.AltoClef;
 import adris.altoclef.control.KillAura;
 import adris.altoclef.tasks.movement.GetToBlockTask;
-import adris.altoclef.tasks.resources.KillEndermanTask;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.helpers.StorageHelper;
@@ -54,11 +53,11 @@ public class RoofTask extends Task {
         if (distance > Roof.NEAR) return null;
         boolean otherCloser = mod.getWorld().getPlayers().stream().anyMatch(other -> other != mod.getPlayer()
                 && !other.isSpectator() && other.squaredDistanceTo(enderman) < distance * distance);
-        boolean hunting = mod.getUserTaskChain().getTasks().stream().anyMatch(task -> task instanceof KillEndermanTask);
         BlockPos feet = mod.getPlayer().getBlockPos();
         BlockPos existing = existingRoof(mod, feet);
         List<BlockPos> plan = plan(mod, feet, enderman);
-        return switch (Roof.choose(distance, otherCloser, hunting, existing != null,
+        // E7.1: auch auf Perlenjagd (pearlHunt false): offen starb er, unterm Dach trifft ihn keiner.
+        return switch (Roof.choose(distance, otherCloser, false, existing != null,
                 plan == null ? -1 : plan.size(), StorageHelper.getNumberOfThrowawayBlocks(mod))) {
             case NONE -> null;
             case USE -> new RoofTask(existing != null ? existing : feet);

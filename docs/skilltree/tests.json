@@ -826,5 +826,11 @@
     "of": 16,
     "date": "2026-12-29",
     "note": "body/lab, scenarios: Goldhelm an, Eisenstiefel im Gepaeck"
+  },
+  "E7.1": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: Ruhige Endermen, Keiner da"
   }
 }
