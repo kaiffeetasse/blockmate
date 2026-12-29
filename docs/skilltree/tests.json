@@ -772,5 +772,11 @@
     "of": 8,
     "date": "2026-12-29",
     "note": "body/lab, scenarios: beste Ruestung an"
+  },
+  "U7.10": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: Freier Weg, Erdwand"
   }
 }

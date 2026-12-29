@@ -6,7 +6,12 @@ import adris.altoclef.eventbus.EventBus;
 import adris.altoclef.eventbus.events.TaskFinishedEvent;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.tasksystem.TaskRunner;
+import adris.altoclef.tasks.movement.CustomBaritoneGoalTask;
 import adris.altoclef.util.time.Stopwatch;
+import gg.kai.body.decide.Arrival;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.network.packet.c2s.play.ClientStatusC2SPacket;
 
 // A task chain that runs a user defined task at the same priority.
 // This basically replaces our old Task Runner.
@@ -17,6 +22,8 @@ public class UserTaskChain extends SingleTaskChain {
 
     private boolean runningIdleTask;
     private boolean nextTaskIdleFlag;
+    private Arrival arrival = new Arrival(); // U7.10
+    private ClientPlayNetworkHandler arrivalConnection;
 
     public UserTaskChain(TaskRunner runner) {
         super(runner);
@@ -50,7 +57,28 @@ public class UserTaskChain extends SingleTaskChain {
         // Pause if we're not loaded into a world.
         if (!AltoClef.inGame()) return;
 
+        // Waiting for the server: no tick either, a long hang would make the task wander off the goal.
+        if (mainTask instanceof CustomBaritoneGoalTask && !mainTask.stopped() && awaitingServer()) return;
+
         super.onTick();
+    }
+
+    /** U7.10: at the goal as far as the client knows, but the server has not answered yet. */
+    private boolean awaitingServer() {
+        ClientPlayNetworkHandler connection = MinecraftClient.getInstance().getNetworkHandler();
+        if (connection != arrivalConnection) { // replies of the old connection never come
+            arrivalConnection = connection;
+            arrival = new Arrival();
+        }
+        boolean there = mainTask.isFinished();
+        if (arrival.update(there)) {
+            connection.sendPacket(new ClientStatusC2SPacket(ClientStatusC2SPacket.Mode.REQUEST_STATS));
+        }
+        return there && !arrival.confirmed();
+    }
+
+    public void onStatistics() {
+        arrival.answer();
     }
 
     public void cancel(AltoClef mod) {
@@ -86,6 +114,7 @@ public class UserTaskChain extends SingleTaskChain {
         }
         mod.getTaskRunner().enable();
         taskStopwatch.begin();
+        arrival.update(false); // a reply for the previous task must not confirm this one
         setTask(task);
 
         if (mod.getModSettings().failedToLoad()) {

@@ -47,6 +47,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | A list of blocks to break must check the block each time, not only "not air": he cut down the sapling he had just planted on the stump | `B25.4` |
 | Breaking out sideways without looking down killed him: run 11, fortress bridge, 23 blocks down. Only break out where there is ground at most 2 blocks lower | `U7.3` |
 | "Progress" by inventory must count items per kind. Moving them between slots looked like progress, and run 11 stood still for 12 minutes | `U7.2` |
+| While the server hangs, the client walks on through blocks only it has broken and sees itself at the goal. A `goto` was "done" and the bot stood in the pool. Ask the server after arriving, its answer comes after any correction | `U7.10` |
 | A defence task that stays set after defence stepped back still blocks eating: run 11, 1.6 health and four kinds of food for three minutes | `U8.4` |
 | Without a running order the TaskRunner asks no chain, not even eating. A lab scene without an order is red for the wrong reason. Also check that a scene really starts what it tests: a zombie behind glass never started the defence | `U8.4` |
 | A search that starts at a block must also check that block. `Forester.next` left out the log it was aiming at, jumped upwards and then moved to the next tree | `B4.5` |
