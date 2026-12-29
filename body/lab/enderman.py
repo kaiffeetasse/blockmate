@@ -111,6 +111,9 @@ ROOF_DAMAGE = 70       # damage_taken zaehlt in Zehnteln
 ROOF_GOAL = 24
 ROOF_TIMEOUT = 60
 STANDING = (-4, 4)     # x, z des vorhandenen Dachs
+# Steht er schon neben ihm (x, z; der Bot steht bei 0.5, 0.5), schlaegt er zu, bevor ein Dach da ist: zwei Treffer.
+NEAR_DAMAGE = 140
+NEAR_STARTS = ((0.5, 0.5), (0.9, 0.9), (0.5, 1.5), (-0.6, -0.6), (1.7, 1.7))
 
 
 def stat(lab, name: str, criterion: str) -> int:
@@ -119,12 +122,20 @@ def stat(lab, name: str, criterion: str) -> int:
     return int(match[1]) if match else 0
 
 
+def life(lab) -> float | None:
+    """Leben des Endermans, None: keiner da. Eine Abfrage: zwischen zweien kann er sterben."""
+    answer = lab.rc("data get entity @e[type=minecraft:enderman,limit=1] Health")[0]
+    if "No entity was found" in answer:
+        return None
+    return float(re.search(r"(-?[\d.]+)f", answer)[1])
+
+
 def under_roof(lab) -> bool:
     return any("passed" in lab.rc(f"execute at {BOT} if block ~ ~2 ~ minecraft:{block}")[0]
                for block in ("cobblestone", "stone"))
 
 
-def angry_one(lab, roof: bool) -> dict:
+def angry_one(lab, roof: bool, at: tuple[float, float] = (10.5, 0.5), near: bool = False) -> dict:
     stop(lab)
     lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set 18000", "weather clear",
            "gamerule doDaylightCycle false", "gamerule mobGriefing false",
@@ -143,16 +154,17 @@ def angry_one(lab, roof: bool) -> dict:
     uuid = re.search(r"\[I;[^\]]*\]", lab.rc(f"data get entity {BOT} UUID")[0])[0].replace(" ", "")
     deaths, damage = lab.deaths(BOT), hurt(lab)
     kills = stat(lab, "labEnderman", "minecraft.killed:minecraft.enderman")
-    lab.rc("difficulty normal", f"summon minecraft:enderman 10.5 {GROUND} 0.5 "
+    lab.rc("difficulty normal", f"summon minecraft:enderman {at[0]} {GROUND} {at[1]} "
                                 f"{{PersistenceRequired:1b,AngerTime:6000,AngryAt:{uuid}}}")
     order(lab, f"goto {ROOF_GOAL} {GROUND} 0")
     start, health, under, came, arrived = time.time(), 40.0, False, False, False
     hits_under = hits_open = 0
     while time.time() - start < ROOF_TIMEOUT and not arrived and lab.deaths(BOT) == deaths:
         was, under = under, under_roof(lab)
-        alive = count(lab, "@e[type=minecraft:enderman]") > 0
+        left = life(lab)
+        alive = left is not None
         came = came or count(lab, "@e[type=minecraft:enderman,distance=..4]", f"at {BOT} ") > 0
-        now = lab.number("@e[type=minecraft:enderman,limit=1]", "Health") if alive else 0.0
+        now = left or 0.0
         if now < health:  # ein Treffer (oder der Tod) seit der letzten Messung
             if under or was:
                 hits_under += 1
@@ -168,11 +180,18 @@ def angry_one(lab, roof: bool) -> dict:
     died = lab.deaths(BOT) > deaths
     stop(lab)
     lab.rc("difficulty peaceful", "kill @e[type=!player]", "gamerule mobGriefing true")
-    ok = (came and killed == 1 and hits_under > 0 and hits_open == 0 and damage <= ROOF_DAMAGE
-          and not died and arrived)
+    ok = (came and killed == 1 and hits_under > 0 and (near or hits_open == 0)
+          and damage <= (NEAR_DAMAGE if near else ROOF_DAMAGE) and not died and arrived)
     return {"ok": ok, "came": came, "killed": killed, "hits_under_roof": hits_under, "hits_open": hits_open,
             "damage": damage / 10, "died": died, "arrived": arrived, "seconds": seconds}
 
 
+def next_to_him(lab) -> dict:
+    rounds = {str(at): angry_one(lab, False, at, near=True) for at in NEAR_STARTS}
+    return {"ok": all(one["ok"] for one in rounds.values()),
+            **{at: one if not one["ok"] else [one["damage"], one["seconds"]] for at, one in rounds.items()}}
+
+
 ROOF = {"Wuetender Enderman": lambda lab: angry_one(lab, False),
-        "Dach steht schon": lambda lab: angry_one(lab, True)}
+        "Dach steht schon": lambda lab: angry_one(lab, True),
+        "Enderman steht neben ihm": next_to_him}

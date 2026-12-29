@@ -1,6 +1,6 @@
 package gg.kai.body.decide;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals; import static org.junit.jupiter.api.Assertions.assertFalse; import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -35,5 +35,20 @@ class RoofTest {
         assertEquals(Roof.Action.NONE, choose(8, false, true, true, 0, 64), "Perlenjagd: gewollt wuetend");
         assertEquals(Roof.Action.NONE, choose(8, false, false, false, Roof.BLOCKS, Roof.BLOCKS - 1), "zu wenig");
         assertEquals(Roof.Action.NONE, choose(8, false, false, false, -1, 64), "kein Platz");
+    }
+
+    @Test
+    void endermanInsideIsNotWalledIn() {   // steht er schon unter dem geplanten Dach, bleibt sein Weg hinaus offen
+        assertTrue(Roof.inside(1.0, 0.0));
+        assertTrue(Roof.inside(0.0, 0.0));
+        assertFalse(Roof.inside(2.0, 0.0));
+        assertFalse(Roof.mayPlace(1, 0, 1.0, 0.0));   // in ihm
+        assertFalse(Roof.mayPlace(1, 1, 1.0, 0.0));   // auf seiner Seite
+        assertTrue(Roof.mayPlace(-1, 0, 1.0, 0.0));   // gegenueber
+        assertTrue(Roof.mayPlace(0, 0, 1.0, 0.0));    // die Mitte
+        assertTrue(Roof.mayPlace(1, 0, 2.5, 0.0));    // er ist draussen
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) assertFalse(Roof.mayPlace(x, z, 0.0, 0.0));   // er steht im Bot
+        }
     }
 }

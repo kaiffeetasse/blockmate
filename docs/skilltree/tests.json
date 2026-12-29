@@ -804,10 +804,10 @@
     "note": "GazeTest"
   },
   "U13.3": {
-    "passed": 16,
-    "of": 16,
+    "passed": 24,
+    "of": 24,
     "date": "2026-12-29",
-    "note": "body/lab, scenarios: Wuetender Enderman, Dach steht schon"
+    "note": "body/lab, scenarios: Wuetender Enderman, Dach steht schon, Enderman steht neben ihm"
   },
   "E7.3": {
     "passed": 16,

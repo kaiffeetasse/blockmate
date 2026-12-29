@@ -122,4 +122,4 @@ Why: Run 2: 23 hits from endermen in the End
 
 - ✅ `U13.1` T1 never look at an enderman's head (1 of 1, 2026-12-29)
 - ✅ `U13.2` T2 work between endermen for 5 minutes without attack (8 of 8, 2026-12-29)
-- ✅ `U13.3` T2 defeat an angry enderman under a 2 block high roof (16 of 16, 2026-12-29)
+- ✅ `U13.3` T2 defeat an angry enderman under a 2 block high roof (24 of 24, 2026-12-29)

@@ -240,13 +240,10 @@ the real chat, preview and yes flow 8 of 8 times (144 of 144 blocks each).
   he walls himself in instead of hunting; `NightChain` has to stay out while an enderman is there. In the open he died
   in 1 of 8 rounds, so the hunt needs the roof too, and that needs the gap below closed first. The code is in a local
   stash of the clone it was written in ("E7.1 pearl hunt"). Open.
-- **An angry enderman that already stands next to him** (found 2026-12-29 while testing E7.1, after U13.3 was green):
-  with the enderman within about 1.8 blocks the roof often stays unfinished; 2 of 6 start positions around him went
-  wrong (dead after 6 s, 28 damage). Two causes seen in the trace: (1) the roof block above the enderman cannot be
-  placed because its body is in the way, and he keeps trying instead of hitting; (2) after a hit he wants to eat, the
-  defence gives up control and his order walks him out from under the roof. Three attempts, reverted: rebuilding where
-  he stands; skipping the blocked block and hitting with the sword; in addition no eating while `RoofTask` runs. The
-  last two together were best: 6 of 7 rounds good, one still took 35 damage. When testing: `RoofTask.pausedUntil` (30 s) reaches into the next round. Open.
+- **An angry enderman that already stands next to him** (found and fixed 2026-12-29, U13.3, lab 24 of 24): the roof was
+  built around its head and locked it in with him. Now he knocks it out first and keeps its side open until it is outside.
+  Still open: if a roof fails for another reason he has none for 30 s (`RoofTask.pausedUntil`); several angry endermen at
+  once are untested.
 - **Stuck walking to a crafting table two blocks below** (run 26, E1–E2 by 2 min, no death, standstill after
   12 min): it wanted to cook 5 beef in a smoker and craft the smoker at the crafting table at (−108, 62, −14) but
   stood at (−106.9, 64.0, −13.2) for 9 minutes ("Doing stuff in [smoker] container: cooked_beef x 5 → Doing stuff

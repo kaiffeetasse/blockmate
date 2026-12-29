@@ -15,6 +15,21 @@ public final class Roof {
     private Roof() {
     }
 
+    /** Steht der Enderman (0,6 breit) unter dem 3x3 Dach? Abstand zur Mitte des Dachs. */
+    public static boolean inside(double x, double z) {
+        return Math.max(Math.abs(x), Math.abs(z)) < 1.5 + 0.3;
+    }
+
+    /**
+     * Darf dieser Dachblock (-1 bis 1 von der Mitte) jetzt gesetzt werden? Steht der Enderman darunter, bleibt seine
+     * Seite offen: sonst haelt das Dach seinen Kopf fest und der Rueckstoss bekommt ihn nicht mehr hinaus.
+     */
+    public static boolean mayPlace(int blockX, int blockZ, double x, double z) {
+        if (!inside(x, z)) return true;
+        boolean inMiddle = Math.max(Math.abs(x), Math.abs(z)) < 0.5 + 0.3;
+        return !inMiddle && blockX * x + blockZ * z <= 0;
+    }
+
     /**
      * @param angry       Abstand zum naechsten wuetenden Enderman, sonst {@code Double.MAX_VALUE}
      * @param otherCloser ein anderer Spieler steht naeher an ihm: wohl dessen Kampf (der Client sieht nur "wuetend")

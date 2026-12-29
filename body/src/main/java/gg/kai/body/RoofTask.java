@@ -30,11 +30,14 @@ public class RoofTask extends Task {
     /** So lange ohne Treffer: er kommt nicht heran (oder das Dach wird nicht fertig). */
     private static final long NO_HIT_MS = 20_000;
     private static final long PAUSE_MS = 30_000;
+    /** Solange nach einem Treffer ist der Enderman unverwundbar, ein Schlag stiesse ihn nicht zurueck. */
+    private static final long PUSH_MS = 500;
     private static long pausedUntil;
 
     private final BlockPos spot;
     private long seen;
     private long progress;
+    private long pushed;
     private boolean finished;
 
     private RoofTask(BlockPos spot) {
@@ -158,9 +161,17 @@ public class RoofTask extends Task {
             finished = true;
             return null;
         }
+        // Steht er schon mit darunter: erst hinausstossen (das geht auch ohne aufgeladenen Schlag), dann schliessen.
+        double x = enderman.getX() - spot.getX() - 0.5;
+        double z = enderman.getZ() - spot.getZ() - 0.5;
+        if (!plan.isEmpty() && Roof.inside(x, z) && now - pushed >= PUSH_MS && hit(mod, enderman)) {
+            pushed = now;
+            return null;
+        }
         for (BlockPos pos : plan) {
             // Je Tick ein Block, der an etwas Festem haengen kann.
-            if (Arrays.stream(Direction.values()).anyMatch(d -> solid(mod, pos.offset(d)))) {
+            if (Roof.mayPlace(pos.getX() - spot.getX(), pos.getZ() - spot.getZ(), x, z)
+                    && Arrays.stream(Direction.values()).anyMatch(d -> solid(mod, pos.offset(d)))) {
                 setDebugState("Dach " + pos.toShortString());
                 Placement.placeAt(mod, pos);
                 return null;
@@ -168,14 +179,22 @@ public class RoofTask extends Task {
         }
         setDebugState("Unter dem Dach, Enderman " + Math.round(enderman.distanceTo(mod.getPlayer())));
         KillAura.equipWeapon(mod);
-        // Immer auf die Beine: schaut er zum Kopf, bleibt der Enderman stehen (er wird angestarrt) oder teleportiert.
-        LookHelper.lookAt(mod, new Vec3d(enderman.getX(), enderman.getY() + 0.8, enderman.getZ()));
-        if (mod.getPlayer().getAttackCooldownProgress(0) >= 1
-                && enderman.getBoundingBox().squaredMagnitude(mod.getPlayer().getEyePos()) <= REACH * REACH) {
-            mod.getControllerExtras().attack(enderman);
-            progress = now;
-        }
+        if (mod.getPlayer().getAttackCooldownProgress(0) >= 1) hit(mod, enderman);
+        else lookAtLegs(mod, enderman);
         return null;
+    }
+
+    private boolean hit(AltoClef mod, EndermanEntity enderman) {
+        lookAtLegs(mod, enderman);
+        if (enderman.getBoundingBox().squaredMagnitude(mod.getPlayer().getEyePos()) > REACH * REACH) return false;
+        mod.getControllerExtras().attack(enderman);
+        progress = System.currentTimeMillis();
+        return true;
+    }
+
+    /** Immer auf die Beine: schaut er zum Kopf, bleibt der Enderman stehen (er wird angestarrt) oder teleportiert. */
+    private static void lookAtLegs(AltoClef mod, EndermanEntity enderman) {
+        LookHelper.lookAt(mod, new Vec3d(enderman.getX(), enderman.getY() + 0.8, enderman.getZ()));
     }
 
     @Override

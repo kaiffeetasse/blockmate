@@ -291,7 +291,9 @@ public class MobDefenseChain extends SingleTaskChain {
                 mod.getPlayer().getHealth(), getBestSword(mod) != null, quietSeconds());
         // U2.2: Waehrend des Rueckzugs laeuft er nicht weg, um zu essen; eingemauert isst er in Ruhe.
         boolean retreating = retreatTask != null && !retreatTask.isFinished();
-        if ((mod.getFoodChain().needsToEat() && whileEating == Threat.Action.EAT && !retreating)
+        // U13.3: ebenso unterm Dach, sonst fuehrt ihn der Auftrag waehrend des Essens darunter heraus.
+        boolean roofing = roofTask != null && !roofTask.isFinished();
+        if ((mod.getFoodChain().needsToEat() && whileEating == Threat.Action.EAT && !retreating && !roofing)
                 || mod.getMLGBucketChain().isFalling(mod)
                 || !mod.getMLGBucketChain().doneMLG() || mod.getMLGBucketChain().isChorusFruiting()) {
             killAura.stopShielding(mod);
