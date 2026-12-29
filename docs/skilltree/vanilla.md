@@ -84,9 +84,9 @@ Points: **5.8 of 10**, reached in 1 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **5.7 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.8 of 10**, reached in 1 of the last 5 runs (5 played)
 
-- ⬜ `E8.1` T1 calculate the stronghold from two throws
+- ✅ `E8.1` T1 calculate the stronghold from two throws (1 of 1, 2026-12-29)
 - ⬜ `E8.2` T2 dig to the stronghold and find the portal room
 - ⬜ `E8.3` T2 fill the portal and walk through
 - ✅ `E8.4` T2 fast travel: walk through the self-built nether portal even if there was no space at the destination (8 of 8, 2026-12-16)

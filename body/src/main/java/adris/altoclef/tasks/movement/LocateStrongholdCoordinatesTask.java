@@ -3,12 +3,12 @@ package adris.altoclef.tasks.movement;
 import adris.altoclef.AltoClef;
 import adris.altoclef.Debug;
 import adris.altoclef.TaskCatalogue;
-import adris.altoclef.multiversion.blockpos.BlockPosVer;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.Dimension;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.helpers.WorldHelper;
 import adris.altoclef.util.time.TimerGame;
+import gg.kai.body.decide.Stronghold;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EyeOfEnderEntity;
@@ -44,18 +44,6 @@ public class LocateStrongholdCoordinatesTask extends Task {
         this(targetEyes, 12);
     }
 
-
-    @SuppressWarnings("UnnecessaryLocalVariable")
-    static Vec3i calculateIntersection(Vec3d start1, Vec3d direction1, Vec3d start2, Vec3d direction2) {
-        Vec3d s1 = start1;
-        Vec3d s2 = start2;
-        Vec3d d1 = direction1;
-        Vec3d d2 = direction2;
-        // Solved for s1 + d1 * t1 = s2 + d2 * t2
-        double t2 = ((d1.z * s2.x) - (d1.z * s1.x) - (d1.x * s2.z) + (d1.x * s1.z)) / ((d1.x * d2.z) - (d1.z * d2.x));
-        BlockPos blockPos = BlockPosVer.ofFloored(start2.add(direction2.multiply(t2)));
-        return new Vec3i(blockPos.getX(), 0, blockPos.getZ());
-    }
 
     @Override
     protected void onStart() {
@@ -120,18 +108,19 @@ public class LocateStrongholdCoordinatesTask extends Task {
 
         // Calculate stronghold position
         if (_cachedEyeDirection2 != null && !mod.getEntityTracker().entityFound(EyeOfEnderEntity.class) && _strongholdEstimatePos == null) {
-            if (_cachedEyeDirection2.getAngle() >= _cachedEyeDirection.getAngle()) {
+            Vec3d throwOrigin = _cachedEyeDirection.getOrigin();
+            Vec3d throwOrigin2 = _cachedEyeDirection2.getOrigin();
+            Vec3d throwDelta = _cachedEyeDirection.getDelta();
+            Vec3d throwDelta2 = _cachedEyeDirection2.getDelta();
+            // E8.1: der Winkelvergleich davor verwarf jeden Wurf, wenn die Festung genau im Norden lag.
+            double[] found = Stronghold.locate(throwOrigin.x, throwOrigin.z, throwDelta.x, throwDelta.z,
+                    throwOrigin2.x, throwOrigin2.z, throwDelta2.x, throwDelta2.z);
+            if (found == null) {
                 Debug.logMessage("2nd eye thrown at wrong position, or points to different stronghold. Rethrowing");
                 _cachedEyeDirection = _cachedEyeDirection2;
                 _cachedEyeDirection2 = null;
             } else {
-                Vec3d throwOrigin = _cachedEyeDirection.getOrigin();
-                Vec3d throwOrigin2 = _cachedEyeDirection2.getOrigin();
-                Vec3d throwDelta = _cachedEyeDirection.getDelta();
-                Vec3d throwDelta2 = _cachedEyeDirection2.getDelta();
-
-
-                _strongholdEstimatePos = calculateIntersection(throwOrigin, throwDelta, throwOrigin2, throwDelta2); // stronghold estimate
+                _strongholdEstimatePos = new Vec3i((int) Math.floor(found[0]), 0, (int) Math.floor(found[1])); // stronghold estimate
                 Debug.logMessage("Stronghold is at " + (int) _strongholdEstimatePos.getX() + ", " + (int) _strongholdEstimatePos.getZ() + " (" + (int) mod.getPlayer().getPos().distanceTo(Vec3d.of(_strongholdEstimatePos)) + " blocks away)");
             }
         }
@@ -240,11 +229,6 @@ public class LocateStrongholdCoordinatesTask extends Task {
         public Vec3d getDelta() {
             if (_end == null) return Vec3d.ZERO;
             return _end.subtract(_start);
-        }
-
-        public double getAngle() {
-            if (_end == null) return 0;
-            return Math.atan2(getDelta().getX(), getDelta().getZ());
         }
 
         @SuppressWarnings("BooleanMethodIsAlwaysInverted")
