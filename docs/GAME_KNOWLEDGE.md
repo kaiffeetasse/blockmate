@@ -44,6 +44,21 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Water ends burning at once, whether by pouring a bucket at the feet or walking into it (U11.2).
 - Fall damage is the depth minus 3, so 23 blocks kill at full health. Landing in water costs nothing (U11.3).
 
+## Armor
+
+Defense points per piece (helmet / chestplate / leggings / boots), Java 1.21.1:
+
+| Material | Helmet | Chestplate | Leggings | Boots | Full set |
+|---|---|---|---|---|---|
+| Leather | 1 | 3 | 2 | 1 | 7 |
+| Golden | 2 | 5 | 3 | 1 | 11 |
+| Chainmail | 2 | 5 | 4 | 1 | 12 |
+| Iron | 2 | 6 | 5 | 2 | 15 |
+| Diamond | 3 | 8 | 6 | 3 | 20 |
+| Netherite | 3 | 8 | 6 | 3 | 20 (toughness 3 each) |
+
+Turtle shell helmet has 2. An elytra sits in the chest slot and gives no armor points (U12.2).
+
 ## Path to the dragon
 
 Wood, stone, iron (bucket, shield, armor), bed, food, diamond, Nether (blaze rods, pearls), eyes of ender,

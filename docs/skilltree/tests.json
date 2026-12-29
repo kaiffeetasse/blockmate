@@ -766,5 +766,11 @@
     "of": 16,
     "date": "2026-12-29",
     "note": "body/lab, scenarios: Werkzeug, Leere Haende"
+  },
+  "U12.2": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-29",
+    "note": "body/lab, scenarios: beste Ruestung an"
   }
 }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 import time
 
 import portal
@@ -51,3 +52,36 @@ SCENES = {"zwei Goldhelme im Nether": scene("golden_helmet", 103, 2, nether=True
 # Gegenprobe, zählt nicht: mit nur einem Teil ging es schon immer.
 CONTROL = {"ein Goldhelm im Nether": scene("golden_helmet", 103, 1, nether=True),
            "eine Diamantbrustplatte": scene("diamond_chestplate", 102, 1, nether=False)}
+
+# U12.2: immer die beste Ruestung tragen - ohne Auftrag, im Leerlauf.
+SLOTS = {"helmet": 103, "chestplate": 102, "leggings": 101, "boots": 100}
+BETTER = {"helmet": ("leather_helmet", "diamond_helmet"), "chestplate": ("leather_chestplate", "iron_chestplate"),
+          "leggings": ("leather_leggings", "diamond_leggings"), "boots": ("leather_boots", "iron_boots")}
+BEST = {"helmet": "diamond_helmet", "chestplate": "iron_chestplate", "leggings": "diamond_leggings",
+        "boots": "iron_boots"}
+BEST_TIMEOUT = 60
+
+
+def best_armor(lab) -> dict:
+    """Er traegt Leder und hat Besseres im Gepaeck: nach dem @idle zieht er es von selbst an."""
+    from portal import send
+    from talk import BOT, prepare
+    prepare(lab)
+    lab.rc(*(f"item replace entity {BOT} armor.{piece} with minecraft:{worn}"
+             for piece, (worn, _) in BETTER.items()))
+    lab.rc(*(f"give {BOT} minecraft:{best}" for best in BEST.values()))
+    time.sleep(1)
+    send(lab, "@idle")
+    start, got = time.time(), {}
+    while time.time() - start < BEST_TIMEOUT:
+        time.sleep(0.5)
+        got = {piece: wears(lab, SLOTS[piece], item) for piece, item in BEST.items()}
+        if all(got.values()):
+            break
+    dump = lab.rc(f"data get entity {BOT} Inventory")[0]
+    send(lab, "@stop")
+    slots = {int(s): i for i, s in re.findall(r'id: "minecraft:(\w+)"[^{}]*Slot: (-?\d+)b', dump)}
+    return {"ok": all(got.values()), **got, "slots": slots, "seconds": round(time.time() - start, 1)}
+
+
+SCENES_BEST = {"beste Ruestung an": best_armor}

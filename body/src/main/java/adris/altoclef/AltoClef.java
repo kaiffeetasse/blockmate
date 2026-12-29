@@ -158,6 +158,7 @@ public class AltoClef implements ModInitializer {
         new WorldSurvivalChain(taskRunner);
         new adris.altoclef.chains.ValuableChain(taskRunner);
         new adris.altoclef.chains.NightChain(taskRunner);
+        new adris.altoclef.chains.ArmorChain(taskRunner);
         foodChain = new FoodChain(taskRunner);
 
         // Trackers

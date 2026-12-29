@@ -6,4 +6,3 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 | Number | Who | Since |
 |---|---|---|
 | U7.10 | Claude Code | 2026-12-29 |
-| U12 | Hermes | 2026-12-29 |
