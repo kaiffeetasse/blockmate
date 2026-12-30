@@ -141,6 +141,11 @@ counted as finished by day, so the two took turns every tick and the order never
 lab both stood still before (0 of 2 each). The run log names neither the bed nor the weather, so the link of the second
 hold to run 35 is inferred.
 
+**`U7.12` (2026-12-30):** seen while replaying run 35 in a real trial chamber, but not its cause. Iron counts by
+1/distance², food by 1/distance; if the way to the iron first leads away from it, a chicken wins on the way, then the iron
+again. Lab before: 0 of 3, about 45 turns in 75 s. If the bot switches A, B, A at the same place within 30 s, it now stays
+with the current goal for up to 60 s (`decide/Swing.java`). This replaces the old brake (10 s, fired 9 times in run 35).
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

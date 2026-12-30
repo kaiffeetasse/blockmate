@@ -29,6 +29,7 @@ import adris.altoclef.util.*;
 import adris.altoclef.util.helpers.*;
 import adris.altoclef.util.slots.Slot;
 import adris.altoclef.util.time.TimerGame;
+import adris.altoclef.util.time.TimerReal;
 import baritone.api.utils.input.Input;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -107,7 +108,7 @@ public class BeatMinecraftTask extends Task {
     private final TimerGame timer3 = new TimerGame(60);
     private final List<PriorityTask> gatherResources = new LinkedList<>();
     private final TimerGame changedTaskTimer = new TimerGame(3);
-    private final TimerGame forcedTaskTimer = new TimerGame(10);
+    private final TimerReal forcedTaskTimer = new TimerReal(gg.kai.body.decide.Swing.HOLD_SECONDS);
     private final List<BlockPos> blacklistedChests = new LinkedList<>();
     private final TimerGame waterPlacedTimer = new TimerGame(1.5);
     private final TimerGame fortressTimer = new TimerGame(20);
@@ -146,7 +147,7 @@ public class BeatMinecraftTask extends Task {
     private boolean collectingEyes;
     private boolean escapingDragonsBreath = false;
     private Task getBedTask;
-    private List<TaskChange> taskChanges = new ArrayList<>();
+    private final List<gg.kai.body.decide.Swing.Change> taskChanges = new ArrayList<>();
     private PriorityTask prevLastGather = null;
     private BlockPos biomePos = null;
 
@@ -2176,23 +2177,20 @@ public class BeatMinecraftTask extends Task {
                     if (sameTask && toGather.canCache()) {
                         return lastTask;
                     }
-                    if (!sameTask) {
-                        taskChanges.add(0, new TaskChange(lastGather, toGather, mod.getPlayer().getBlockPos()));
-                    }
-
-                    if (taskChanges.size() >= 3 && !sameTask) {
-                        TaskChange t1 = taskChanges.get(0);
-                        TaskChange t2 = taskChanges.get(1);
-                        TaskChange t3 = taskChanges.get(2);
-
-                        if (t1.original == t2.interrupt && t1.pos.isWithinDistance(t3.pos, 5) && t3.original == t1.interrupt) {
-                            forcedTaskTimer.reset();
-                            mod.logWarning("Probably stuck! Forcing timer...");
-                            taskChanges.clear();
-                            return lastTask;
-                        }
+                    // U7.12: Pendelt er zwischen zwei Zielen, bleibt er eine Weile beim laufenden. Ohne laufendes Ziel
+                    // (Werkbank aufheben) ist es kein Wechsel.
+                    if (!sameTask && lastGather != null) {
+                        BlockPos at = mod.getPlayer().getBlockPos();
+                        taskChanges.add(0, new gg.kai.body.decide.Swing.Change(lastGather, toGather,
+                                at.getX(), at.getY(), at.getZ(), System.nanoTime() / 1e9));
                         if (taskChanges.size() > 3) {
                             taskChanges.remove(taskChanges.size() - 1);
+                        }
+                        if (gg.kai.body.decide.Swing.swings(taskChanges) && isTaskRunning(mod, lastTask)) {
+                            forcedTaskTimer.reset();
+                            mod.logWarning("Swinging between two goals, staying with " + lastGather);
+                            taskChanges.clear();
+                            return lastTask;
                         }
                     }
 
@@ -2415,9 +2413,6 @@ public class BeatMinecraftTask extends Task {
             case END -> throw new UnsupportedOperationException("You're in the end. Don't collect eyes here.");
         }
         return null;
-    }
-
-    private record TaskChange(PriorityTask original, PriorityTask interrupt, BlockPos pos) {
     }
 
     private class DistanceOrePriorityCalculator extends DistanceItemPriorityCalculator {

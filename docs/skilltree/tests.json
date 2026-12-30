@@ -862,5 +862,11 @@
     "of": 16,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: Gewitter am Tag, Bett hinter Bedrock"
+  },
+  "U7.12": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: Eisen oder Huhn"
   }
 }
