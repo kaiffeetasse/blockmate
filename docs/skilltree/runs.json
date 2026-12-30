@@ -35,5 +35,6 @@
   {"id": "run-34", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 3cde9fc", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": ["tried to swim in lava", "tried to swim in lava", "was slain by Zombie"], "end": "3 deaths, stopped after 52 min"},
   {"id": "run-35", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 74c37f2", "reached": ["E1", "E2"], "xray": true, "deaths": [], "end": "standstill after 30 min"},
   {"id": "run-36", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 2a3dc1e", "reached": ["E1", "E2", "E3"], "xray": true, "deaths": ["was slain by Zombie"], "end": "standstill after 35 min"},
-  {"id": "run-37", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 8dc13ba", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": [], "end": "standstill after 52 min"}
+  {"id": "run-37", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 8dc13ba", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": [], "end": "standstill after 52 min"},
+  {"id": "run-38", "date": "2026-12-30", "kind": "drache", "version": "1.21.1, body 20f3d26", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"], "xray": true, "deaths": ["was killed by Ender Dragon using magic", "was impaled by Drowned"], "end": "ended after 150 min"}
 ]
