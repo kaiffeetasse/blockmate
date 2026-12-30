@@ -161,6 +161,18 @@ loaded. If only pearls are missing, the fortress no longer counts. Lab before: 0
 the hold, but changing the target led back to the same chunk every time. `U2.5` was not needed in this run, so it is
 still unproven outside the lab.
 
+**Run 38 (2026-12-30):** E1 to E8, in the End after 83 minutes, 6 of 10 crystals destroyed in under 4 minutes without a
+bow, then dead; ended by the time limit (150 minutes). The search in the nether did not hang again (`U7.13`: 5 searches
+instead of 343). Open from this run:
+- **Dragon breath on his own tower:** while building up to a crystal (height 73) he stood in the breath for 4 seconds
+  without moving, 19.7 to 0. The breath escape had control, but the log shows no path search in that time. Likely cause,
+  not reproduced: it may not place blocks, and from the tower there is no way down that Baritone accepts. The lab scenes
+  for `E10.3` only play on flat ground.
+- **Drowned with a trident:** killed in the water at 11.6 health by three hits within 30 seconds.
+- **Night in the nether:** he walled himself in for more than 5 minutes "until morning" (`NightChain` does not check
+  the dimension).
+- After the death he needed about 50 minutes for new diamond gear and did not get back to the End.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light
