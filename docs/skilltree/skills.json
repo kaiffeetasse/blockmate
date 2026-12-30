@@ -1,6 +1,6 @@
 {
  "next": [
-  "E7"
+  "E8"
  ],
  "stages": [
   {
@@ -397,7 +397,7 @@
    "checks": {
     "U6.1": "T1 what stays in the chest, what comes along?",
     "U6.2": "T2 fill the chest and find it again",
-  "U6.3": "T2 before going to the nether: valuables in the chest by himself"
+    "U6.3": "T2 before going to the nether: valuables in the chest by himself"
    }
   },
   {

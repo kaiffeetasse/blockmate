@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** E7 Eyes of ender
+**Next up:** E8 End portal
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
