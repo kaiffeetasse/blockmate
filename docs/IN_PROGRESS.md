@@ -5,3 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
+| U7.13 (nether search swings between two goals, run-37) | Claude Code | 2026-12-30 |
