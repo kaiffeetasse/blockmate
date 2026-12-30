@@ -145,8 +145,8 @@ walled in, healed, then 10 minutes in his own wall. `ProjectileProtectionWallTas
 Once it was finished, the defence could no longer swap it for the retreat, but kept the priority of the retreat (72)
 forever, even with all archers gone. One line fixes it. The scene stood still in 2 of 5 rounds before, 8 of 8 get out now.
 The run logs do not name the task, so the link is inferred; from now on `[still]` prints it whenever he stands for 30 s.
-Open: the lab scenes of `U2.3` are red (0 of 6, last green 2026-12-16), with and without this fix. They play at night, and
-since `U9.2` (2026-12-25) the bot walls himself in at night. The scenes need daytime; not changed here.
+Found on the way: the lab scenes of `U2.3` were red (0 of 6). They played at night, and since `U9.2` (2026-12-25) the bot
+walls himself in at night. They now play by day, 24 of 24; the bot itself was fine.
 
 **`U7.12` (2026-12-30):** seen while replaying run 35 in a real trial chamber, but not its cause. Iron counts by
 1/distance², food by 1/distance; if the way to the iron first leads away from it, a chicken wins on the way, then the iron

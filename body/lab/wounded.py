@@ -24,7 +24,8 @@ def judge(track: list[list[float]], health: float, died: bool) -> dict:
 def scene(damage: int, shield: bool, setup: tuple[str, ...] = ()):
     def play(lab) -> dict:
         send(lab, "@stop")
-        lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set 18000", f"clear {BOT}",
+        # Bei Tag: nachts mauert er sich seit U9.2 ein und wartet auf den Morgen, das ist hier nicht die Frage.
+        lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", f"clear {BOT}",
                "fill 11 -60 -1 13 -57 1 minecraft:air", f"tp {BOT} 0 -60 0 0 0", f"effect clear {BOT}",
                f"effect give {BOT} minecraft:instant_health 1 10 true",
                f"effect give {BOT} minecraft:saturation 1 20 true")
