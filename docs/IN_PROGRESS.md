@@ -5,3 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
+| U4 (falling into the lava sea while bridging) | Claude Code | 2026-12-30 |
