@@ -43,7 +43,7 @@ Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -324,3 +324,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-33 | 2026-12-29 | 1.21.1, body 8e0d0bc | E1, E2, E3, E4, E5 | none | yes | standstill after 54 min |
 | run-34 | 2026-12-30 | 1.21.1, body 3cde9fc | E1, E2, E3, E4, E5, E6 | tried to swim in lava; tried to swim in lava; was slain by Zombie | yes | 3 deaths, stopped after 52 min |
 | run-35 | 2026-12-30 | 1.21.1, body 74c37f2 | E1, E2 | none | yes | standstill after 30 min |
+| run-36 | 2026-12-30 | 1.21.1, body 2a3dc1e | E1, E2, E3 | was slain by Zombie | yes | standstill after 35 min |
