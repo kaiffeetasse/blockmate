@@ -856,5 +856,11 @@
     "of": 8,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: Zombie auf dem Rueckweg"
+  },
+  "U9.4": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: Gewitter am Tag, Bett hinter Bedrock"
   }
 }

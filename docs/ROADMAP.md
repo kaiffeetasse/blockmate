@@ -133,6 +133,14 @@ Death 1 of run 11 also had a second cause: at 1.6 health with four kinds of food
 With an enemy within 6 blocks the choice was always fight or flee, even when the enemy could not reach him.
 `U8.4` (T1 `Threat`): no hit for 3 seconds means eat first. Open: no lab scene yet. A zombie behind glass, 3 or 6 blocks away, never started the defence, so the scene was green even with the old rule.
 
+**Run 35 (2026-12-30), `U9.4`:** two holds in a trial chamber, both invisible to `StuckChain`, because it stays silent
+while another chain leads. First 8.5 minutes, exactly from dusk to dawn: 12 failed clicks on the same two neighbouring
+blocks, most likely a bed of the chamber. The bot now gives up on a bed after 45 s without sleeping, until morning.
+Then 10 minutes on the spot in daylight. The likely cause is a thunderstorm: `Night` said sleep, but the sleep task
+counted as finished by day, so the two took turns every tick and the order never ran. Both now use the same rule. In the
+lab both stood still before (0 of 2 each). The run log names neither the bed nor the weather, so the link of the second
+hold to run 35 is inferred.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

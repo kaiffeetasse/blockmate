@@ -32,8 +32,9 @@ public class SleepThroughNightTask extends Task {
 
     @Override
     public boolean isFinished() {
-        // We're in daytime
-        int time = (int) (AltoClef.getInstance().getWorld().getTimeOfDay() % 24000);
-        return 0 <= time && time < 13000;
+        // U9.4: dieselbe Regel wie beim Schlafengehen. Bei Gewitter am Tag war die Aufgabe sonst sofort fertig und
+        // begann im naechsten Tick neu: der Auftrag kam nie zum Zug.
+        var world = AltoClef.getInstance().getWorld();
+        return !gg.kai.body.decide.Night.isNight(world.getTimeOfDay(), world.isThundering());
     }
 }

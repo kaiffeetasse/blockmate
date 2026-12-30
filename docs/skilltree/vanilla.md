@@ -33,7 +33,7 @@ Points: **9.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Iron pickaxe in the inventory
 
-Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E3.1` T2 mine iron ore and smelt it
 - ⬜ `E3.2` T2 craft bucket, shield and iron pickaxe
@@ -43,7 +43,7 @@ Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -64,7 +64,7 @@ Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **5.7 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.8 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning

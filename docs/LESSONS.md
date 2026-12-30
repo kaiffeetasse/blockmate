@@ -86,6 +86,8 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | For Minecraft a chest is not a full block. Code that remembers "what I placed" via `isSolidBlock` forgets chests, and the bot then treats its own chest as someone else's | `B20.3` |
 | If he crafts something on the way, the stock changes for other reasons. Measure the result itself (what is in the chest), not what is missing from the inventory | `test_worker.py` |
 | An open question must not swallow the next sentence. After a blueprint search without a match every further order was added to the search, and the bot did nothing else | `test_worker.py` |
+| Whoever starts a task and the task itself need the same rule for "done". The night rule said sleep during a thunderstorm by day, the sleep task was finished at once by day, and the two took turns every tick: the bot stood still, without a message | `U9.4` |
+| A chain with priority needs its own way out. `StuckChain` only watches the order, so a bed out of reach held the bot from dusk to dawn | `U9.4` |
 | Danger comes before work, in the same moment. Code in the body decides that, never a model on the network | `U3.1` |
 
 Knowledge about ores, light, building style, redstone, potions and farms: [GAME_KNOWLEDGE.md](GAME_KNOWLEDGE.md).

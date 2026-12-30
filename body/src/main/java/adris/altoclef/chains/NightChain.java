@@ -33,7 +33,13 @@ public class NightChain extends SingleTaskChain {
     /** Nach einem Rueckzug (U2.2) laeuft die Aufgabe erst weiter, bevor er sich wieder einmauert. */
     private static final long AFTER_DEFENSE_MS = 30_000L;
 
+    /** U9.4: run-35 versuchte acht Minuten lang, ein unerreichbares Bett zu benutzen. */
+    private static final long BED_TRY_MS = 45_000L;
+
     private long defenseSeenMs;
+    private long bedTrySince;
+    /** Bis zum Morgen gibt es dann kein Bett mehr. */
+    private boolean bedUseless;
 
     private static final Block[] BEDS = {Blocks.WHITE_BED, Blocks.ORANGE_BED, Blocks.MAGENTA_BED,
             Blocks.LIGHT_BLUE_BED, Blocks.YELLOW_BED, Blocks.LIME_BED, Blocks.PINK_BED, Blocks.GRAY_BED,
@@ -62,8 +68,13 @@ public class NightChain extends SingleTaskChain {
     public float getPriority() {
         if (!AltoClef.inGame()) return Float.NEGATIVE_INFINITY;
         AltoClef mod = AltoClef.getInstance();
+        if (!Night.isNight(mod.getWorld().getTimeOfDay(), mod.getWorld().isThundering())) bedUseless = false;
         if (getCurrentTask() != null) {
-            if (!getCurrentTask().isFinished()) return PRIORITY;
+            long now = System.currentTimeMillis();
+            if (mod.getPlayer().isSleeping()) bedTrySince = now;
+            boolean noUse = getCurrentTask() instanceof SleepThroughNightTask && now - bedTrySince > BED_TRY_MS;
+            if (noUse) bedUseless = true;
+            if (!noUse && !getCurrentTask().isFinished()) return PRIORITY;
             setTask(null);
             return Float.NEGATIVE_INFINITY;
         }
@@ -83,7 +94,7 @@ public class NightChain extends SingleTaskChain {
         BlockPos pos = mod.getPlayer().getBlockPos();
         boolean underground = pos.getY() < world.getTopY(Heightmap.Type.MOTION_BLOCKING, pos.getX(), pos.getZ());
         boolean overworld = world.getRegistryKey() == World.OVERWORLD;
-        boolean bed = Night.bedWorks(overworld, hasBed(mod));
+        boolean bed = Night.bedWorks(overworld, !bedUseless && hasBed(mod));
         boolean blocks = StorageHelper.getNumberOfThrowawayBlocks(mod) >= NightShelterTask.WALL_BLOCKS;
         // userTask extra: vor dem ersten Tick des Auftrags ist getTasks() noch leer.
         boolean nightHunt = (userTask instanceof KillEndermanTask
@@ -93,6 +104,7 @@ public class NightChain extends SingleTaskChain {
                 nightHunt);
         return switch (choice) {
             case SLEEP -> {
+                bedTrySince = System.currentTimeMillis();
                 setTask(new SleepThroughNightTask());
                 yield PRIORITY;
             }
