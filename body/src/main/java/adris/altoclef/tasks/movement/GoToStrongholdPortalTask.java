@@ -22,6 +22,13 @@ public class GoToStrongholdPortalTask extends Task {
         _locateCoordsTask = new LocateStrongholdCoordinatesTask(targetEyes);
     }
 
+    /** E8.2: Festung schon bekannt (Testlabor), sonst kommen die Koordinaten aus zwei Wuerfen. */
+    public GoToStrongholdPortalTask(BlockPos knownCoordinates) {
+        _targetEyes = MINIMUM_EYES;
+        _strongholdCoordinates = knownCoordinates;
+        _locateCoordsTask = new LocateStrongholdCoordinatesTask(_targetEyes);
+    }
+
     @Override
     protected void onStart() {
 

@@ -838,5 +838,11 @@
     "of": 8,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: Bruecke ueber dem Lavameer"
+  },
+  "E8.2": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: Steinberg"
   }
 }

@@ -52,6 +52,7 @@ public final class Lab {
             System.out.println("[lab] Befehl " + command);
             if (command.startsWith("schnellreise ")) fastTravel(command.split(" "));
             else if (command.startsWith("tauschen ")) barter(Integer.parseInt(command.split(" ")[1]));
+            else if (command.startsWith("festung ")) stronghold(command.split(" "));
             else if (command.equals("drache")) AltoClef.getInstance().runUserTask(new KillEnderDragonTask());
             else AltoClef.getCommandExecutor().execute(command);
         } catch (IOException e) {
@@ -68,6 +69,12 @@ public final class Lab {
     private static void fastTravel(String[] words) {
         BlockPos target = new BlockPos(Integer.parseInt(words[1]), 0, Integer.parseInt(words[2]));
         AltoClef.getInstance().runUserTask(new FastTravelTask(target, true));
+    }
+
+    /** "festung x z": Festung an diesem Ort suchen und ihre Portal-Kammer finden (E8.2). */
+    private static void stronghold(String[] words) {
+        BlockPos target = new BlockPos(Integer.parseInt(words[1]), 0, Integer.parseInt(words[2]));
+        AltoClef.getInstance().runUserTask(new adris.altoclef.tasks.movement.GoToStrongholdPortalTask(target));
     }
 
     private static void damage(AltoClef mod, ClientPlayerEntity p) {
