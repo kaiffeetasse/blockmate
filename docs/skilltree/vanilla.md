@@ -21,7 +21,7 @@ Points: **9.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Stone pickaxe in the inventory
 
-Points: **9.7 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **9.8 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ⬜ `E2.1` T2 mine stone without digging straight down
 - ⬜ `E2.2` T2 craft stone pickaxe, sword and axe
@@ -53,7 +53,7 @@ Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it

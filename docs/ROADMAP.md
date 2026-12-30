@@ -67,7 +67,7 @@ in a lava lake), the water bucket rescue when already in lava, and a real run th
 **U4.5 (2026-12-30, green):** run-34 lost all its diamond gear by falling from y 64 into the lava sea, twice, each time one
 second after a new path. `LavaLedgeMixin` holds him at an edge above lava as if he were sneaking (`Lava.keepOff`, T1);
 lab 1 of 3 before, 8 of 8 after. Still open: a hit can knock him off, `EscapeFromLavaTask` hardly gets him out of a lava
-sea, and after a death he goes back to the Nether almost without gear (deaths 2 and 3 of run-34).
+sea. Going back to the Nether without gear after a death (run-34) is fixed, see U5.
 
 **U4.2 (2026-12-24, green as coverage):** lab scene "Insel im Lavasee" (`body/lab/lava.py`, 5x5 stone island in a lava
 lake, zombie on it, order `kill zombie 1`): 8 of 8, 2-3 s, no damage. `Lava.mayFlee` (T1 in `LavaTest`) stops
@@ -85,6 +85,16 @@ bucket works in `Item.use`), and the look has to be sent as `PlayerMoveC2SPacket
 polled once a user task runs - after `/stopp` the `TaskRunner` sits still, the same reason the bot did not defend
 himself idle in U4.2; still open: 2 of 16 runs lose the race against the lava damage (the click came only after five
 damage ticks, every fifth or twelfth run) - the scene uses Resistance V so the check measures the water, not the race.
+
+### U5 After a death (done in tests)
+
+**U5.4, U5.5 (2026-12-30, green):** run-34 died in lava twice and went back to the Nether with dirt and a stone pickaxe.
+`PlayThroughTask` only noticed a death if it was ticked while he was dead; in lava another chain steers. The old run went
+on, its gather list empty since the first trip. Now the dead old player entity tells (8 of 8, before 0 of 2). Also, every
+short interruption threw away the way back to his items (8 of 8, before 0 of 2).
+**Still open:** in 1 of 8 rounds with real trees he put the crafting table up in a tree, could not reach it and lost
+100 s; the scene now uses logs on the ground. He starts over with stone tools, how fully geared he then enters the Nether
+only a real run shows.
 
 ### U6 Secure valuables in a chest first (done in tests)
 

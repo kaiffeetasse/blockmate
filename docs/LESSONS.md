@@ -40,6 +40,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | A place to stand needs solid ground. "Air" above lava is not | `U4.1` |
 | A retreat blocked eating: food was not recounted while defending, and he kept tearing down his wall at 1 health. And every second retreat never started, because both tasks counted as equal | `U2.2` |
 | He lay dead on the server for two days while the page said "playing": respawning was a chain, and without a running order no chain is asked. "On the server" is not "alive", check the health | `U5.3` |
+| A task is not ticked while another chain steers, and `onStart` runs again after every interruption. Never detect a one-time event like a death only by polling in `onTick`, never reset state in `onStart` | `U5.4`, `U5.5` |
 | Anything that just stands there counts as stuck after 60 seconds, and `StuckChain` digs its way out. An idle task must call `signalNextTaskToBeIdleTask()` first | `B25.2` |
 | `BLOCKMATE_BUDGET_USD` is a limit for the whole day. A small lab budget is already spent by earlier runs, the model is then never asked and the scene still looked green. Check for tokens > 0 | `A2` |
 | The top of a tree hangs in the air once the lower logs are gone. From the side he never gets there without blocks, from directly below he reaches 6 blocks up | `B4.2`, `B25.4` |

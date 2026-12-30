@@ -844,5 +844,17 @@
     "of": 8,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: Steinberg"
+  },
+  "U5.4": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: in der Lava im Nether gestorben"
+  },
+  "U5.5": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: Zombie auf dem Rueckweg"
   }
 }

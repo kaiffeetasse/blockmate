@@ -47,6 +47,7 @@ public final class PlayThroughTask extends Task {
     private Stage stage = Stage.PLAY;
     private int stageTicks;
 
+    private ClientPlayerEntity lastBody;
     private BlockPos lastAlivePos;
     private RegistryKey<World> lastAliveDim;
     private boolean valuable;
@@ -58,8 +59,8 @@ public final class PlayThroughTask extends Task {
 
     @Override
     protected void onStart() {
-        stage = Stage.PLAY;
-        inner = new BeatMinecraftTask(mod);
+        // Laeuft nach jeder Unterbrechung neu (Abwehr, Essen): was er gerade tut, bleibt (U5.5).
+        if (inner == null) inner = new BeatMinecraftTask(mod);
     }
 
     @Override
@@ -69,6 +70,12 @@ public final class PlayThroughTask extends Task {
         }
         ClientPlayerEntity player = mod.getPlayer();
         boolean dead = player.isDead() || player.getHealth() <= 0f;
+        // U5.4: Starb er, waehrend eine andere Kette steuerte (Lava), lief hier kein Tick. Der Respawn gibt ihm einen
+        // neuen Koerper, der alte bleibt tot.
+        if (lastBody != null && lastBody != player && lastBody.isDead()) {
+            respawn.revived(true);
+        }
+        lastBody = player;
         // Zuerst die Meldung, danach erst den Schnappschuss erneuern: im Tick des Respawns steht er schon
         // am Spawn mit leerer Tasche, und der Tod waere vergessen.
         if (respawn.revived(dead)) {
