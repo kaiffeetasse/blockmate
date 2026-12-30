@@ -153,6 +153,14 @@ walls himself in at night. They now play by day, 24 of 24; the bot itself was fi
 again. Lab before: 0 of 3, about 45 turns in 75 s. If the bot switches A, B, A at the same place within 30 s, it now stays
 with the current goal for up to 60 s (`decide/Swing.java`). This replaces the old brake (10 s, fired 9 times in run 35).
 
+**Run 37 (2026-12-30), `U7.13`:** first run to E6 without a death (52 minutes), then 10 minutes on the spot in the nether.
+With enough blaze rods the bot walked away from the old fortress while he knew its bricks, but searched for "fortress or
+warped forest" as soon as he knew none, found the same fortress and turned back (343 times). Both happened at one chunk
+border: the block scanner keeps only the 40 nearest bricks, and those can be in unloaded chunks while others are still
+loaded. If only pearls are missing, the fortress no longer counts. Lab before: 0 of 3, now 8 of 8. `StuckChain` noticed
+the hold, but changing the target led back to the same chunk every time. `U2.5` was not needed in this run, so it is
+still unproven outside the lab.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

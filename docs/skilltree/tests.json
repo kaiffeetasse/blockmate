@@ -874,5 +874,11 @@
     "of": 8,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: beschossen eingemauert"
+  },
+  "U7.13": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-30",
+    "note": "body/lab, scenarios: Festung liegt hinter ihm"
   }
 }

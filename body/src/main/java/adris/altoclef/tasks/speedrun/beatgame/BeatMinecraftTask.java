@@ -2313,7 +2313,10 @@ public class BeatMinecraftTask extends Task {
                 double rodDistance = mod.getBlockScanner().distanceToClosest(Blocks.NETHER_BRICKS);
                 double pearlDistance = mod.getBlockScanner().distanceToClosest(Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_HYPHAE, Blocks.WARPED_NYLIUM);
 
-                if (pearlDistance == Double.POSITIVE_INFINITY && rodDistance == Double.POSITIVE_INFINITY) {
+                // U7.13: Fehlen nur noch Perlen, zaehlt die Festung nicht. Sonst lief er von ihr weg, solange er sie kannte,
+                // und suchte sie wieder, sobald nicht (run-37, 10 Minuten an der Sichtgrenze).
+                boolean onlyPearls = needsEnderPearls && (hasRods || gettingPearls);
+                if (pearlDistance == Double.POSITIVE_INFINITY && rodDistance == Double.POSITIVE_INFINITY && !onlyPearls) {
                     setDebugState("Neither fortress or warped forest found... wandering");
                     if (isTaskRunning(mod, searchTask)) {
                         return searchTask;
@@ -2383,6 +2386,7 @@ public class BeatMinecraftTask extends Task {
 
 
                 if (!mod.getBlockScanner().anyFound(Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_HYPHAE, Blocks.WARPED_NYLIUM)) {
+                    setDebugState("Searching for warped forest");
                     return new TimeoutWanderTask();
                 }
 

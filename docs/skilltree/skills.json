@@ -421,7 +421,8 @@
     "U7.9": "T1 a flickering inventory is no progress: a change has to settle first",
     "U7.10": "T2 the server hangs for seconds: goto is only done once the server has confirmed the arrival",
     "U7.11": "T2 no floor beside the portal in the Nether: place it from inside and walk on",
-    "U7.12": "T2 torn between two goals: stick with one instead of swinging back and forth"
+    "U7.12": "T2 torn between two goals: stick with one instead of swinging back and forth",
+    "U7.13": "T2 blaze rods done, warped forest not found yet: keep searching instead of turning back to the old fortress"
    }
   },
   {
