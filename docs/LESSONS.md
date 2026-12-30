@@ -87,6 +87,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | If he crafts something on the way, the stock changes for other reasons. Measure the result itself (what is in the chest), not what is missing from the inventory | `test_worker.py` |
 | An open question must not swallow the next sentence. After a blueprint search without a match every further order was added to the search, and the bot did nothing else | `test_worker.py` |
 | Whoever starts a task and the task itself need the same rule for "done". The night rule said sleep during a thunderstorm by day, the sleep task was finished at once by day, and the two took turns every tick: the bot stood still, without a message | `U9.4` |
+| `isEqual` of a task must check the class. With `return true` a finished task counts as every other one: it is never replaced, and the chain keeps its priority without doing anything. In the log: `[still]` with `tasks=[]` | `U2.5` |
 | A chain with priority needs its own way out. `StuckChain` only watches the order, so a bed out of reach held the bot from dusk to dawn | `U9.4` |
 | Danger comes before work, in the same moment. Code in the body decides that, never a model on the network | `U3.1` |
 

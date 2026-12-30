@@ -1,6 +1,7 @@
 package gg.kai.body.lab;
 
 import adris.altoclef.AltoClef;
+import adris.altoclef.chains.SingleTaskChain;
 import adris.altoclef.multiversion.item.ItemVer;
 import adris.altoclef.tasks.movement.FastTravelTask;
 import adris.altoclef.tasks.resources.TradeWithPiglinsTask;
@@ -14,7 +15,8 @@ import net.minecraft.util.math.BlockPos;
 
 /**
  * Nur fuer Testlabor und Testlaeufe, eingeschaltet mit -Dbody.lab=true. Fuehrt Befehle aus altoclef/command.txt aus
- * und schreibt Messzeilen: [lab] bereit/Befehl/Aufgabe, [eat] je Tick beim Essen, [dmg] je Treffer.
+ * und schreibt Messzeilen: [lab] bereit/Befehl/Aufgabe, [eat] je Tick beim Essen, [dmg] je Treffer,
+ * [still] alle 10 s, wenn er 30 s auf der Stelle steht: sonst sagt ein Stillstand hinter der Abwehr nichts (run-35, run-36, U2.5).
  */
 public final class Lab {
     private static final boolean ON = Boolean.getBoolean("body.lab");
@@ -22,6 +24,8 @@ public final class Lab {
     private static int ticks;
     private static float lastHealth = 20;
     private static String lastTasks = "";
+    private static BlockPos stillAt = BlockPos.ORIGIN;
+    private static int stillSince;
 
     private Lab() {
     }
@@ -40,6 +44,7 @@ public final class Lab {
             if (!tasks.equals(lastTasks)) System.out.println("[lab] Aufgabe " + tasks);
             lastTasks = tasks;
         }
+        still(mod, mod.getPlayer());
         damage(mod, mod.getPlayer());
         eating(mod, mod.getPlayer());
     }
@@ -75,6 +80,22 @@ public final class Lab {
     private static void stronghold(String[] words) {
         BlockPos target = new BlockPos(Integer.parseInt(words[1]), 0, Integer.parseInt(words[2]));
         AltoClef.getInstance().runUserTask(new adris.altoclef.tasks.movement.GoToStrongholdPortalTask(target));
+    }
+
+    private static void still(AltoClef mod, ClientPlayerEntity p) {
+        if (!p.getBlockPos().equals(stillAt)) {
+            stillAt = p.getBlockPos();
+            stillSince = ticks;
+        }
+        int held = ticks - stillSince;
+        if (held < 600 || held % 200 != 0) return;
+        var chain = mod.getTaskRunner().getCurrentTaskChain();
+        System.out.println("[still] " + held / 20 + " s at " + stillAt.toShortString() + " " + mod.getTaskRunner().statusReport
+                + " main=" + (chain instanceof SingleTaskChain single ? single.getCurrentTask() : "-")
+                + " hand=" + p.getMainHandStack().getItem() + " breaking=" + mod.getControllerExtras().getBreakingBlockPos()
+                + " pathing=" + mod.getClientBaritone().getPathingBehavior().isPathing()
+                + " paused=" + mod.getExtraBaritoneSettings().isInteractionPaused()
+                + " tasks=" + (chain == null ? "-" : chain.getTasks()));
     }
 
     private static void damage(AltoClef mod, ClientPlayerEntity p) {

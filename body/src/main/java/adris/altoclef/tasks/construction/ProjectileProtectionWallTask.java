@@ -115,8 +115,9 @@ public class ProjectileProtectionWallTask extends Task implements ITaskRequiresG
 
 	@Override
 	protected boolean isEqual(Task other) {
-		// TODO Auto-generated method stub
-		return true;
+		// U2.5: "return true" machte diese Aufgabe gleich jeder anderen; war sie fertig, kam der Rueckzug nie mehr dran
+		// und hielt trotzdem den Vorrang (run-36, 10 Minuten in der eigenen Mauer).
+		return other instanceof ProjectileProtectionWallTask;
 	}
 
 	@Override

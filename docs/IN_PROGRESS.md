@@ -5,4 +5,3 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| U2.5 (get out of the own wall, run-35 and run-36) | Claude Code | 2026-12-30 |

@@ -136,10 +136,17 @@ With an enemy within 6 blocks the choice was always fight or flee, even when the
 **Run 35 (2026-12-30), `U9.4`:** two holds in a trial chamber, both invisible to `StuckChain`, because it stays silent
 while another chain leads. First 8.5 minutes, exactly from dusk to dawn: 12 failed clicks on the same two neighbouring
 blocks, most likely a bed of the chamber. The bot now gives up on a bed after 45 s without sleeping, until morning.
-Then 10 minutes on the spot in daylight. The likely cause is a thunderstorm: `Night` said sleep, but the sleep task
-counted as finished by day, so the two took turns every tick and the order never ran. Both now use the same rule. In the
-lab both stood still before (0 of 2 each). The run log names neither the bed nor the weather, so the link of the second
-hold to run 35 is inferred.
+Then 10 minutes on the spot in daylight, after a fight with skeletons. A thunderstorm was suspected first: `Night` said
+sleep, but the sleep task counted as finished by day, so the two took turns every tick. That fault was real and is fixed
+(lab 0 of 2 before), but it was most likely not what stopped run 35, see run 36.
+
+**Run 36 (2026-12-30), `U2.5`:** the same hold again, this time with clear weather in the saved world: shot at by skeletons,
+walled in, healed, then 10 minutes in his own wall. `ProjectileProtectionWallTask.isEqual` returned `true` for every task.
+Once it was finished, the defence could no longer swap it for the retreat, but kept the priority of the retreat (72)
+forever, even with all archers gone. One line fixes it. The scene stood still in 2 of 5 rounds before, 8 of 8 get out now.
+The run logs do not name the task, so the link is inferred; from now on `[still]` prints it whenever he stands for 30 s.
+Open: the lab scenes of `U2.3` are red (0 of 6, last green 2026-12-16), with and without this fix. They play at night, and
+since `U9.2` (2026-12-25) the bot walls himself in at night. The scenes need daytime; not changed here.
 
 **`U7.12` (2026-12-30):** seen while replaying run 35 in a real trial chamber, but not its cause. Iron counts by
 1/distance², food by 1/distance; if the way to the iron first leads away from it, a chicken wins on the way, then the iron

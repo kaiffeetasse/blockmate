@@ -14,6 +14,10 @@ CONTINUE = 5       # so weit muss er nach dem Heilen wieder laufen
 WALL_BLOCKS = 4    # so viele Bloecke stehen um ihn herum, wenn er eingemauert ist
 EAT_LIMIT = 6      # ein Bissen dauert 1,6 Sekunden
 KIT = ("diamond_pickaxe", "diamond_sword", "cobblestone 32", "cooked_beef 16")
+SHOOT = 20         # so lange schiessen die Skelette, danach sind sie weg
+LEAVE = 60         # ohne Gegner dauert Heilen und Abbauen unter 30 s
+ARCHER_KIT = ("iron_pickaxe", "stone_shovel", "cobblestone 46", "cooked_beef 2", "mutton 14", "chicken 8",
+              "cooked_porkchop 2", "coal 7", "furnace")  # wie in run-36: kein Schwert, kein Schild
 ZOMBIE = "summon minecraft:zombie 8 -60 0 {PersistenceRequired:1b}"
 
 
@@ -110,4 +114,45 @@ def hit_while_leaving(lab) -> dict:
     return {"ok": ate and not died, "ate": ate, "died": died, "seconds": seconds}
 
 
+def leave_the_wall(lab) -> dict:
+    """run-35 und run-36: beim Einmauern beschossen, geheilt, die Schuetzen sind weg - und er kam nie mehr heraus."""
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
+           "gamerule doMobSpawning false", f"clear {BOT}", f"effect clear {BOT}",
+           "fill -40 -61 -40 40 -61 40 minecraft:grass_block", "fill -40 -60 -40 40 -55 40 minecraft:air",
+           f"tp {BOT} 0 -60 0 0 0", f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"effect give {BOT} minecraft:saturation 1 20 true")
+    time.sleep(1)
+    # Felskante im Osten wie in run-36: dort fehlt der Mauer nur der Block auf Kopfhoehe.
+    lab.rc("fill 1 -60 -40 40 -60 40 minecraft:stone")
+    time.sleep(1)
+    lab.rc(f"effect clear {BOT}", "difficulty easy", *(f"give {BOT} minecraft:{item}" for item in ARCHER_KIT),
+           *(eat.ARCHER.format(mob="skeleton", at=at) for at in ("-3 -60 1", "-4 -60 -3")),
+           # Wenig Leben, das so bleibt: nur bis 10 greift die Pfeilabwehr, um die es hier geht.
+           "gamerule naturalRegeneration false", f"damage {BOT} 11 minecraft:generic",
+           f"effect give {BOT} minecraft:resistance 60 3 true")
+    deaths, start = lab.deaths(BOT), time.time()
+    send(lab, "@gamer")
+    walled = left = died = False
+    while time.time() - start < SHOOT and not died:
+        time.sleep(0.5)
+        walled = walled or wall_around(lab, where(lab)[1]) >= 2 * WALL_BLOCKS - 1
+        died = lab.deaths(BOT) > deaths
+    lab.rc("kill @e[type=skeleton]", "kill @e[type=arrow]", "gamerule naturalRegeneration true", f"effect clear {BOT}")
+    held, since = where(lab)[1][:], time.time()
+    while time.time() - since < LEAVE and not died and not left:
+        time.sleep(0.5)
+        left = math.dist(where(lab)[1], held) >= CONTINUE
+        died = lab.deaths(BOT) > deaths
+    result = {"walled": walled, "left": left, "died": died, "seconds": round(time.time() - since, 1),
+              "health": round(lab.number(BOT, "Health"), 1)}
+    if died:
+        lab.wait(lambda: lab.number(BOT, "Health") > 0, 20, "Bot erscheint nach dem Tod nicht wieder")
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "gamerule doMobSpawning true",
+           "fill -40 -60 -40 40 -55 40 minecraft:air")
+    return {"ok": left and not died, **result}
+
+
 SCENES = {"Rueckzug und heilen": retreat_and_heal, "beim Herauskommen getroffen": hit_while_leaving}
+OUT = {"beschossen eingemauert": leave_the_wall}
