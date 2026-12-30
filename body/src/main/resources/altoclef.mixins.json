@@ -31,6 +31,7 @@
     "DrawableHelperInvoker",
     "EndermanGazeMixin",
     "EntryMixin",
+    "LavaLedgeMixin",
     "LoadChunkMixin",
     "MixinLocalPlayer",
     "PlayerCollidesWithEntityMixin",

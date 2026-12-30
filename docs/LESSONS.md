@@ -51,6 +51,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | Never compare two compass angles with `<`: they jump from +180 to -180 degrees in the north. With a stronghold due north a good eye throw was rejected and one more eye spent. Compute the crossing and check that it lies ahead | `E8.1` |
 | In a lab scene read one state with one query. "Is it alive?" and then "how much health?" aborts the lab when it dies in between | `U13.3` |
 | Baritone's builder reads a step after the end of the path and crashes the whole game (full run, after 28 min). `BuilderPathEndMixin` skips it; a random crash is proven by building its state in the lab, not by waiting for it | full run 2026-12-30 |
+| While bridging, Baritone hangs over the edge sneaking. If a task drops the way at that moment, all keys are released and he slides off. A lab scene with one fixed goal never showed it; changing the goal halfway did | `U4.5` |
 | Sneaking never steps over an edge. "Sneak out of the portal first, then place the floor" waited 10 minutes for the floor that was missing (run 33). Place it from inside | `U7.11` |
 | A defence task that stays set after defence stepped back still blocks eating: run 11, 1.6 health and four kinds of food for three minutes | `U8.4` |
 | Without a running order the TaskRunner asks no chain, not even eating. A lab scene without an order is red for the wrong reason. Also check that a scene really starts what it tests: a zombie behind glass never started the defence | `U8.4` |

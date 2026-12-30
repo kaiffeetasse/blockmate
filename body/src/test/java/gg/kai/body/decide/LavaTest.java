@@ -79,4 +79,17 @@ class LavaTest {
         boolean[][] beside = {{false, false, false}, {false, false, false}, {false, false, false}, {false, true, false}};
         assertEquals(Lava.NONE, Lava.pick(ground, beside));
     }
+
+    @Test
+    void keepOffTheEdgeAboveLava() {   // U4.5, run-34: zweimal von der Bruecke ins Lavameer
+        int none = Integer.MAX_VALUE;
+        assertTrue(Lava.keepOff(new int[]{none}, new int[]{33}));
+        assertTrue(Lava.keepOff(new int[]{40}, new int[]{33}), "Boden erst unter der Lava");
+        assertTrue(Lava.keepOff(new int[]{2}, new int[]{1}), "Lavasee gleich an der Kante");
+        assertTrue(Lava.keepOff(new int[]{none, 10}, new int[]{33, none}), "eine Saeule fuehrt hinein");
+        assertFalse(Lava.keepOff(new int[]{1, none}, new int[]{none, 33}), "er steht noch");
+        assertFalse(Lava.keepOff(new int[]{2}, new int[]{none}), "Stufe hinunter");
+        assertFalse(Lava.keepOff(new int[]{20}, new int[]{none}), "tief, aber keine Lava: wie bisher");
+        assertFalse(Lava.keepOff(new int[]{none}, new int[]{none}), "Leere: wie bisher");
+    }
 }

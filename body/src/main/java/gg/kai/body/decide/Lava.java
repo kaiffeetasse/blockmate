@@ -88,4 +88,20 @@ public final class Lava {
         }
         return NONE;
     }
+
+    /** So tief steigt er gewollt hinab (Baritone: hoechstens 3 Bloecke ohne Schaden). */
+    public static final int STEP_DOWN = 3;
+
+    /**
+     * U4.5: Darf er nicht ueber diese Kante? Je Saeule unter ihm die Tiefe bis zum Boden und bis zur Lava (1 ist
+     * direkt unter den Fuessen, {@link Integer#MAX_VALUE}: nichts davon). Haelt ihn eine Saeule, ist alles gut.
+     */
+    public static boolean keepOff(int[] ground, int[] lava) {
+        boolean lethal = false;
+        for (int i = 0; i < ground.length; i++) {
+            if (ground[i] <= STEP_DOWN && ground[i] < lava[i]) return false;
+            lethal |= lava[i] < ground[i];
+        }
+        return lethal;
+    }
 }

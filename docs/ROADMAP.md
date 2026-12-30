@@ -64,6 +64,11 @@ retreat wall); `Lava.mayDig` stops `DigTask` and `MineAndCollectTask` from break
 nothing to seal it with. Without the fix the scene dies in 10 s (`burned: 8`). Still open: U4.2 (fighting on an island
 in a lava lake), the water bucket rescue when already in lava, and a real run that proves U4.3 without the lab.
 
+**U4.5 (2026-12-30, green):** run-34 lost all its diamond gear by falling from y 64 into the lava sea, twice, each time one
+second after a new path. `LavaLedgeMixin` holds him at an edge above lava as if he were sneaking (`Lava.keepOff`, T1);
+lab 1 of 3 before, 8 of 8 after. Still open: a hit can knock him off, `EscapeFromLavaTask` hardly gets him out of a lava
+sea, and after a death he goes back to the Nether almost without gear (deaths 2 and 3 of run-34).
+
 **U4.2 (2026-12-24, green as coverage):** lab scene "Insel im Lavasee" (`body/lab/lava.py`, 5x5 stone island in a lava
 lake, zombie on it, order `kill zombie 1`): 8 of 8, 2-3 s, no damage. `Lava.mayFlee` (T1 in `LavaTest`) stops
 `RetreatTask` from fleeing when there is no land within `Lava.LOOK` steps; U2.2 retreat scenes still 2 of 2. Two

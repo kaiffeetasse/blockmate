@@ -164,3 +164,50 @@ def quench(lab) -> dict:
 
 
 QUENCH = {"Wasser in Lava": quench}
+
+
+# U4.5: run-34 fiel er zweimal von Hoehe 64 ins Lavameer, je eine Sekunde nach einem neuen Weg. Eine Schlucht, 31 breit,
+# 20 tief, unten Lava. Das Ziel wechselt mitten auf der Bruecke; ohne Wechsel kam er immer hinueber.
+BRIDGE = -40
+FAR = 30
+SWITCH = (1.7, 1.1, 2.3, 1.4, 2.9, 1.9)   # Sekunden bis zum naechsten Ziel
+ASIDE = (0, 2, -1, 3, -3)
+BRIDGE_SECONDS = 90
+
+
+def bridge(lab) -> dict:
+    stop(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
+           f"clear {BOT}", f"effect clear {BOT}", f"fill -6 {BRIDGE - 1} -4 -1 {BRIDGE - 1} 4 minecraft:stone",
+           f"tp {BOT} -3.5 {BRIDGE} 0.5 -90 0")
+    for x in (-16, 24):
+        lab.rc(f"fill {x} -61 -16 {x + 39} -61 16 minecraft:stone", f"fill {x} -60 -16 {x + 39} -60 16 minecraft:lava",
+               *(f"fill {x} -59 {z} {x + 39} {BRIDGE + 4} {z + 16} minecraft:air" for z in (-16, 0)))
+    lab.rc(f"fill -6 {BRIDGE - 1} -4 -1 {BRIDGE - 1} 4 minecraft:stone",
+           f"fill {FAR} {BRIDGE - 1} -4 {FAR + 6} {BRIDGE - 1} 4 minecraft:stone",
+           f"tp {BOT} -3.5 {BRIDGE} 0.5 -90 0", f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"give {BOT} minecraft:dirt 192", f"give {BOT} minecraft:stone_pickaxe")
+    time.sleep(1.5)
+    built = "passed" in lab.rc(f"execute if block 12 -60 0 minecraft:lava if block 12 {BRIDGE - 1} 0 minecraft:air")[0]
+    deaths, start, switch, orders = lab.deaths(BOT), time.time(), 0.0, 0
+    pos, fell, across = [-3.5, BRIDGE, 0.5], False, False
+    while time.time() - start < BRIDGE_SECONDS and not fell and not across:
+        if time.time() >= switch:
+            (lab.client / "altoclef/command.txt").write_text(f"@goto {FAR + 3} {BRIDGE} {ASIDE[orders % len(ASIDE)]}")
+            switch = time.time() + SWITCH[orders % len(SWITCH)]
+            orders += 1
+        time.sleep(0.2)
+        pos = [lab.number(BOT, f"Pos[{i}]") for i in range(3)]
+        fell = pos[1] < BRIDGE - 3 or lab.deaths(BOT) > deaths
+        across = pos[0] > FAR + 0.5 and pos[1] >= BRIDGE - 0.01
+    seconds = round(time.time() - start, 1)
+    stop(lab)
+    lab.rc(f"fill -6 {BRIDGE - 1} -4 {FAR + 6} {BRIDGE - 1} 4 minecraft:air", f"tp {BOT} 0.5 {BRIDGE} 0.5")
+    for x in (-16, 24):
+        lab.rc(f"fill {x} -61 -16 {x + 39} -61 16 minecraft:grass_block", f"fill {x} -60 -16 {x + 39} -60 16 minecraft:air")
+    lab.rc(f"tp {BOT} 0.5 {GROUND} 0.5")
+    return {"ok": built and across and not fell and orders >= 3, "built": built, "across": across, "fell": fell,
+            "orders": orders, "pos": [round(v, 1) for v in pos], "seconds": seconds}
+
+
+OVER = {"Bruecke ueber dem Lavameer": bridge}
