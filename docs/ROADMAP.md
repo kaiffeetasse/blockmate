@@ -178,6 +178,16 @@ instead of 343). Open from this run:
   the dimension).
 - After the death he needed about 50 minutes for new diamond gear and did not get back to the End.
 
+**Run-39 (89 min, standstill at y 50, E4 only):**
+- **He locks his only pickaxe away before the Nether** (`U6.3`): at 16 min diamond pickaxe, diamond sword and 3 diamonds
+  left the bag at once, no death. `Valuables` puts diamond tools into the chest, and `BeatMinecraftTask` has thrown iron and
+  stone pickaxes away as soon as he owned the diamond one, so nothing is left to dig with. Replayed twice with the same bag:
+  gone within seconds of "Going to Nether", found in his own chest. After that he wore out one stone pickaxe after the
+  other; the last one was gone at 62 min. Open.
+- **Then he stands still without a pickaxe:** the last 24 min within a few blocks in his own shaft, 265 cobblestone in the
+  bag, task "stone pickaxe at the crafting table". Suspected, not proven: a table within 40 blocks forbids building a new
+  one (`CraftInTableTask.getCostToMakeNew`), and he could not get up to the old one. World and client log are gone. Open.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light
