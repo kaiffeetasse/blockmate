@@ -59,6 +59,14 @@ public final class Stuck {
         return failedAttempts <= 0 ? OTHER_PATH : OTHER_GOAL;
     }
     /**
+     * U7.14 (run-39): Er braucht eine Spitzhacke, hat keine, ist unter der Erde und seit einer Minute nicht hoeher
+     * gekommen: von Hand nach oben graben, statt weiter einen Weg zu suchen.
+     */
+    public static boolean digUp(boolean wantsPickaxe, boolean hasPickaxe, boolean underground, long millisNotHigher) {
+        return wantsPickaxe && !hasPickaxe && underground && stuck(millisNotHigher);
+    }
+
+    /**
      * U7.9: Eine Inventaraenderung zaehlt erst, wenn sie SETTLE_MS lang steht. Run 21: beim Warten vor einem
      * Diamanten flackerte alle ~20 s ein Raw-Gold-Stueck ins Inventar und wieder heraus; jede Flackerei setzte
      * den Anker neu, die Stuck-Kette schwieg, und der Bot stand 7 Minuten still.

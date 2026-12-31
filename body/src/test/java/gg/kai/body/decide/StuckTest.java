@@ -68,4 +68,14 @@ class StuckTest {
         assertFalse(Stuck.settled(a, a, b, 5_000), "wieder weg: kein Fortschritt");
         assertFalse(Stuck.settled(b, a, "{dirt=5, raw_gold=2}", 5_000), "andere Aenderung als die schwebende");
     }
+
+    @Test
+    @DisplayName("U7.14 Lauf 39: ohne Hacke unter der Erde graebt er sich nach oben")
+    void digsUpWithoutPickaxe() {
+        assertTrue(Stuck.digUp(true, false, true, Stuck.LIMIT_MS));
+        assertFalse(Stuck.digUp(true, false, true, Stuck.LIMIT_MS - 1), "erst eine Minute normal versuchen");
+        assertFalse(Stuck.digUp(true, true, true, Stuck.LIMIT_MS), "mit Hacke findet er den Weg");
+        assertFalse(Stuck.digUp(true, false, false, Stuck.LIMIT_MS), "schon oben");
+        assertFalse(Stuck.digUp(false, false, true, Stuck.LIMIT_MS), "er will gar keine Hacke, z.B. im Haus");
+    }
 }

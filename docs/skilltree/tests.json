@@ -904,5 +904,11 @@
     "of": 8,
     "date": "2026-12-31",
     "note": "body/lab, scenarios: Einzige Hacke bleibt im Gepaeck"
+  },
+  "U7.14": {
+    "passed": 16,
+    "of": 16,
+    "date": "2026-12-31",
+    "note": "body/lab, scenarios: Baum oben, keine Hacke, Lava ueber ihm"
   }
 }

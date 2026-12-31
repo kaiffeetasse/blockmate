@@ -5,11 +5,15 @@ import adris.altoclef.Debug;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.tasksystem.TaskChain;
 import adris.altoclef.tasksystem.TaskRunner;
+import adris.altoclef.tasks.ResourceTask;
 import gg.kai.body.BreakOutTask;
+import gg.kai.body.DigUpTask;
 import gg.kai.body.decide.Stuck;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.math.Vec3d;
 
@@ -26,6 +30,9 @@ public class StuckChain extends SingleTaskChain {
 
     private static final float PRIORITY = 54;
     private static final long OVERRIDE_MS = 12_000L;
+    private static final long DIG_UP_MS = 15 * 60_000L;
+    private static final Item[] PICKAXES = {Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.GOLDEN_PICKAXE,
+            Items.IRON_PICKAXE, Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE};
 
     private Task observedTask;
     private Vec3d anchorPos;
@@ -35,6 +42,9 @@ public class StuckChain extends SingleTaskChain {
     private long lastProgressMs;
     private int attempts;
     private long overrideUntil;
+    /** U7.14: hoechster Stand ohne Spitzhacke unter der Erde und seit wann. */
+    private double highest;
+    private long highestSince;
 
     public StuckChain(TaskRunner runner) {
         super(runner);
@@ -83,6 +93,19 @@ public class StuckChain extends SingleTaskChain {
         return Stuck.settled(print, anchorPrint, pendingPrint, now - pendingSinceMs);
     }
 
+    /** U7.14: unabhaengig vom Steckenbleiben, denn in run-39 lief er im Kreis und galt nie als steckengeblieben. */
+    private boolean digsUp(AltoClef mod, Task task, long now) {
+        boolean has = mod.getItemStorage().hasItem(PICKAXES);
+        boolean underground = DigUpTask.underground(mod);
+        double y = mod.getPlayer().getY();
+        if (has || !underground || highestSince == 0 || y >= highest + 2) {
+            highest = y;
+            highestSince = now;
+        }
+        boolean wants = task.thisOrChildSatisfies(t -> t instanceof ResourceTask r && r.collects(PICKAXES));
+        return Stuck.digUp(wants, has, underground, now - highestSince);
+    }
+
     @Override
     public float getPriority() {
         if (!AltoClef.inGame()) return Float.NEGATIVE_INFINITY;
@@ -123,6 +146,13 @@ public class StuckChain extends SingleTaskChain {
             return Float.NEGATIVE_INFINITY;
         }
         Task task = user.getCurrentTask();
+        if (digsUp(mod, task, now)) {
+            Debug.logMessage("[stuck] keine Spitzhacke, kein Weg nach oben - graebt sich von Hand hoch");
+            setTask(new DigUpTask());
+            overrideUntil = now + DIG_UP_MS;
+            highestSince = 0;
+            return PRIORITY;
+        }
         Vec3d pos = player.getPos();
         String print = inventoryPrint(player);
         if (task != observedTask || anchorPos == null) {

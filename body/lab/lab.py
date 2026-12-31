@@ -57,6 +57,7 @@ import enchant
 import trade
 import fishing
 import animalcare
+import digup
 import discover
 import doorlever
 import netherportal
@@ -104,7 +105,7 @@ CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.5": retreat.OUT, "U2.3
           "B22.2": schematic.SCENES, "B22.3": schematic.CHAT,
           "B2.1": wait.WAIT, "B2.2": wait.COME, "B3.2": guard.SCENES,
           "B4.2": forest.SCENES, "B4.4": forest.WHOLE, "B4.5": forest.ONE_BY_ONE, "U8.3": hunger.SCENES, "E2.4": smelt.SCENES, "U9.3": sleep.SCENES, "U12.5": wear.SCENES, "B19.3": place.SCENES, "U3.3": kill.SCENES, "B21.3": answers.SCENES, "E1.4": tree.SCENES, "B4.3": tree.PLANT, "E2.5": dye.SCENES, "B7.3": milk.SCENES, "B2.3": animal.SCENES, "B2.4": jump.SCENES, "B9.3": chestlook.LOOK, "B8.3": chestlook.SORT, "B6.3": farm.SCENES, "B19.4": dig.SCENES, "B12.3": shape.SCENES, "B10.3": netherportal.SCENES, "B19.5": doorlever.SCENES, "B2.5": discover.SCENES, "B7.4": animalcare.SCENES, "M3.3": fishing.SCENES, "M5.4": trade.SCENES, "B14.2": light.SCENES,
-          "M6.4": enchant.SCENES, "M8.4": brew.SCENES, "A1": agentflow.SCENES, "A2": agentflow.HYBRID, "U7.2": stuck.SCENES, "U7.3": survive.BREAK_OUT, "U7.5": survive.CREVICE, "B13.3": repair.SCENES, "B2.6": boat.SCENES, "B2.7": horse.SCENES, "U5.2": respawn.BACK, "U5.3": respawn.SCENES, "U5.4": respawn.AGAIN, "U5.5": respawn.ATTACKED,
+          "M6.4": enchant.SCENES, "M8.4": brew.SCENES, "A1": agentflow.SCENES, "A2": agentflow.HYBRID, "U7.2": stuck.SCENES, "U7.14": digup.DIG_UP, "U7.3": survive.BREAK_OUT, "U7.5": survive.CREVICE, "B13.3": repair.SCENES, "B2.6": boat.SCENES, "B2.7": horse.SCENES, "U5.2": respawn.BACK, "U5.3": respawn.SCENES, "U5.4": respawn.AGAIN, "U5.5": respawn.ATTACKED,
           "U4.2": lava.ISLAND, "U4.4": lava.QUENCH, "U4.5": lava.OVER, "U6.2": values.SECURE, "U6.3": values.SECURE, "U6.4": values.KEEP, "U4.3": lava.SEAL, "B25.2": standby.SAFE, "B25.3": standby.FIELD, "B25.4": standby.TREES, "E10.3": dragon.SCENES, "E10.4": dragon.SITTING, "E10.6": dragon.ON_TOWER, "U9.2": night.SCENES, "U9.4": bed.SCENES, "U10.2": creeper.SCENES, "U11.1": water.SCENES, "U11.2": fire.SCENES, "U11.3": fall.SCENES, "U11.4": bank.SCENES, "U12.2": armor.SCENES_BEST, "U7.10": hiccup.SCENES, "U7.11": portalfloor.SCENES, "U7.12": swing.SCENES, "U7.13": fortress.SCENES,
           "E7.3": eyes.SCENES, "E7.2": barter.SCENES, "E7.1": enderman.PEARLS, "E8.2": stronghold.SCENES,
           "E8.3": stronghold.ENTER}

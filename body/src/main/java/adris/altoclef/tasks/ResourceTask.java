@@ -53,6 +53,11 @@ public abstract class ResourceTask extends Task implements ITaskCanForce {
     private Dimension targetDimension;
     private BlockPos mineLastClosest = null;
 
+    /** U7.14: ist eines davon das, was er gerade besorgt? */
+    public boolean collects(net.minecraft.item.Item... items) {
+        return Arrays.stream(itemTargets).anyMatch(target -> Arrays.stream(items).anyMatch(target::matches));
+    }
+
     public ResourceTask(ItemTarget[] itemTargets) {
         this.itemTargets = itemTargets;
         pickupTask = new PickupDroppedItemTask(this.itemTargets, true);

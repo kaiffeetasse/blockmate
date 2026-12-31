@@ -63,6 +63,8 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 | Ancient debris (Nether) | 15 |
 
 - Never dig straight down, use stairs.
+- Digging up: gravel, sand, water and lava above come down on you. Go around them. Without a pickaxe it works by hand too,
+  only slowly (guides: Sportskeeda, wikiHow; checked December 2026). In our lab 24 blocks of stone took 3 to 4 minutes.
 - Pickaxe uses (blocks until it breaks): wood 59, gold 32, stone 131, iron 250, diamond 1561, netherite 2031.
   (minecraft.wiki, Pickaxe; checked December 2026)
 - Main tunnel with side tunnels. 5 to 6 blocks of wall in between give the most per block mined.

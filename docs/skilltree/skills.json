@@ -425,7 +425,8 @@
     "U7.10": "T2 the server hangs for seconds: goto is only done once the server has confirmed the arrival",
     "U7.11": "T2 no floor beside the portal in the Nether: place it from inside and walk on",
     "U7.12": "T2 torn between two goals: stick with one instead of swinging back and forth",
-    "U7.13": "T2 blaze rods done, warped forest not found yet: keep searching instead of turning back to the old fortress"
+    "U7.13": "T2 blaze rods done, warped forest not found yet: keep searching instead of turning back to the old fortress",
+    "U7.14": "T2 deep in rock without a pickaxe: dig up by hand, around lava"
    }
   },
   {

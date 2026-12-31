@@ -60,6 +60,8 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | A search that starts at a block must also check that block. `Forester.next` left out the log it was aiming at, jumped upwards and then moved to the next tree | `B4.5` |
 | An ability with many lab tests is not a shared file. `affected.py` counted the expanded lab tests, and "B4" with four tests fell back to the smoke tests | `B4` |
 | Water with a steep bank was a trap for the old bot. AltoClef digs its way up a dirt bank 3 blocks high, with bare hands in up to 35 s. Not tested: a stone bank without a pickaxe | `U11.4` |
+| Without a pickaxe the path search from deep in the rock ends after 2 s without a path, and he stands still (run 39). Aim for the block right above him instead, step by step. A lab scene for this needs a wide cave, in a narrow block of stone the search is done in time | `U7.14` |
+| The server never sends the client the height map `MOTION_BLOCKING_NO_LEAVES`, its value there is unreliable. With it he mostly did not start digging, or kept climbing far above the surface. Use `MOTION_BLOCKING` and look at the blocks | `U7.14` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
 | Keep at least 3 blocks distance when pouring, behind a corner. Check line of sight first, not just distance | `E5.2` |

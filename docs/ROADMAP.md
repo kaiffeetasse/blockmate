@@ -192,7 +192,9 @@ instead of 343). Open from this run:
   `DestroyBlockTask` drops the tree as unreachable and takes the next one. `StuckChain` fired 5 times, but `BreakOutTask`
   got him nowhere. Same world and spot with a stone pickaxe: 8 paths, at the surface after about 100 s. The table within
   40 blocks was not the cause: walled in with stone in the flat lab he digs up to it by hand in 3 min. That run-39 hung
-  for the same reason is likely, not proven (log gone). Open.
+  for the same reason is likely, not proven (log gone). Fixed (`U7.14`, old code 0 of 2, new 16 of 16): after a minute
+  without getting higher he digs up by hand, block by block, and at the surface forgets which trees were unreachable from
+  below. Same world and spot: at the surface after about 220 s. Not yet confirmed in a full run.
 
 ### B14 Light up the area (done in tests)
 

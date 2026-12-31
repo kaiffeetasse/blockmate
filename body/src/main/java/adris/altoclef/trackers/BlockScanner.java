@@ -80,6 +80,11 @@ public class BlockScanner {
     }
 
 
+    /** U7.14: aus der Tiefe war kein Baum erreichbar, oben schon. */
+    public void forgetUnreachable() {
+        blacklist.clear();
+    }
+
     public boolean isUnreachable(BlockPos pos) {
         return blacklist.unreachable(pos);
     }
