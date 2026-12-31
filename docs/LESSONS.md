@@ -50,6 +50,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | "Progress" by inventory must count items per kind. Moving them between slots looked like progress, and run 11 stood still for 12 minutes | `U7.2` |
 | While the server hangs, the client walks on through blocks only it has broken and sees itself at the goal. A `goto` was "done" and the bot stood in the pool. Ask the server after arriving, its answer comes after any correction | `U7.10` |
 | Never compare two compass angles with `<`: they jump from +180 to -180 degrees in the north. With a stronghold due north a good eye throw was rejected and one more eye spent. Compute the crossing and check that it lies ahead | `E8.1` |
+| `setblock end_portal_frame` faces north by default. A ring with all twelve eyes but frames not all facing inward stays inactive and no portal blocks appear; the lab scene has to set `facing` per side | `E8.3` |
 | In a lab scene read one state with one query. "Is it alive?" and then "how much health?" aborts the lab when it dies in between | `U13.3` |
 | Baritone's builder reads a step after the end of the path and crashes the whole game (full run, after 28 min). `BuilderPathEndMixin` skips it; a random crash is proven by building its state in the lab, not by waiting for it | full run 2026-12-30 |
 | While bridging, Baritone hangs over the edge sneaking. If a task drops the way at that moment, all keys are released and he slides off. A lab scene with one fixed goal never showed it; changing the goal halfway did | `U4.5` |

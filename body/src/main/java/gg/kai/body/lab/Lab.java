@@ -58,6 +58,7 @@ public final class Lab {
             if (command.startsWith("schnellreise ")) fastTravel(command.split(" "));
             else if (command.startsWith("tauschen ")) barter(Integer.parseInt(command.split(" ")[1]));
             else if (command.startsWith("festung ")) stronghold(command.split(" "));
+            else if (command.equals("endportal")) AltoClef.getInstance().runUserTask(new gg.kai.body.EnterEndPortalTask());
             else if (command.equals("drache")) AltoClef.getInstance().runUserTask(new KillEnderDragonTask());
             else AltoClef.getCommandExecutor().execute(command);
         } catch (IOException e) {

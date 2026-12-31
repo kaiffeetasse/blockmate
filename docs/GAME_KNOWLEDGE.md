@@ -104,6 +104,7 @@ Wood, stone, iron (bucket, shield, armor), bed, food, diamond, Nether (blaze rod
 stronghold, crystals, dragon.
 
 - 1 block in the Nether is 8 in the overworld.
+- End portal: 12 frames in a 5x5 ring without the corners. Each frame has a `facing`, and all 12 must face inward (the three on the north side face south); only then does the twelfth eye of ender turn the inner 3x3 into portal blocks that take the player to the End. A ring with the wrong facing stays inactive with all eyes in place. (minecraft.wiki, End portal frame; checked 31.12.2026)
 - Nether portal: a survival player stands in it for 80 ticks (4 s) before travelling; arriving in the Nether, an existing portal within 16 blocks of the converted spot is used. (minecraft.wiki, Nether portal; checked December 2026)
 - One piece of gold armor keeps piglins peaceful.
 - Dropped items lie for 5 minutes (6000 ticks) and only despawn while their chunk is loaded. That is the clock for any trip back to a death spot; a different dimension (Nether, 8 blocks there per block here) does not fit into it on foot (U5.1).

@@ -892,5 +892,11 @@
     "of": 2,
     "date": "2026-12-31",
     "note": "body, BreathTest, kein Obsidian auf der Flucht und neu planen, wenn er nicht vorankommt"
+  },
+  "E8.3": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-31",
+    "note": "body/lab, scenarios: Endportal"
   }
 }

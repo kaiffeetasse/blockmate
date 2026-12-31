@@ -29,6 +29,13 @@ def pos(lab) -> list[float]:
     return [float(n) for n in re.findall(r"(-?[\d.]+)d", answer)]
 
 
+def facing(x: int, z: int) -> str:
+    """E8.3: Alle 12 Rahmen muessen nach innen sehen, sonst bleibt der Ring mit 12 Augen inaktiv."""
+    if abs(z - Z) == 2:
+        return "south" if z < Z else "north"
+    return "east" if x < X else "west"
+
+
 def build(lab) -> list[str]:
     slabs = [f"fill 50 {low} -8 215 {low + 8} 8 minecraft:stone" for low in range(-60, -7, 9)]
     return lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
@@ -36,7 +43,7 @@ def build(lab) -> list[str]:
                   *slabs, "fill 50 -6 -8 215 -1 8 minecraft:stone",
                   f"fill {X - 5} {FLOOR} {Z - 5} {X + 5} {FLOOR} {Z + 5} minecraft:stone_bricks",
                   f"fill {X - 5} {FLOOR + 1} {Z - 5} {X + 5} {FLOOR + 5} {Z + 5} minecraft:air",
-                  *(f"setblock {x} {FLOOR} {z} minecraft:end_portal_frame" for x, z in FRAMES),
+                  *(f"setblock {x} {FLOOR} {z} minecraft:end_portal_frame[facing={facing(x, z)}]" for x, z in FRAMES),
                   f"clear {BOT}", f"tp {BOT} {START + 0.5} 0 0.5 0 0",
                   f"give {BOT} minecraft:diamond_pickaxe", f"give {BOT} minecraft:cooked_beef 16")
 
@@ -70,4 +77,40 @@ def dig(lab) -> dict:
             "seconds": round(time.time() - start, 1)}
 
 
+def dim(lab) -> str:
+    answer = lab.rc(f"data get entity {BOT} Dimension")[0]
+    return answer.rsplit(":", 1)[-1].strip('" \n')
+
+
+def eyed(lab) -> int:
+    return sum("passed" in lab.rc(f"execute if block {x} {FLOOR} {z} minecraft:end_portal_frame[eye=true]")[0]
+               for x, z in FRAMES)
+
+
+def enter(lab) -> dict:
+    """E8.3: in der Portal-Kammer mit zwoelf Augen alle Rahmen fuellen und durch das Portal gehen."""
+    stop(lab)
+    build(lab)
+    lab.rc(f"fill {X - 1} {FLOOR} {Z - 1} {X + 1} {FLOOR} {Z + 1} minecraft:air",
+           f"clear {BOT}", f"give {BOT} minecraft:ender_eye {len(FRAMES)}",
+           f"tp {BOT} {X + 0.5} {FLOOR} {Z + 0.5} 0 0")
+    time.sleep(1)
+    before = eyed(lab)
+    deaths, start = lab.deaths(BOT), time.time()
+    send(lab, "endportal")
+    where = dim(lab)
+    while time.time() - start < SECONDS:
+        time.sleep(1)
+        where = dim(lab)
+        if where == "the_end" or lab.deaths(BOT) > deaths:
+            break
+    eyes, portal = eyed(lab), "passed" in lab.rc(f"execute if block {X} {FLOOR} {Z} minecraft:end_portal")[0]
+    died = lab.deaths(BOT) > deaths
+    stop(lab)
+    return {"ok": where == "the_end" and portal and eyes == len(FRAMES) and before == 0 and not died,
+            "dim": where, "eyes": eyes, "portal": portal, "before": before, "died": died,
+            "seconds": round(time.time() - start, 1)}
+
+
 SCENES = {"Steinberg": dig}
+ENTER = {"Endportal": enter}
