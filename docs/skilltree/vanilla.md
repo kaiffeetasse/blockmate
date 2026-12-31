@@ -101,7 +101,7 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (5 played)
 - ✅ `E9.1` T1 check equipment: bow, 64 arrows, food, blocks, water bucket (1 of 1, 2026-12-18)
 - ✅ `E9.2` T1 which crystal first, from where to shoot (1 of 1, 2026-12-16)
 - ✅ `E9.3` T2 shoot a crystal on a tower 30 blocks high (24 of 24, 2026-12-16)
-- ✅ `E9.4` T2 crystal in a cage: build up, destroy, get down safely (24 of 24, 2026-12-16)
+- ✅ `E9.4` T2 crystal in a cage: build up, destroy, get down safely (24 of 24, 2026-12-31)
 
 ### E10 Dragon
 

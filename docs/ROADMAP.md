@@ -170,8 +170,9 @@ instead of 343). Open from this run:
   only one), now 8 of 8. Replaying the saved End showed two more ways to die at the foot of the tower (`E10.7`, T1): he dug
   through the obsidian tower (9 s per block) and followed an old path that started elsewhere. There 3 deaths in 8
   rounds before, 0 in 8 now. Not yet confirmed in a full run.
-- **Stays on the tower after the last crystal:** `E9.4` is red (0 of 3), also without the breath fix. `KillEnderDragonTask`
-  drops the crystal task as soon as no crystal is alive (since `E10.2`), so he never climbs down. Open.
+- **Stays on the tower after the last crystal** (`E9.4`): fixed. `KillEnderDragonTask` dropped the crystal task as soon as
+  no crystal was alive (since `E10.2`), so he never climbed down. Lab before: 0 of 3, now 8 of 8 in all three scenes. Full
+  runs were not affected: there `BeatMinecraftTask` runs the crystal task itself and waits until it is finished.
 - **Drowned with a trident:** killed in the water at 11.6 health by three hits within 30 seconds.
 - **Night in the nether:** he walled himself in for more than 5 minutes "until morning" (`NightChain` does not check
   the dimension).

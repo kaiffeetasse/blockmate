@@ -130,7 +130,8 @@ public class KillEnderDragonTask extends Task {
         }
 
         // Crystals heal the dragon (E10.2), so they go first and nothing attacks while one is left.
-        if (!Dragon.attack(aliveCrystals(mod))) {
+        // E9.4: the task is only finished once he is back on the ground, not when the last crystal is gone.
+        if (!Dragon.attack(aliveCrystals(mod)) || !crystalsTask.isFinished()) {
             setDebugState("Destroying crystals");
             return crystalsTask;
         }
