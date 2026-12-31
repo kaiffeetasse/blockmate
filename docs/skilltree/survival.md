@@ -58,6 +58,7 @@ Why: Run 1: 14 eyes of ender lost in lava
 - ✅ `U6.1` T1 what stays in the chest, what comes along? (1 of 1, 2026-12-24)
 - ✅ `U6.2` T2 fill the chest and find it again (8 of 8, 2026-12-24)
 - ✅ `U6.3` T2 before going to the nether: valuables in the chest by himself (8 of 8, 2026-12-24)
+- ✅ `U6.4` T2 the only pickaxe and sword stay with him on the way to the nether (8 of 8, 2026-12-31)
 
 ### U7 Recognize being stuck
 

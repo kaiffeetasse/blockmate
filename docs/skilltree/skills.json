@@ -402,7 +402,8 @@
    "checks": {
     "U6.1": "T1 what stays in the chest, what comes along?",
     "U6.2": "T2 fill the chest and find it again",
-    "U6.3": "T2 before going to the nether: valuables in the chest by himself"
+    "U6.3": "T2 before going to the nether: valuables in the chest by himself",
+    "U6.4": "T2 the only pickaxe and sword stay with him on the way to the nether"
    }
   },
   {

@@ -100,7 +100,7 @@ only a real run shows.
 
 **Problem:** run 1 lost 14 eyes of ender in lava, run-28 the diamond pickaxe and 140 deepslate.
 **Done:** `U6.1` (T1 `ValuablesTest`) `decide/Valuables`: eyes of ender, pearls, blaze rods and powder, diamonds,
-emeralds, diamond tools, obsidian stay in the chest; food, torches, bucket, iron tools come along.
+emeralds, diamond tools (only if he has the same one of iron, `U6.4`), obsidian stay in the chest; food, torches, bucket, iron tools come along.
 `U6.2` (T2, scene "Wertsachen in die Truhe", 8 of 8) body command `secure` (`SecureValuablesTask` over
 `StoreNearbyTask`): puts those items into his own chest (places one with the chest item), keeps food, torches,
 water bucket and iron pickaxe, and takes the eyes out of the same chest again. Started through the body API and
@@ -183,7 +183,8 @@ instead of 343). Open from this run:
   left the bag at once, no death. `Valuables` puts diamond tools into the chest, and `BeatMinecraftTask` has thrown iron and
   stone pickaxes away as soon as he owned the diamond one, so nothing is left to dig with. Replayed twice with the same bag:
   gone within seconds of "Going to Nether", found in his own chest. After that he wore out one stone pickaxe after the
-  other; the last one was gone at 62 min. Open.
+  other; the last one was gone at 62 min. Fixed (`U6.4`): a diamond tool only goes into the chest if the same one of iron
+  is in the bag. The price: if he dies in the Nether, the diamond pickaxe can be lost. Not yet confirmed in a full run.
 - **Then he stands still without a pickaxe:** the last 24 min within a few blocks in his own shaft, 265 cobblestone in the
   bag, task "stone pickaxe at the crafting table". Suspected, not proven: a table within 40 blocks forbids building a new
   one (`CraftInTableTask.getCostToMakeNew`), and he could not get up to the old one. World and client log are gone. Open.

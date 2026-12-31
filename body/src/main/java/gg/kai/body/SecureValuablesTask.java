@@ -7,14 +7,15 @@ import gg.kai.body.decide.Valuables;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
 
 /**
- * U6: Wertvolles in die Truhe legen, bevor es auf eine gefaehrliche Reise geht. Jede Art nacheinander
+ * U6 (U6.2, U6.3, U6.4): Wertvolles in die Truhe legen, bevor es auf eine gefaehrliche Reise geht. Jede Art nacheinander
  * ueber StoreNearbyTask (eigene Truhe, sonst eine neue), die letzte Stelle merkt der Task sich.
  */
 public class SecureValuablesTask extends Task {
@@ -30,15 +31,16 @@ public class SecureValuablesTask extends Task {
 
     /** Was aus dem Inventar in die Truhe geht (decide/Valuables). */
     public static ItemTarget[] valuables(AltoClef mod) {
-        Set<Item> seen = new HashSet<>();
-        List<ItemTarget> found = new ArrayList<>();
+        Map<String, Item> bag = new LinkedHashMap<>();
         for (ItemStack stack : mod.getItemStorage().getItemStacksPlayerInventory(true)) {
-            if (stack.isEmpty()) continue;
-            Item item = stack.getItem();
-            if (Valuables.goesToChest(net.minecraft.registry.Registries.ITEM.getId(item).getPath()) && seen.add(item)) {
+            if (!stack.isEmpty()) bag.put(Registries.ITEM.getId(stack.getItem()).getPath(), stack.getItem());
+        }
+        List<ItemTarget> found = new ArrayList<>();
+        bag.forEach((path, item) -> {
+            if (Valuables.goesToChest(path, bag.keySet())) {
                 found.add(new ItemTarget(item, mod.getItemStorage().getItemCount(item)));
             }
-        }
+        });
         return found.toArray(ItemTarget[]::new);
     }
 

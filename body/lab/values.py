@@ -128,3 +128,35 @@ def risky_trip(lab) -> dict:
 
 
 SECURE = {"Wertsachen in die Truhe": security, "Wertsachen vor dem Nether": risky_trip}
+
+
+def only_tools(lab) -> dict:
+    """U6.4 (run-39): the diamonds go into the chest, the only pickaxe and the only sword stay with him."""
+    from talk import amount, ask, prepare
+
+    kai = prepare(lab)
+    lab.rc("gamerule doDaylightCycle false", "time set day")
+    lab.rc(f"give {BOT} minecraft:diamond_pickaxe 1", f"give {BOT} minecraft:diamond_sword 1",
+           f"give {BOT} minecraft:diamond 3", f"give {BOT} minecraft:chest 1", f"give {BOT} minecraft:bread 8")
+    time.sleep(1)
+    start = time.time()
+    try:
+        ask(kai, "geh in den nether", "On it", 10)
+    except Exception:
+        pass
+    spot, diamonds = None, -1
+    while time.time() - start < 90 and diamonds != 3:
+        time.sleep(0.5)
+        spot = chest_pos(lab)
+        diamonds = content(lab, spot, "diamond") if spot else -1
+    seconds = round(time.time() - start, 1)
+    time.sleep(5)  # the tools would follow right after the diamonds
+    pickaxe, sword = amount(lab, BOT, "diamond_pickaxe"), amount(lab, BOT, "diamond_sword")
+    stop(lab)
+    time.sleep(1)
+    reset(lab)
+    return {"ok": diamonds == 3 and pickaxe == 1 and sword == 1, "chest": list(spot) if spot else None,
+            "diamonds": diamonds, "pickaxe_in_bag": pickaxe, "sword_in_bag": sword, "seconds": seconds}
+
+
+KEEP = {"Einzige Hacke bleibt im Gepaeck": only_tools}

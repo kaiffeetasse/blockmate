@@ -32,6 +32,12 @@ public final class Valuables {
         return staysInChest(itemPath) && !comesAlong(itemPath);
     }
 
+    /** U6.4 (Lauf 39): Ein Diamantwerkzeug bleibt nur zurueck, wenn das gleiche aus Eisen im Gepaeck ist. */
+    public static boolean goesToChest(String itemPath, Set<String> bag) {
+        return goesToChest(itemPath)
+                && (!itemPath.startsWith("diamond_") || bag.contains(itemPath.replace("diamond_", "iron_")));
+    }
+
     /** U6.3: vor einer gefaehrlichen Reise von sich aus sichern - nicht, wenn schon gesichert oder nichts da ist. */
     public static boolean beforeRiskyTrip(boolean riskyTrip, boolean hasValuables, boolean canStore, boolean alreadySecured) {
         return riskyTrip && hasValuables && canStore && !alreadySecured;

@@ -3,6 +3,7 @@ package gg.kai.body.decide;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -31,6 +32,16 @@ class ValuablesTest {
         assertFalse(Valuables.goesToChest("water_bucket"));
         assertFalse(Valuables.goesToChest("iron_pickaxe"));
         assertFalse(Valuables.goesToChest("stick"), "wertlos: bleibt, wo es ist");
+    }
+
+    @Test
+    @DisplayName("U6.4: die einzige Hacke und das einzige Schwert kommen mit (Lauf 39)")
+    void onlyToolComesAlong() {
+        assertFalse(Valuables.goesToChest("diamond_pickaxe", Set.of("diamond_pickaxe", "diamond", "stone_pickaxe")));
+        assertFalse(Valuables.goesToChest("diamond_sword", Set.of("diamond_sword", "iron_pickaxe")));
+        assertTrue(Valuables.goesToChest("diamond_pickaxe", Set.of("diamond_pickaxe", "iron_pickaxe")), "die eiserne reicht");
+        assertTrue(Valuables.goesToChest("diamond", Set.of("diamond", "diamond_pickaxe")));
+        assertFalse(Valuables.goesToChest("cooked_beef", Set.of("cooked_beef")));
     }
 
     @Test

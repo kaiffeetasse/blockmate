@@ -898,5 +898,11 @@
     "of": 8,
     "date": "2026-12-31",
     "note": "body/lab, scenarios: Endportal"
+  },
+  "U6.4": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-31",
+    "note": "body/lab, scenarios: Einzige Hacke bleibt im Gepaeck"
   }
 }
