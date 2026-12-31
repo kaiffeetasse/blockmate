@@ -330,3 +330,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-37 | 2026-12-30 | 1.21.1, body 8dc13ba | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 52 min |
 | run-38 | 2026-12-30 | 1.21.1, body 20f3d26 | E1, E2, E3, E4, E5, E6, E7, E8 | was killed by Ender Dragon using magic; was impaled by Drowned | yes | ended after 150 min |
 | run-39 | 2026-12-31 | 1.21.1, body 33811c8 | E1, E2, E3, E4 | none | yes | standstill after 89 min |
+| run-40 | 2026-12-31 | 1.21.1, body be921e2 | E1, E2 | none | yes | standstill after 13 min |
