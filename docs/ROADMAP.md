@@ -165,9 +165,13 @@ still unproven outside the lab.
 bow, then dead; ended by the time limit (150 minutes). The search in the nether did not hang again (`U7.13`: 5 searches
 instead of 343). Open from this run:
 - **Dragon breath on his own tower:** while building up to a crystal (height 73) he stood in the breath for 4 seconds
-  without moving, 19.7 to 0. The breath escape had control, but the log shows no path search in that time. Likely cause,
-  not reproduced: it may not place blocks, and from the tower there is no way down that Baritone accepts. The lab scenes
-  for `E10.3` only play on flat ground.
+  without moving, 19.7 to 0. Fixed (`E10.6`): it was not his first cloud of the fight. The escape task still held the goal
+  of the first one, long reached, counted as finished and never ran. Lab before: 1 of 3 with a second cloud (3 of 3 with
+  only one), now 8 of 8. Replaying the saved End showed two more ways to die at the foot of the tower (`E10.7`, T1): he dug
+  through the obsidian tower (9 s per block) and followed an old path that started elsewhere. There 3 deaths in 8
+  rounds before, 0 in 8 now. Not yet confirmed in a full run.
+- **Stays on the tower after the last crystal:** `E9.4` is red (0 of 3), also without the breath fix. `KillEnderDragonTask`
+  drops the crystal task as soon as no crystal is alive (since `E10.2`), so he never climbs down. Open.
 - **Drowned with a trident:** killed in the water at 11.6 health by three hits within 30 seconds.
 - **Night in the nether:** he walled himself in for more than 5 minutes "until morning" (`NightChain` does not check
   the dimension).

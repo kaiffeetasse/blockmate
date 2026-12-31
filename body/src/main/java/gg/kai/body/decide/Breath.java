@@ -26,4 +26,14 @@ public final class Breath {
     public static boolean foreignGoal(boolean processActive, boolean ours) {
         return processActive && !ours;
     }
+
+    /** E10.7: Lohnt sich das Graben auf der Flucht? Haerte 50 (Obsidian) dauert mit der Diamantspitzhacke 9 s. */
+    public static boolean diggable(float hardness) {
+        return hardness <= 5;
+    }
+
+    /** E10.7: Im Atem und seit der letzten Rechnung keinen Block weit gekommen: der Weg passt nicht mehr zum Ort. */
+    public static boolean stalled(boolean touchingBreath, double movedBlocks) {
+        return touchingBreath && movedBlocks < 1;
+    }
 }

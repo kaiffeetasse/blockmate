@@ -10,6 +10,7 @@ import baritone.api.pathing.goals.Goal;
 import baritone.api.pathing.goals.GoalRunAway;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 
 import java.util.HashSet;
 
@@ -40,6 +41,7 @@ public class DragonBreathTracker {
     private class RunAwayFromDragonsBreathTask extends CustomBaritoneGoalTask {
 
         private long lastGoalMs;
+        private Vec3d lastGoalAt = Vec3d.ZERO;
 
         @Override
         protected Task onTick() {
@@ -53,9 +55,15 @@ public class DragonBreathTracker {
                 }
             }
             // E10.5: Ziel neu rechnen, wenn es erreicht ist oder der Atem wieder auf ihm steht.
-            if (cachedGoal == null || gg.kai.body.decide.Breath.refreshGoal(isFinished(), touching, now - lastGoalMs)) {
+            boolean reached = cachedGoal != null && cachedGoal.isInGoal(mod.getPlayer().getBlockPos());
+            if (cachedGoal == null || gg.kai.body.decide.Breath.refreshGoal(reached, touching, now - lastGoalMs)) {
+                // E10.7: ein alter Weg, der woanders beginnt, hielt ihn 3 s im Atem fest.
+                if (gg.kai.body.decide.Breath.stalled(touching, mod.getPlayer().getPos().distanceTo(lastGoalAt))) {
+                    mod.getClientBaritone().getPathingBehavior().forceCancel();
+                }
                 cachedGoal = newGoal(mod);
                 lastGoalMs = now;
+                lastGoalAt = mod.getPlayer().getPos();
             }
             // E10.5: ein fremdes, liegengebliebenes Ziel (Rail-Task auf den Brunnen) haelt Baritones Prozess
             // "aktiv"; CustomBaritoneGoalTask setzt sein Ziel dann nie (Run 23: 10 s im Atem, kein A* im Log).
@@ -73,6 +81,11 @@ public class DragonBreathTracker {
 
             botBehaviour.push();
             botBehaviour.setBlockPlacePenalty(Double.POSITIVE_INFINITY);
+            // E10.7: neben einem Kristallturm grub er sich durch den Obsidian. So lange lebt keiner im Atem.
+            botBehaviour.avoidBlockBreaking(pos -> {
+                var world = AltoClef.getInstance().getWorld();
+                return !gg.kai.body.decide.Breath.diggable(world.getBlockState(pos).getHardness(world, pos));
+            });
             // do NOT ever wander
             checker = new MovementProgressChecker((int) Float.POSITIVE_INFINITY);
         }
@@ -81,6 +94,15 @@ public class DragonBreathTracker {
         protected void onStop(Task interruptTask) {
             super.onStop(interruptTask);
             AltoClef.getInstance().getBehaviour().pop();
+        }
+
+        /**
+         * E10.6: nie fertig, die Abwehrkette beendet die Flucht selbst. Sonst galt bei der naechsten Wolke noch das
+         * erreichte Ziel der letzten, die Aufgabe lief nicht an, und er stand bis zum Tod im Atem (run-38).
+         */
+        @Override
+        public boolean isFinished() {
+            return false;
         }
 
         @Override

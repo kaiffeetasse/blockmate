@@ -13,6 +13,7 @@ import math
 import re
 import time
 
+import crystal
 from portal import BOT, send, where
 
 TIMEOUT = 40
@@ -164,5 +165,60 @@ def breath_fight(lab) -> dict:
     return {**judge_breath_fight(lowest, died, breath), "seconds": round(time.time() - start, 1)}
 
 
+TOWER = 34           # so hoch ist der Turm mit dem Kristall
+CAUGHT = 12          # so hoch steht er auf seiner eigenen Saeule, wenn der Atem kommt (run-38)
+WATCH = 15           # so lange wird danach gemessen, die Wolke steht laenger
+# Wie nach einem Feuerball des Drachen: Radius 3, waechst, 30 s, Schaden II. Der Besitzer lebt, sonst zaehlt "easy" nicht.
+OWNER = '{UUID:[I;11,38,10,6],Invulnerable:1b,NoGravity:1b}'
+FIREBALL = ('{Owner:[I;11,38,10,6],Radius:3f,RadiusPerTick:0.0067f,Duration:600,ReapplicationDelay:20,WaitTime:0,'
+            'Particle:{type:"minecraft:dragon_breath"},'
+            'potion_contents:{custom_effects:[{id:"minecraft:instant_damage",amplifier:1b,duration:1}]}}')
+
+
+def judge_tower(lowest: float, died: bool, caught: bool) -> dict:
+    """Gruen: der Atem hat ihn auf der Saeule erwischt, er lebt und verlor hoechstens BREATH_LOSS (Sturz inklusive)."""
+    lost = 20.0 - lowest
+    return {"ok": caught and not died and 0 < lost <= BREATH_LOSS, "caught": caught, "died": died, "lost": round(lost, 1)}
+
+
+def breath_on_tower(lab) -> dict:
+    """E10.6, run-38: beim Hochbauen zu einem Kristall stand er 4 s reglos im Atem, 19,7 auf 0. Es war seine
+    zweite Wolke: das Fluchtziel der ersten galt noch und war hier laengst erreicht. Aus der ersten kam er heraus."""
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", f"clear {BOT}", f"effect clear {BOT}", "forceload add -24 -20 24 84")
+    lab.wait(lambda: "passed" in lab.rc("execute if loaded -24 0 -20 if loaded 24 0 84")[0], 60, "Labor laedt nicht")
+    lab.rc("kill @e[type=!player]", *crystal.CLEAN, "kill @e[type=!player]", f"tp {BOT} 0 -60 2 0 0",
+           "gamerule naturalRegeneration false", f"effect give {BOT} minecraft:instant_health 1 10 true",
+           f"effect give {BOT} minecraft:saturation 1 20 true",
+           *(f"give {BOT} minecraft:{item}" for item in crystal.KIT if "bow" not in item and "arrow" not in item),
+           *(f"item replace entity {BOT} armor.{slot} with minecraft:{item.replace('iron', 'diamond')}"
+             for slot, item in crystal.ARMOR.items()),
+           *crystal.tower(TOWER, 4, False), f"summon minecraft:armor_stand 20 -60 -10 {OWNER}")
+    time.sleep(2)
+    lab.rc("difficulty easy")
+    deaths, start, caught = lab.deaths(BOT), time.time(), False
+    send(lab, "drache")
+    # Die erste Wolke, unten und weit weg vom Turm. Danach ist sie weg, wie nach 30 s im End.
+    time.sleep(1)
+    lab.rc(f"execute at {BOT} run summon minecraft:area_effect_cloud ~ ~ ~ {FIREBALL}")
+    time.sleep(5)
+    lab.rc("kill @e[type=minecraft:area_effect_cloud]", f"effect give {BOT} minecraft:instant_health 1 10 true")
+    first = where(lab)[1]
+    while time.time() - start < 90 and not caught:
+        time.sleep(0.2)
+        caught = where(lab)[1][1] >= crystal.GROUND + CAUGHT
+    lab.rc(f"execute at {BOT} run summon minecraft:area_effect_cloud ~ ~ ~ {FIREBALL}")
+    begin, lowest, died, way = time.time(), 20.0, False, []
+    while caught and time.time() - begin < WATCH and not died:
+        time.sleep(0.25)
+        died = lab.deaths(BOT) > deaths
+        lowest = 0.0 if died else min(lowest, lab.number(BOT, "Health"))
+        way.append(round(where(lab)[1][1]))
+    send(lab, "@stop")
+    lab.rc("kill @e[type=!player]", "gamerule naturalRegeneration true", "difficulty peaceful")
+    return {**judge_tower(lowest, died, caught), "first": [round(v) for v in first], "y": way[::4], "climb": round(begin - start, 1)}
+
+
+ON_TOWER = {"Atem auf der eigenen Saeule": breath_on_tower}
 SCENES = {"Atemwolke": in_breath, "Atemwolke im Kampf": breath_fight}
 SITTING = {"Sitzender Drache": sitting_dragon}

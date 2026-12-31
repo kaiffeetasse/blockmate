@@ -114,6 +114,8 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (5 played)
 - ✅ `E10.3` T2 leave the dragon breath and stay outside (16 of 16, 2026-12-23)
 - ✅ `E10.4` T2 hit the perching dragon without getting knocked back (8 of 8, 2026-12-21)
 - ✅ `E10.5` T1 in the dragon breath: drop a foreign Baritone goal and recompute the escape goal (once a second while the breath is on you) (1 of 1, 2026-12-23)
+- ✅ `E10.6` T2 a second breath cloud on his own tower: escape again instead of standing still (8 of 8, 2026-12-31)
+- ✅ `E10.7` T1 escape from the breath: never dig through obsidian, plan again after a second without progress (2 of 2, 2026-12-31)
 
 ## Part 2: Masterpieces, Easy
 

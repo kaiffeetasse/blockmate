@@ -129,7 +129,9 @@
     "E10.2": "T1 attack only when no crystal heals it",
     "E10.3": "T2 leave the dragon breath and stay outside",
     "E10.4": "T2 hit the perching dragon without getting knocked back",
-    "E10.5": "T1 in the dragon breath: drop a foreign Baritone goal and recompute the escape goal (once a second while the breath is on you)"
+    "E10.5": "T1 in the dragon breath: drop a foreign Baritone goal and recompute the escape goal (once a second while the breath is on you)",
+    "E10.6": "T2 a second breath cloud on his own tower: escape again instead of standing still",
+    "E10.7": "T1 escape from the breath: never dig through obsidian, plan again after a second without progress"
    }
   },
   {

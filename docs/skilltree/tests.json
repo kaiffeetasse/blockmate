@@ -880,5 +880,17 @@
     "of": 8,
     "date": "2026-12-30",
     "note": "body/lab, scenarios: Festung liegt hinter ihm"
+  },
+  "E10.6": {
+    "passed": 8,
+    "of": 8,
+    "date": "2026-12-31",
+    "note": "body/lab, scenarios: Atem auf der eigenen Saeule"
+  },
+  "E10.7": {
+    "passed": 2,
+    "of": 2,
+    "date": "2026-12-31",
+    "note": "body, BreathTest, kein Obsidian auf der Flucht und neu planen, wenn er nicht vorankommt"
   }
 }
