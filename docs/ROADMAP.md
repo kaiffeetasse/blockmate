@@ -186,8 +186,13 @@ instead of 343). Open from this run:
   other; the last one was gone at 62 min. Fixed (`U6.4`): a diamond tool only goes into the chest if the same one of iron
   is in the bag. The price: if he dies in the Nether, the diamond pickaxe can be lost. Not yet confirmed in a full run.
 - **Then he stands still without a pickaxe:** the last 24 min within a few blocks in his own shaft, 265 cobblestone in the
-  bag, task "stone pickaxe at the crafting table". Suspected, not proven: a table within 40 blocks forbids building a new
-  one (`CraftInTableTask.getCostToMakeNew`), and he could not get up to the old one. World and client log are gone. Open.
+  bag. Reproduced with the same bag 25 blocks deep in real terrain (seed 8150099166651653974, bot at -5 38 1, `@gamer`):
+  one of two worlds stood still for the whole 330 s. Cause there: digging stone by hand is so expensive that the path
+  search to the surface ends after its 2 s (`failureTimeoutMS`) without any path, 110 searches, 0 paths. After 6 s
+  `DestroyBlockTask` drops the tree as unreachable and takes the next one. `StuckChain` fired 5 times, but `BreakOutTask`
+  got him nowhere. Same world and spot with a stone pickaxe: 8 paths, at the surface after about 100 s. The table within
+  40 blocks was not the cause: walled in with stone in the flat lab he digs up to it by hand in 3 min. That run-39 hung
+  for the same reason is likely, not proven (log gone). Open.
 
 ### B14 Light up the area (done in tests)
 
