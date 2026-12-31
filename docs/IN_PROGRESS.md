@@ -5,3 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
+| U7.15 (stuck in the open: walk somewhere else, run-40) | Claude Code | 2026-12-31 |
