@@ -90,6 +90,7 @@ Why: Run 2: empty in the End after 40 minutes, dead 13 minutes later
 - ✅ `U8.3` T2 eat on request and report hunger honestly (8 of 8, 2026-12-19)
 - ✅ `U8.4` T1 hurt with an enemy nearby that has not hit for 3 s: eats first (1 of 1, 2026-12-21)
 - ✅ `U8.5` T1 cooking: without a smoker nearby or carried, cook in the oven if a furnace is held or in the world (do not craft a smoker) (1 of 1, 2026-12-23)
+- ✅ `U8.6` T2 a nearly broken iron pickaxe in the hotbar: still eats and kills animals (16 of 16, 2027-01-01)
 
 ### U9 Survive the night
 

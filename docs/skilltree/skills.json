@@ -442,7 +442,8 @@
     "U8.2": "T2 stock below 8: refill before continuing",
     "U8.3": "T2 eat on request and report hunger honestly",
     "U8.4": "T1 hurt with an enemy nearby that has not hit for 3 s: eats first",
-    "U8.5": "T1 cooking: without a smoker nearby or carried, cook in the oven if a furnace is held or in the world (do not craft a smoker)"
+    "U8.5": "T1 cooking: without a smoker nearby or carried, cook in the oven if a furnace is held or in the world (do not craft a smoker)",
+    "U8.6": "T2 a nearly broken iron pickaxe in the hotbar: still eats and kills animals"
    }
   },
   {

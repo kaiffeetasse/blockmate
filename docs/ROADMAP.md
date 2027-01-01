@@ -210,12 +210,23 @@ U7.14 were not reached in this run and are still unconfirmed there too.
 - **He wanted to build a chest in the Nether:** on the way home `ValuableChain` (`U6.3`) took the portal for a risky trip.
   Because of 2 diamonds he looked for trees for 12 min, with priority over everything else. `StuckChain` never fired, it
   stays quiet while another chain leads. In the lab with warped trees nearby it was worse: he locked all 14 eyes into a
-  chest in the Nether and went home without them. Fixed (`U6.5`, old code 0 of 3, new 8 of 8): only in the Overworld.
+  chest in the Nether and went home without them. Fixed (`U6.5`, old code 0 of 2, new 8 of 8): only in the Overworld.
 - **`U6.4` confirmed in a full run:** diamond pickaxe and sword came along into the Nether. The pickaxe was gone at 70 min
   while digging basalt, probably worn out.
 - `U7.14` and `U7.15` did not come up (no message in the log) and are still unconfirmed.
 - Open: no spare pickaxe and no material for one in the Nether. Open: a standstill in a chain other than the user task
   is never resolved.
+
+**Run-42 (114 min, E6, 3 deaths):** 14 blaze powder and 8 of 14 pearls after 35 min, then dead in lava, nothing recovered.
+- **He neither ate nor hit for 10 min:** the iron pickaxe was nearly broken, so the playthrough put the stone pickaxe into
+  his hand to spare it. Food and sword go into the same hotbar slot and pushed it back into the bag, so it came back every
+  tick. Right-click raised the shield, food fell to 6 with seven meals in the bag, and the sheep next to him lived. Fixed
+  (`U8.6`, old code 0 of 3 in both scenes, new 8 of 8 each): the stone pickaxe now takes the slot of the worn one.
+- **Open, death 1 (lava, Nether, 381 39 49):** chasing an enderman he stepped into lava with 16 health and stood on the
+  same spot for 10 s with bread in his hand until he died. All diamond gear lost.
+- **Open, death 2 (zombie):** seven hits in 8 s with the shield up and an empty hand, he never hit back.
+- **Open, death 3 (spider, skeleton):** on the way back to the death spot, 20 to 0 health with the stone sword.
+- `U6.5`, `U7.14` and `U7.15` were not reached and are still unconfirmed in a full run.
 
 ### B14 Light up the area (done in tests)
 

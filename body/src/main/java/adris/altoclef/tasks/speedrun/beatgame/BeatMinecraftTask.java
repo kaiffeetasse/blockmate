@@ -1249,23 +1249,25 @@ public class BeatMinecraftTask extends Task {
         }
 
 
-        boolean shouldSwap = false;
+        int wornSlot = -1;
         boolean hasInHotbar = false;
         for (int i = 0; i < 9; i++) {
             ItemStack stack = mod.getPlayer().getInventory().getStack(i);
 
             //FIXME do some more general approach
             if (stack.getItem().equals(Items.IRON_PICKAXE) && StorageHelper.shouldSaveStack(mod, Blocks.STONE, stack)) {
-                shouldSwap = true;
+                wornSlot = i;
             }
             if (stack.getItem().equals(Items.STONE_PICKAXE)) {
                 hasInHotbar = true;
             }
         }
 
-        if (shouldSwap && !hasInHotbar) {
-            if (itemStorage.hasItem(Items.STONE_PICKAXE)) {
-                mod.getSlotHandler().forceEquipItem(Items.STONE_PICKAXE);
+        // U8.6: swap it with the worn one. In the hand it came back every tick, so neither food nor sword stayed there.
+        if (wornSlot != -1 && !hasInHotbar) {
+            List<Slot> stone = itemStorage.getSlotsWithItemScreen(Items.STONE_PICKAXE);
+            if (!stone.isEmpty()) {
+                mod.getSlotHandler().clickSlot(stone.get(0), wornSlot, SlotActionType.SWAP);
             }
         }
 

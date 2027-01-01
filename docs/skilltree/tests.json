@@ -928,5 +928,11 @@
     "of": 8,
     "date": "2027-01-01",
     "note": "body/lab, scenarios: Heimweg aus dem Nether ohne Truhe"
+  },
+  "U8.6": {
+    "passed": 16,
+    "of": 16,
+    "date": "2027-01-01",
+    "note": "body/lab, scenarios: Isst mit Steinhacke im Rucksack, Toetet Schafe"
   }
 }
