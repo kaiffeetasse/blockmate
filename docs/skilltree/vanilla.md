@@ -332,3 +332,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-39 | 2026-12-31 | 1.21.1, body 33811c8 | E1, E2, E3, E4 | none | yes | standstill after 89 min |
 | run-40 | 2026-12-31 | 1.21.1, body be921e2 | E1, E2 | none | yes | standstill after 13 min |
 | run-41 | 2027-01-01 | 1.21.1, body 1c826a9 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 83 min |
+| run-42 | 2027-01-01 | 1.21.1, body 04b4d77 | E1, E2, E3, E4, E5, E6 | tried to swim in lava; was slain by Zombie; was slain by Spider | yes | 3 deaths, stopped after 114 min |
