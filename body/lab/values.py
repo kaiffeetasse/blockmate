@@ -160,3 +160,38 @@ def only_tools(lab) -> dict:
 
 
 KEEP = {"Einzige Hacke bleibt im Gepaeck": only_tools}
+
+
+def way_home(lab) -> dict:
+    """U6.5 (run-41): on the way home from the Nether he does not build a chest there. With one plank in the bag he looked
+    for trees in the Nether for 13 min, the whole journey waited for it. He walks through the portal with everything."""
+    from portal import NETHER, send, where
+    from portalfloor import clean, is_
+    from talk import amount
+
+    lab.rc(f"{NETHER}forceload add -32 -32 32 32")
+    lab.wait(lambda: is_(lab, "in minecraft:the_nether if loaded -32 64 -32 if loaded 32 64 32"), 60,
+             "Nether laedt nicht")
+    clean(lab)
+    lab.rc("difficulty peaceful", "kill @e[type=!player]",
+           f"{NETHER}fill -14 60 -14 14 84 14 minecraft:netherrack", f"{NETHER}fill -12 66 -12 12 80 12 minecraft:air",
+           f"{NETHER}fill -1 65 0 2 69 0 minecraft:obsidian",
+           f"{NETHER}fill 0 66 0 1 68 0 minecraft:nether_portal[axis=x]",
+           "fill -1 -61 0 2 -57 0 minecraft:obsidian", "fill 0 -60 0 1 -58 0 minecraft:nether_portal[axis=x]",
+           f"give {BOT} minecraft:ender_eye 14", f"give {BOT} minecraft:diamond 2", f"give {BOT} minecraft:oak_planks 1",
+           f"give {BOT} minecraft:stone_axe", f"give {BOT} minecraft:cobblestone 32", f"give {BOT} minecraft:cooked_beef 16",
+           f"{NETHER}tp {BOT} 0.5 66 10.5 180 0")
+    lab.wait(lambda: where(lab)[0] == "the_nether", 30, "Bot kommt nicht in den Nether")
+    time.sleep(3)
+    deaths, start = lab.deaths(BOT), time.time()
+    send(lab, "@goto OVERWORLD")
+    while time.time() - start < 90 and where(lab)[0] != "overworld" and lab.deaths(BOT) == deaths:
+        time.sleep(0.5)
+    seconds, dim = round(time.time() - start, 1), where(lab)[0]
+    eyes, diamonds, died = amount(lab, BOT, "ender_eye"), amount(lab, BOT, "diamond"), lab.deaths(BOT) > deaths
+    clean(lab)
+    return {"ok": dim == "overworld" and eyes == 14 and diamonds == 2 and not died, "dim": dim, "eyes": eyes,
+            "diamonds": diamonds, "died": died, "seconds": seconds}
+
+
+HOME = {"Heimweg aus dem Nether ohne Truhe": way_home}

@@ -922,5 +922,11 @@
     "of": 8,
     "date": "2027-01-01",
     "note": "body/lab, scenarios: Baum faellen"
+  },
+  "U6.5": {
+    "passed": 8,
+    "of": 8,
+    "date": "2027-01-01",
+    "note": "body/lab, scenarios: Heimweg aus dem Nether ohne Truhe"
   }
 }

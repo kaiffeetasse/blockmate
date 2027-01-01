@@ -206,6 +206,17 @@ needed stone, 9 rescue attempts did not move him. Reproduced in the same world (
 Same world and spot afterwards: all stone tools after 30 s, first iron after 180 s. Not yet confirmed in a full run. U6.4 and
 U7.14 were not reached in this run and are still unconfirmed there too.
 
+**Run-41 (83 min, standstill in the Nether with all 14 eyes, E7, no death):**
+- **He wanted to build a chest in the Nether:** on the way home `ValuableChain` (`U6.3`) took the portal for a risky trip.
+  Because of 2 diamonds he looked for trees for 12 min, with priority over everything else. `StuckChain` never fired, it
+  stays quiet while another chain leads. In the lab with warped trees nearby it was worse: he locked all 14 eyes into a
+  chest in the Nether and went home without them. Fixed (`U6.5`, old code 0 of 3, new 8 of 8): only in the Overworld.
+- **`U6.4` confirmed in a full run:** diamond pickaxe and sword came along into the Nether. The pickaxe was gone at 70 min
+  while digging basalt, probably worn out.
+- `U7.14` and `U7.15` did not come up (no message in the log) and are still unconfirmed.
+- Open: no spare pickaxe and no material for one in the Nether. Open: a standstill in a chain other than the user task
+  is never resolved.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

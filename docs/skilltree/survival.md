@@ -59,6 +59,7 @@ Why: Run 1: 14 eyes of ender lost in lava
 - ✅ `U6.2` T2 fill the chest and find it again (8 of 8, 2026-12-24)
 - ✅ `U6.3` T2 before going to the nether: valuables in the chest by himself (8 of 8, 2026-12-24)
 - ✅ `U6.4` T2 the only pickaxe and sword stay with him on the way to the nether (8 of 8, 2026-12-31)
+- ✅ `U6.5` T2 on the way home from the nether: no chest there, straight through the portal (8 of 8, 2027-01-01)
 
 ### U7 Recognize being stuck
 

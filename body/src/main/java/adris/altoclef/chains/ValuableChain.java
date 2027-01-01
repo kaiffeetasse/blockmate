@@ -5,7 +5,9 @@ import adris.altoclef.tasks.construction.compound.ConstructNetherPortalBucketTas
 import adris.altoclef.tasks.construction.compound.ConstructNetherPortalObsidianTask;
 import adris.altoclef.tasks.movement.EnterNetherPortalTask;
 import adris.altoclef.tasksystem.TaskRunner;
+import adris.altoclef.util.Dimension;
 import adris.altoclef.util.ItemTarget;
+import adris.altoclef.util.helpers.WorldHelper;
 import gg.kai.body.SecureValuablesTask;
 import gg.kai.body.decide.Valuables;
 import net.minecraft.item.ItemStack;
@@ -59,7 +61,8 @@ public class ValuableChain extends SingleTaskChain {
         if (!user.isActive() || user.getCurrentTask() == null || user.isRunningIdleTask()) return Float.NEGATIVE_INFINITY;
 
         // Ohne Portal in der Naehe haengt am DefaultGoToDimensionTask der Portal-Bau, nicht der EnterNetherPortalTask.
-        boolean risky = user.getCurrentTask().thisOrChildSatisfies(task -> task instanceof EnterNetherPortalTask
+        // U6.5 (Lauf 41): nur auf dem Hinweg. Im Nether suchte er auf dem Heimweg 13 Minuten Baeume fuer eine Truhe.
+        boolean risky = WorldHelper.getCurrentDimension() == Dimension.OVERWORLD && user.getCurrentTask().thisOrChildSatisfies(task -> task instanceof EnterNetherPortalTask
                 || task instanceof ConstructNetherPortalBucketTask || task instanceof ConstructNetherPortalObsidianTask);
         boolean canStore = mod.getItemStorage().hasItem(net.minecraft.item.Items.CHEST) || hasPlanks(mod);
         if (!Valuables.beforeRiskyTrip(risky, true, canStore, secured)) return Float.NEGATIVE_INFINITY;
