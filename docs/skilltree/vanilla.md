@@ -53,7 +53,7 @@ Points: **8.8 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **8.8 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -334,3 +334,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-41 | 2027-01-01 | 1.21.1, body 1c826a9 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 83 min |
 | run-42 | 2027-01-01 | 1.21.1, body 04b4d77 | E1, E2, E3, E4, E5, E6 | tried to swim in lava; was slain by Zombie; was slain by Spider | yes | 3 deaths, stopped after 114 min |
 | run-43 | 2027-01-01 | 1.21.1, body dc7a8e5 | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 77 min |
+| run-44 | 2027-01-01 | 1.21.1, body 57b793f | E1, E2, E3, E4, E5 | none | yes | standstill after 74 min |
