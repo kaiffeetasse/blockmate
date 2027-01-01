@@ -68,6 +68,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | Two rules that both claim the hand undo each other every tick: sparing the worn pickaxe kept throwing out food and sword (run 42). Put a spare tool into the hotbar, not into the hand | `U8.6` |
 | Eating, drinking and blocking slow him to a fifth. Never hold right click while fleeing, least of all in lava (run 42: 10 s on the spot, dead) | `U4.6` |
 | The same search from the same place fails the same way. After a few failures change the place, not only the timer (run 43) | `U7.16` |
+| A bug between two goals usually has a mirror image. `U7.13` was fixed for one direction only, run 44 ended on the other | `U7.17` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
 | Keep at least 3 blocks distance when pouring, behind a corner. Check line of sight first, not just distance | `E5.2` |

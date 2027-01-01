@@ -430,7 +430,8 @@
     "U7.13": "T2 blaze rods done, warped forest not found yet: keep searching instead of turning back to the old fortress",
     "U7.14": "T2 deep in rock without a pickaxe: dig up by hand, around lava",
     "U7.15": "T2 mangrove swamp: walk on mud, get past leaves in the water, fetch stone from land",
-    "U7.16": "T1 exploring finds no path three times: walk a plain direction first, another one each time"
+    "U7.16": "T1 exploring finds no path three times: walk a plain direction first, another one each time",
+    "U7.17": "T2 pearls done, fortress not found yet: keep searching instead of turning back to the warped forest"
    }
   },
   {

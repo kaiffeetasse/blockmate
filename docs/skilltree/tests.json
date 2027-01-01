@@ -946,5 +946,11 @@
     "of": 1,
     "date": "2027-01-01",
     "note": "body, WanderTest"
+  },
+  "U7.17": {
+    "passed": 8,
+    "of": 8,
+    "date": "2027-01-01",
+    "note": "body/lab, scenarios: Wirrwald liegt hinter ihm"
   }
 }

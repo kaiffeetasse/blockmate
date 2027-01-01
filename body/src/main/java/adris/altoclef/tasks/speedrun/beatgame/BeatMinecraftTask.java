@@ -2317,8 +2317,9 @@ public class BeatMinecraftTask extends Task {
 
                 // U7.13: Fehlen nur noch Perlen, zaehlt die Festung nicht. Sonst lief er von ihr weg, solange er sie kannte,
                 // und suchte sie wieder, sobald nicht (run-37, 10 Minuten an der Sichtgrenze).
+                // U7.17: Umgekehrt genauso. Sind die Perlen da, sucht er unten nur die Festung, nicht wieder den Wirrwald (run-44).
                 boolean onlyPearls = needsEnderPearls && (hasRods || gettingPearls);
-                if (pearlDistance == Double.POSITIVE_INFINITY && rodDistance == Double.POSITIVE_INFINITY && !onlyPearls) {
+                if (pearlDistance == Double.POSITIVE_INFINITY && rodDistance == Double.POSITIVE_INFINITY && !onlyPearls && needsEnderPearls) {
                     setDebugState("Neither fortress or warped forest found... wandering");
                     if (isTaskRunning(mod, searchTask)) {
                         return searchTask;

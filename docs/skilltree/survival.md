@@ -82,6 +82,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.14` T2 deep in rock without a pickaxe: dig up by hand, around lava (16 of 16, 2026-12-31)
 - ✅ `U7.15` T2 mangrove swamp: walk on mud, get past leaves in the water, fetch stone from land (16 of 16, 2027-01-01)
 - ✅ `U7.16` T1 exploring finds no path three times: walk a plain direction first, another one each time (1 of 1, 2027-01-01)
+- ✅ `U7.17` T2 pearls done, fortress not found yet: keep searching instead of turning back to the warped forest (8 of 8, 2027-01-01)
 
 ### U8 Have enough food with you
 

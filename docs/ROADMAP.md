@@ -239,6 +239,15 @@ warped forest, no pearls.
 - `U8.6`, `U4.6`, `U6.5`, `U7.14` and `U7.15` did not come up, still unconfirmed in a full run.
 - Open: the search for a warped forest has no plan B when there is none nearby.
 
+**Run-44 (74 min, E5, no death, standstill in the Nether):** all 14 pearls after 58 min, no blaze rods.
+- **He shuttled over 4 blocks for 11 min:** pearls done, only the fortress missing. Whenever no warped block was in sight he
+  searched "fortress or warped forest", found the forest again and turned back. Mirror image of `U7.13`. Fixed (`U7.17`,
+  old code 0 of 2, new 8 of 8): with the pearls done only the fortress counts. Lab scene only: replaying the saved world
+  did not show it, a restart changes what he remembers.
+- **`U7.16` came up once and helped:** exploring found no path, he walked away and went on searching.
+- `U8.6`, `U4.6`, `U6.5`, `U7.14` and `U7.15` did not come up, still unconfirmed in a full run.
+- Open: `StuckChain` did not notice the shuttling in 11 min.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

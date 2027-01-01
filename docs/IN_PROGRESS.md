@@ -5,4 +5,3 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| U7.17 (pearls done, no fortress yet: do not turn back to the warped forest, run-44) | Claude Code | 2027-01-01 |
