@@ -211,3 +211,39 @@ def bridge(lab) -> dict:
 
 
 OVER = {"Bruecke ueber dem Lavameer": bridge}
+
+
+POOL = -50
+FLOOR = {(x, z) for x in range(-2, 2) for z in range(-1, 3)}
+
+
+def hungry(lab) -> dict:
+    """U4.6 (run-42): hungrig und mit Schild in einem kleinen Lavabecken im Nether, festes Land zwei Bloecke neben ihm.
+    Er ass zuerst, hielt danach weiter rechts gedrueckt (Schild) und kroch 10 s auf der Stelle, bis er tot war.
+    Resistance V wie bei U4.4: gemessen wird die Zeit bis aufs Trockene, satt braucht er 1,5 s."""
+    stop(lab)
+    y = POOL
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", "gamerule doDaylightCycle false",
+           f"clear {BOT}", f"effect clear {BOT}", f"tp {BOT} 0.5 {y + 1} 0.5",
+           f"fill -12 {y - 3} -12 12 {y - 1} 12 minecraft:netherrack", f"fill -12 {y} -12 12 {y + 6} 12 minecraft:air",
+           *(f"setblock {x} {y - 1} {z} minecraft:lava" for x, z in sorted(FLOOR)),
+           f"fill 2 {y} -3 4 {y + 2} 4 minecraft:netherrack", f"setblock 1 {y} 0 minecraft:lava",
+           f"item replace entity {BOT} weapon.offhand with minecraft:shield", f"give {BOT} minecraft:bread 20",
+           f"give {BOT} minecraft:netherrack 64", f"effect give {BOT} minecraft:resistance 60 4 true",
+           "gamerule naturalRegeneration false", "difficulty easy", f"effect give {BOT} minecraft:hunger 60 250 true")
+    lab.wait(lambda: lab.number(BOT, "foodLevel") <= 14, 40, "Hunger sinkt nicht")
+    lab.rc(f"effect clear {BOT} minecraft:hunger", f"tp {BOT} 0.5 {y} 0.5 90 0")
+    order(lab, "goto 200 -60 200")
+    start, dry = time.time(), 0
+    while time.time() - start < 15 and dry < 3:  # dreimal nacheinander trocken: kein Huepfer ueber der Lava
+        time.sleep(0.2)
+        wet = any("passed" in line for line in lab.rc(
+            *(f"execute at {BOT} if block ~ ~{d} ~ minecraft:lava" for d in ("", "-0.5", "-1"))))
+        dry = 0 if wet else dry + 1
+    seconds = round(time.time() - start, 1)
+    lab.rc("gamerule naturalRegeneration true", "difficulty peaceful", f"effect clear {BOT}")
+    reset(lab)
+    return {"ok": dry >= 3 and seconds < 3.5, "out": dry >= 3, "seconds": seconds}
+
+
+HUNGRY = {"Hungrig in Lava": hungry}

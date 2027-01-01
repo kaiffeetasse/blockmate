@@ -222,8 +222,10 @@ U7.14 were not reached in this run and are still unconfirmed there too.
   his hand to spare it. Food and sword go into the same hotbar slot and pushed it back into the bag, so it came back every
   tick. Right-click raised the shield, food fell to 6 with seven meals in the bag, and the sheep next to him lived. Fixed
   (`U8.6`, old code 0 of 3 in both scenes, new 8 of 8 each): the stone pickaxe now takes the slot of the worn one.
-- **Open, death 1 (lava, Nether, 381 39 49):** chasing an enderman he stepped into lava with 16 health and stood on the
-  same spot for 10 s with bread in his hand until he died. All diamond gear lost.
+- **Death 1, he ate in the lava (Nether, 381 39 49):** chasing an enderman he stepped into a small pool, firm ground two
+  blocks away, and crawled on the spot for 10 s until he was dead. All diamond gear lost. The escape held right click to
+  eat, which slows him to a fifth. Fixed (`U4.6`, old code 0 of 4 with 5 to 6 s, new 8 of 8 with 1.4 to 2.9 s): get out
+  first, eat later. Open: he still steps into lava while chasing.
 - **Open, death 2 (zombie):** seven hits in 8 s with the shield up and an empty hand, he never hit back.
 - **Open, death 3 (spider, skeleton):** on the way back to the death spot, 20 to 0 health with the stone sword.
 - `U6.5`, `U7.14` and `U7.15` were not reached and are still unconfirmed in a full run.

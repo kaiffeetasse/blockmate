@@ -4,8 +4,10 @@ import adris.altoclef.AltoClef;
 import adris.altoclef.Settings;
 import adris.altoclef.multiversion.FoodComponentWrapper;
 import adris.altoclef.multiversion.item.ItemVer;
+import adris.altoclef.tasks.movement.EscapeFromLavaTask;
 import adris.altoclef.tasks.resources.CollectFoodTask;
 import adris.altoclef.tasks.speedrun.DragonBreathTracker;
+import adris.altoclef.tasksystem.TaskChain;
 import adris.altoclef.tasksystem.TaskRunner;
 import adris.altoclef.util.helpers.*;
 import adris.altoclef.util.slots.PlayerSlot;
@@ -144,7 +146,10 @@ public class FoodChain extends SingleTaskChain {
         }
 
         // do NOT eat while in lava if we are escaping it (spaghetti code dependencies go brrrr)
-        if (mod.getPlayer().isInLava()) {
+        // U4.6: hopping out he is above the lava for moments. A bite started there slows him down in it.
+        TaskChain current = mod.getTaskRunner().getCurrentTaskChain();
+        if (mod.getPlayer().isInLava()
+                || current != null && current.getTasks().stream().anyMatch(task -> task instanceof EscapeFromLavaTask)) {
             stopEat();
             held = "lava";
             return Float.NEGATIVE_INFINITY;

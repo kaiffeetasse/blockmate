@@ -1,8 +1,6 @@
 package adris.altoclef.tasks.movement;
 
 import adris.altoclef.AltoClef;
-import adris.altoclef.multiversion.FoodComponentWrapper;
-import adris.altoclef.multiversion.item.ItemVer;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.progresscheck.MovementProgressChecker;
@@ -19,7 +17,6 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.*;
 import net.minecraft.world.RaycastContext;
 
-import java.util.Optional;
 import java.util.function.Predicate;
 
 public class EscapeFromLavaTask extends CustomBaritoneGoalTask {
@@ -68,18 +65,8 @@ public class EscapeFromLavaTask extends CustomBaritoneGoalTask {
             return null;
         }*/
 
-        Optional<Item> food = calculateFood(mod);
-        if (food.isPresent() && mod.getPlayer().getHungerManager().getFoodLevel() < 20) {
-            // can be interrupted by block placing, but we should try to eat whenever we can
-            if (mod.getPlayer().isBlocking()) {
-                mod.log("want to eat, trying to stop shielding...");
-                mod.getInputControls().release(Input.CLICK_RIGHT);
-            } else {
-                mod.getSlotHandler().forceEquipItem(new Item[]{food.get()}, true);
-                mod.getInputControls().hold(Input.CLICK_RIGHT);
-            }
-        }
-
+        // U4.6: no eating here. Holding right click slows him to a fifth, and lava kills faster than bread heals.
+        mod.getInputControls().release(Input.CLICK_RIGHT);
 
         // Sprint through lava + jump, it's faster
         if (mod.getPlayer().isInLava() || mod.getWorld().getBlockState(mod.getPlayer().getBlockPos().down()).getBlock() == Blocks.LAVA) {
@@ -137,59 +124,6 @@ public class EscapeFromLavaTask extends CustomBaritoneGoalTask {
 
         return super.onTick();
     }
-
-    // similar to FoodChain
-    // TODO add config for this
-    private Optional<Item> calculateFood(AltoClef mod) {
-        Item bestFood = null;
-        double bestFoodScore = Double.NEGATIVE_INFINITY;
-        ClientPlayerEntity player = mod.getPlayer();
-
-        float hunger = player != null ? player.getHungerManager().getFoodLevel() : 20;
-        float saturation = player != null ? player.getHungerManager().getSaturationLevel() : 20;
-        // Get best food item + calculate food total
-        for (ItemStack stack : mod.getItemStorage().getItemStacksPlayerInventory(true)) {
-            if (ItemVer.isFood(stack)) {
-                //screw that, we are in lava, eat whatever we can
-                // Ignore protected items
-               // if (!ItemHelper.canThrowAwayStack(mod, stack)) continue;
-
-                // Ignore spider eyes
-                if (stack.getItem() == Items.SPIDER_EYE) {
-                    continue;
-                }
-
-                float score = getScore(stack, hunger, saturation);
-                if (score > bestFoodScore) {
-                    bestFoodScore = score;
-                    bestFood = stack.getItem();
-                }
-            }
-        }
-
-        return Optional.ofNullable(bestFood);
-    }
-
-    private static float getScore(ItemStack stack, float hunger, float saturation) {
-        FoodComponentWrapper food = ItemVer.getFoodComponent(stack.getItem());
-
-        assert food != null;
-        float hungerIfEaten = Math.min(hunger + food.getHunger(), 20);
-        float saturationIfEaten = Math.min(hungerIfEaten, saturation + food.getSaturationModifier());
-        float gainedSaturation = (saturationIfEaten - saturation);
-
-        float hungerNotFilled = 20 - hungerIfEaten;
-        float saturationGoodScore = gainedSaturation * 10;
-        float hungerNotFilledPenalty = hungerNotFilled * 2;
-
-        float score = saturationGoodScore - hungerNotFilledPenalty;
-
-        if (stack.getItem() == Items.ROTTEN_FLESH) {
-            score = 0;
-        }
-        return score;
-    }
-
 
     public HitResult raycast(AltoClef mod,double maxDistance, float pitch, float yaw) {
         Vec3d cameraPos = mod.getPlayer().getCameraPosVec(MinecraftClient.getInstance().getRenderTickCounter().getTickDelta(true));

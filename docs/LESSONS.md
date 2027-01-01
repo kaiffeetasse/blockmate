@@ -66,6 +66,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | When the path search gives up after exactly as many nodes as the pond has blocks, it is not slow, it is locked in. Look for a block it does not know | `U7.15` |
 | A portal is used in both directions. The guard for "before the Nether" also fired on the way home and put the eyes into a chest in the Nether (run 41). Check the dimension, not only the task | `U6.5` |
 | Two rules that both claim the hand undo each other every tick: sparing the worn pickaxe kept throwing out food and sword (run 42). Put a spare tool into the hotbar, not into the hand | `U8.6` |
+| Eating, drinking and blocking slow him to a fifth. Never hold right click while fleeing, least of all in lava (run 42: 10 s on the spot, dead) | `U4.6` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
 | Keep at least 3 blocks distance when pouring, behind a corner. Check line of sight first, not just distance | `E5.2` |
