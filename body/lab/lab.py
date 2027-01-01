@@ -78,6 +78,7 @@ import protect
 import retreat
 import provisions
 import schematic
+import sea
 import shape
 import sleep
 import smelt
@@ -110,7 +111,7 @@ CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.5": retreat.OUT, "U2.3
           "M6.4": enchant.SCENES, "M8.4": brew.SCENES, "A1": agentflow.SCENES, "A2": agentflow.HYBRID, "U7.2": stuck.SCENES, "U7.14": digup.DIG_UP, "U7.15": swamp.SCENES, "U7.3": survive.BREAK_OUT, "U7.5": survive.CREVICE, "B13.3": repair.SCENES, "B2.6": boat.SCENES, "B2.7": horse.SCENES, "U5.2": respawn.BACK, "U5.3": respawn.SCENES, "U5.4": respawn.AGAIN, "U5.5": respawn.ATTACKED,
           "U4.2": lava.ISLAND, "U4.4": lava.QUENCH, "U4.5": lava.OVER, "U4.6": lava.HUNGRY, "U6.2": values.SECURE, "U6.3": values.SECURE, "U6.4": values.KEEP, "U6.5": values.HOME, "U4.3": lava.SEAL, "B25.2": standby.SAFE, "B25.3": standby.FIELD, "B25.4": standby.TREES, "E10.3": dragon.SCENES, "E10.4": dragon.SITTING, "E10.6": dragon.ON_TOWER, "U9.2": night.SCENES, "U9.4": bed.SCENES, "U10.2": creeper.SCENES, "U11.1": water.SCENES, "U11.2": fire.SCENES, "U11.3": fall.SCENES, "U11.4": bank.SCENES, "U12.2": armor.SCENES_BEST, "U7.10": hiccup.SCENES, "U7.11": portalfloor.SCENES, "U7.12": swing.SCENES, "U7.13": fortress.SCENES, "U7.17": fortress.FOREST,
           "E7.3": eyes.SCENES, "E7.2": barter.SCENES, "E7.1": enderman.PEARLS, "E8.2": stronghold.SCENES,
-          "E8.3": stronghold.ENTER}
+          "E8.3": stronghold.ENTER, "E8.6": sea.SEA}
 FULL = 8              # runs per scenario needed for a green test
 TESTS = BODY.parent / "docs/skilltree/tests.json"
 

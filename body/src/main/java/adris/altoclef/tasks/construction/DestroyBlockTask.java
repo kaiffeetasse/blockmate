@@ -1,5 +1,6 @@
 package adris.altoclef.tasks.construction;
 
+import gg.kai.body.DiveTask;
 import adris.altoclef.AltoClef;
 import adris.altoclef.Debug;
 import adris.altoclef.tasks.movement.RunAwayFromPositionTask;
@@ -34,6 +35,7 @@ public class DestroyBlockTask extends Task implements ITaskRequiresGrounded {
     private final MovementProgressChecker stuckCheck = new MovementProgressChecker();
     private final MovementProgressChecker _moveChecker = new MovementProgressChecker();
     private final BlockPos pos;
+    private final DiveTask dive = new DiveTask();
     Block[] annoyingBlocks = new Block[]{
             Blocks.VINE,
             Blocks.NETHER_SPROUTS,
@@ -261,6 +263,13 @@ public class DestroyBlockTask extends Task implements ITaskRequiresGrounded {
                     mod.getBlockScanner().requestBlockUnreachable(pos, 0);
                 }
             }
+        }
+
+        // E8.6: Block tief unter dem Meer.
+        if (dive.isActive() && !dive.isFinished() || DiveTask.needed(mod, pos)) {
+            _moveChecker.reset();
+            stuckCheck.reset();
+            return dive;
         }
 
         // Reset the move checker if Baritone is currently pathing

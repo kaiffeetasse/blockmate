@@ -5,4 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| E8.6 (stronghold under the deep sea: dive, dig in, seal the hole, run-45) | Claude Code | 2027-01-01 |
+| E8.7 (no beds: go to the dragon without obsidian, run-45) | Claude Code | 2027-01-01 |

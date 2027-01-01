@@ -77,6 +77,8 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Under water the air supply lasts 15 seconds (300 ticks). After that the player takes 2 damage per second.
   (minecraft.wiki, Damage: Drowning; checked December 2026)
 - Air refills at once when the head is out of the water; holding jump swims up.
+- Sneaking in water sinks. In the lab 28 blocks down, three blocks of digging and closing the hole cost no health with a diamond
+  pickaxe (E8.6, `body/lab/sea.py`), January 2027. Once the hole is closed, the water left in it drains.
 
 ## Fire
 

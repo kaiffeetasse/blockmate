@@ -952,5 +952,11 @@
     "of": 8,
     "date": "2027-01-01",
     "note": "body/lab, scenarios: Wirrwald liegt hinter ihm"
+  },
+  "E8.6": {
+    "passed": 16,
+    "of": 16,
+    "date": "2027-01-01",
+    "note": "body/lab, scenarios: Ziel unter dem Meeresgrund, Eis am Meeresgrund"
   }
 }

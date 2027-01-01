@@ -1,5 +1,6 @@
 package adris.altoclef.tasks.movement;
 
+import gg.kai.body.DiveTask;
 import adris.altoclef.AltoClef;
 import adris.altoclef.Debug;
 import adris.altoclef.tasksystem.ITaskRequiresGrounded;
@@ -18,6 +19,7 @@ public class GetToBlockTask extends CustomBaritoneGoalTask implements ITaskRequi
     private final Dimension _dimension;
     private int finishedTicks = 0;
     private final TimerGame wanderTimer = new TimerGame(2);
+    private final DiveTask dive = new DiveTask();
 
     public GetToBlockTask(BlockPos position, boolean preferStairs) {
         this(position, preferStairs, null);
@@ -41,6 +43,11 @@ public class GetToBlockTask extends CustomBaritoneGoalTask implements ITaskRequi
     protected Task onTick() {
         if (_dimension != null && WorldHelper.getCurrentDimension() != _dimension) {
             return new DefaultGoToDimensionTask(_dimension);
+        }
+
+        // E8.6: Ziel tief unter dem Meer.
+        if (dive.isActive() && !dive.isFinished() || DiveTask.needed(AltoClef.getInstance(), _position)) {
+            return dive;
         }
 
         if (isFinished()) {

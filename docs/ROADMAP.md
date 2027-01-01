@@ -248,6 +248,14 @@ warped forest, no pearls.
 - `U8.6`, `U4.6`, `U6.5`, `U7.14` and `U7.15` did not come up, still unconfirmed in a full run.
 - Open: `StuckChain` did not notice the shuttling in 11 min.
 
+**Run-45 (113 min, E7, no death, standstill over the stronghold):** all eyes after 50 min, stronghold found after 68 min.
+- **The stronghold lay under 28 blocks of sea:** the path search only swims at the surface, so for 42 min no goal below the
+  sea floor had a path. Fixed (`E8.6`, old code 0 of 1, new 16 of 16): he sinks, digs three blocks in, closes the hole above
+  his head and goes on dry. In the saved world of this run he stood inside the stronghold after under 2 min (1 of 1).
+- **Detour for obsidian:** most of that time he wanted to cast one obsidian block. It is only needed for the bed trick
+  against the dragon, and he had no beds.
+- Open: in an air pocket inside an iceberg (1324 52 -515) he still finds no way out. He drifted there from the stronghold.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light
