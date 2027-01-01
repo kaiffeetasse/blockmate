@@ -5,3 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
+| U8.6 (eat and fight with a worn iron pickaxe, run-42) | Claude Code | 2027-01-01 |
