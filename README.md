@@ -17,7 +17,7 @@ Blockmate       ███████░░░░░░░░░░░░░  33
 Mods            later
 ```
 
-**Next up:** E8 End portal
+**Next up:** E1 Wood
 
 | Area | Tests green | Achieved in real game |
 |---|---|---|
