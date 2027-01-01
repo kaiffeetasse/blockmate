@@ -43,7 +43,7 @@ Points: **8.8 of 10**, reached in 4 of the last 5 runs (5 played)
 
 Proof in real game: Diamond pickaxe in the inventory
 
-Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **8.8 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E4.1` T2 dig safely to height -54, below are caves full of lava
 - ⬜ `E4.2` T2 mine diamonds next to lava without losing them
@@ -53,7 +53,7 @@ Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -64,7 +64,7 @@ Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -74,7 +74,7 @@ Points: **6.8 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **6.0 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **7.0 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ✅ `E7.1` T2 get pearls from endermen (16 of 16, 2026-12-29)
 - ✅ `E7.2` T2 trade pearls with piglins for gold (16 of 16, 2026-12-29)
@@ -331,3 +331,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-38 | 2026-12-30 | 1.21.1, body 20f3d26 | E1, E2, E3, E4, E5, E6, E7, E8 | was killed by Ender Dragon using magic; was impaled by Drowned | yes | ended after 150 min |
 | run-39 | 2026-12-31 | 1.21.1, body 33811c8 | E1, E2, E3, E4 | none | yes | standstill after 89 min |
 | run-40 | 2026-12-31 | 1.21.1, body be921e2 | E1, E2 | none | yes | standstill after 13 min |
+| run-41 | 2027-01-01 | 1.21.1, body 1c826a9 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 83 min |
