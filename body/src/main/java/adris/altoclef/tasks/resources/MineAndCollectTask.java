@@ -16,11 +16,13 @@ import adris.altoclef.util.progresscheck.MovementProgressChecker;
 import adris.altoclef.util.slots.CursorSlot;
 import adris.altoclef.util.slots.PlayerSlot;
 import adris.altoclef.util.time.TimerGame;
+import gg.kai.body.DigUpTask;
 import gg.kai.body.SealLavaTask;
 import gg.kai.body.decide.Lava;
 import gg.kai.body.decide.Trees;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.ItemEntity;
@@ -29,12 +31,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.MiningToolItem;
 import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.util.Pair;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
+import net.minecraft.world.World;
 
 import java.util.*;
+import java.util.function.Predicate;
 
 public class MineAndCollectTask extends ResourceTask {
 
@@ -160,6 +165,9 @@ public class MineAndCollectTask extends ResourceTask {
 
     public static class MineOrCollectTask extends AbstractDoToClosestObjectTask<Object> {
 
+        /** U7.15: so weit geht er fuer etwas an Land, bevor er es unter Wasser holt. */
+        private static final double LAND_RANGE = 64;
+
         private final Block[] _blocks;
         private final ItemTarget[] _targets;
         private final Set<BlockPos> blacklist = new HashSet<>();
@@ -227,17 +235,37 @@ public class MineAndCollectTask extends ResourceTask {
         }
 
         public static Pair<Double,Optional<BlockPos> > getClosestBlock(AltoClef mod,Vec3d pos ,Block... blocks) {
-            Optional<BlockPos> closestBlock = mod.getBlockScanner().getNearestBlock(pos, check -> {
+            Predicate<BlockPos> minable = check -> {
 
                 if (mod.getBlockScanner().isUnreachable(check)) return false;
                 if (isBuriedLog(mod, check)) return false;
                 return WorldHelper.canBreak(check);
-            }, blocks);
+            };
+            Optional<BlockPos> closestBlock = Optional.empty();
+            // U7.15 (run-40): wer oben steht, holt es an Land. Durch Wasser und Schlamm fand er im Sumpf keinen Weg.
+            if (mod.getWorld().getRegistryKey() == World.OVERWORLD && !DigUpTask.underground(mod)) {
+                closestBlock = mod.getBlockScanner().getNearestBlock(pos,
+                        check -> check.isWithinDistance(pos, LAND_RANGE) && minable.test(check) && !isUnderWater(mod, check), blocks);
+            }
+            if (closestBlock.isEmpty()) closestBlock = mod.getBlockScanner().getNearestBlock(pos, minable, blocks);
 
             return new Pair<>(
                     closestBlock.map(blockPos -> BlockPosVer.getSquaredDistance(blockPos, pos)).orElse(Double.POSITIVE_INFINITY),
                     closestBlock
             );
+        }
+
+        /** Liegt ueber dem Boden an dieser Stelle Wasser? Baeume und Wurzeln darueber zaehlen nicht. */
+        private static boolean isUnderWater(AltoClef mod, BlockPos pos) {
+            ClientWorld world = mod.getWorld();
+            BlockPos.Mutable at = pos.mutableCopy();
+            for (int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1; y > pos.getY(); y--) {
+                BlockState state = world.getBlockState(at.setY(y));
+                if (state.getFluidState().isIn(FluidTags.WATER)) return true;
+                if (state.blocksMovement() && !state.isIn(BlockTags.LEAVES) && !state.isIn(BlockTags.LOGS)
+                        && !state.isOf(Blocks.MANGROVE_ROOTS)) return false;
+            }
+            return false;
         }
 
         /** Only where there is a sky: in the nether every stem is below the ceiling. */

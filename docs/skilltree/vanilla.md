@@ -10,7 +10,7 @@
 
 Proof in real game: Wooden pickaxe in the inventory
 
-Points: **9.8 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **9.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ✅ `E1.1` T1 choose the next reachable tree (1 of 1, 2026-12-16)
 - ⬜ `E1.2` T2 fell a whole tree, nothing left floating

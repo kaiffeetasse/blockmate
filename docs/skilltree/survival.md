@@ -78,6 +78,7 @@ Why: Run 2: 10 minutes of standing still at 5 health
 - ✅ `U7.12` T2 torn between two goals: stick with one instead of swinging back and forth (8 of 8, 2026-12-30)
 - ✅ `U7.13` T2 blaze rods done, warped forest not found yet: keep searching instead of turning back to the old fortress (8 of 8, 2026-12-30)
 - ✅ `U7.14` T2 deep in rock without a pickaxe: dig up by hand, around lava (16 of 16, 2026-12-31)
+- ✅ `U7.15` T2 mangrove swamp: walk on mud, get past leaves in the water, fetch stone from land (16 of 16, 2027-01-01)
 
 ### U8 Have enough food with you
 

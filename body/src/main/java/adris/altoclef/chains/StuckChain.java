@@ -6,6 +6,7 @@ import adris.altoclef.tasksystem.Task;
 import adris.altoclef.tasksystem.TaskChain;
 import adris.altoclef.tasksystem.TaskRunner;
 import adris.altoclef.tasks.ResourceTask;
+import adris.altoclef.tasks.movement.TimeoutWanderTask;
 import gg.kai.body.BreakOutTask;
 import gg.kai.body.DigUpTask;
 import gg.kai.body.decide.Stuck;
@@ -16,6 +17,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 
 /**
  * U7: Steckenbleiben erkennen und etwas anderes versuchen.
@@ -30,6 +32,9 @@ public class StuckChain extends SingleTaskChain {
 
     private static final float PRIORITY = 54;
     private static final long OVERRIDE_MS = 12_000L;
+    /** U7.15: so weit weg, dass der naechste Block ein anderer ist. */
+    private static final float AWAY = 40;
+    private static final long AWAY_MS = 60_000L;
     private static final long DIG_UP_MS = 15 * 60_000L;
     private static final Item[] PICKAXES = {Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.GOLDEN_PICKAXE,
             Items.IRON_PICKAXE, Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE};
@@ -177,6 +182,15 @@ public class StuckChain extends SingleTaskChain {
             setTask(new BreakOutTask(attempts - 1));
         } else {
             Debug.logMessage("[stuck] " + (still / 1000) + " s ohne Fortschritt - anderes Ziel");
+            // U7.15 (run-40): im Freien gibt es nichts auszubrechen, dann hilft nur ein anderer Ort. Nicht im End: dort
+            // ist ringsum Leere, und auf den Drachen zu warten ist kein Steckenbleiben.
+            if (!BreakOutTask.possible(mod) && player.getWorld().getRegistryKey() != World.END) {
+                Debug.logMessage("[stuck] nichts zum Ausbrechen - geht woanders hin");
+                setTask(new TimeoutWanderTask(AWAY));
+                overrideUntil = now + AWAY_MS;
+                anchor(pos, print, now);
+                return PRIORITY;
+            }
             setTask(new BreakOutTask(attempts - 1));
         }
         overrideUntil = now + OVERRIDE_MS;

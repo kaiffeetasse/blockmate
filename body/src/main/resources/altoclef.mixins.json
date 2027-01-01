@@ -36,7 +36,8 @@
     "MixinLocalPlayer",
     "PlayerCollidesWithEntityMixin",
     "SimpleOptionMixin",
-    "StatisticsReplyMixin"
+    "StatisticsReplyMixin",
+    "SwampPathMixin"
   ],
   "injectors": {
     "defaultRequire": 1

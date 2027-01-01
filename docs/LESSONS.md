@@ -62,6 +62,8 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | Water with a steep bank was a trap for the old bot. AltoClef digs its way up a dirt bank 3 blocks high, with bare hands in up to 35 s. Not tested: a stone bank without a pickaxe | `U11.4` |
 | Without a pickaxe the path search from deep in the rock ends after 2 s without a path, and he stands still (run 39). Aim for the block right above him instead, step by step. A lab scene for this needs a wide cave, in a narrow block of stone the search is done in time | `U7.14` |
 | The server never sends the client the height map `MOTION_BLOCKING_NO_LEAVES`, its value there is unreliable. With it he mostly did not start digging, or kept climbing far above the surface. Use `MOTION_BLOCKING` and look at the blocks | `U7.14` |
+| Baritone does not know mud: it is slightly lower than a full block and counted as no floor, so in a mangrove swamp there was no path anywhere. And leaves standing in water counted as water, he swam against them forever. `SwampPathMixin` corrects both (run 40) | `U7.15` |
+| When the path search gives up after exactly as many nodes as the pond has blocks, it is not slow, it is locked in. Look for a block it does not know | `U7.15` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |
 | Obsidian only forms from lava **sources**. A basin with 25 lava blocks had exactly one | `E5.1` |
 | Keep at least 3 blocks distance when pouring, behind a corner. Check line of sight first, not just distance | `E5.2` |

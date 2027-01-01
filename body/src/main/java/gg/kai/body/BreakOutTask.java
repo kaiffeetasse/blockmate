@@ -63,6 +63,13 @@ public class BreakOutTask extends Task {
         return false;
     }
 
+    /** U7.15: gibt es hier ueberhaupt eine Wand, durch die er hinaus kann? */
+    public static boolean possible(AltoClef mod) {
+        BreakOutTask task = new BreakOutTask();
+        task.start = mod.getPlayer().getBlockPos();
+        return task.chooseDir(mod) != null;
+    }
+
     private Direction chooseDir(AltoClef mod) {
         Direction[] dirs = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
         for (int k = 0; k < 4; k++) {

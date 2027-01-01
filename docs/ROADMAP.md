@@ -196,6 +196,16 @@ instead of 343). Open from this run:
   without getting higher he digs up by hand, block by block, and at the surface forgets which trees were unreachable from
   below. Same world and spot: at the surface after about 220 s. Not yet confirmed in a full run.
 
+**Run-40 (13 min, standstill in a mangrove swamp, E2 only):** from 3 min on he stood on a root with a stone pickaxe and
+needed stone, 9 rescue attempts did not move him. Reproduced in the same world (seed -554419376697325379, bot at
+-28.9 63 59.7, `@gamer`). Three causes, all fixed (`U7.15`):
+- Baritone did not count mud as floor and took leaves standing in water for water (`SwampPathMixin`).
+- The nearest stone was under water. At the surface he now takes stone on land first, up to 64 blocks away.
+- "Other goal" of `StuckChain` only broke through walls, in the open it did nothing. Now he walks 40 blocks away.
+
+Same world and spot afterwards: all stone tools after 30 s, first iron after 180 s. Not yet confirmed in a full run. U6.4 and
+U7.14 were not reached in this run and are still unconfirmed there too.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light
