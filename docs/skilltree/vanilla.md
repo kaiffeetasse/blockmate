@@ -74,7 +74,7 @@ Points: **7.8 of 10**, reached in 3 of the last 5 runs (5 played)
 
 Proof in real game: 12 eyes of ender in the inventory
 
-Points: **7.0 of 10**, reached in 2 of the last 5 runs (5 played)
+Points: **6.0 of 10**, reached in 1 of the last 5 runs (5 played)
 
 - ✅ `E7.1` T2 get pearls from endermen (16 of 16, 2026-12-29)
 - ✅ `E7.2` T2 trade pearls with piglins for gold (16 of 16, 2026-12-29)
@@ -84,7 +84,7 @@ Points: **7.0 of 10**, reached in 2 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_end
 
-Points: **6.0 of 10**, reached in 1 of the last 5 runs (5 played)
+Points: **5.0 of 10**, reached in 0 of the last 5 runs (5 played)
 
 - ✅ `E8.1` T1 calculate the stronghold from two throws (1 of 1, 2026-12-29)
 - ✅ `E8.2` T2 dig to the stronghold and find the portal room (8 of 8, 2026-12-30)
@@ -333,3 +333,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-40 | 2026-12-31 | 1.21.1, body be921e2 | E1, E2 | none | yes | standstill after 13 min |
 | run-41 | 2027-01-01 | 1.21.1, body 1c826a9 | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 83 min |
 | run-42 | 2027-01-01 | 1.21.1, body 04b4d77 | E1, E2, E3, E4, E5, E6 | tried to swim in lava; was slain by Zombie; was slain by Spider | yes | 3 deaths, stopped after 114 min |
+| run-43 | 2027-01-01 | 1.21.1, body dc7a8e5 | E1, E2, E3, E4, E5, E6 | none | yes | standstill after 77 min |

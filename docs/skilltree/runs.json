@@ -40,5 +40,6 @@
   {"id": "run-39", "date": "2026-12-31", "kind": "drache", "version": "1.21.1, body 33811c8", "reached": ["E1", "E2", "E3", "E4"], "xray": true, "deaths": [], "end": "standstill after 89 min"},
   {"id": "run-40", "date": "2026-12-31", "kind": "drache", "version": "1.21.1, body be921e2", "reached": ["E1", "E2"], "xray": true, "deaths": [], "end": "standstill after 13 min"},
   {"id": "run-41", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body 1c826a9", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 83 min"},
-  {"id": "run-42", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body 04b4d77", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": ["tried to swim in lava", "was slain by Zombie", "was slain by Spider"], "end": "3 deaths, stopped after 114 min"}
+  {"id": "run-42", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body 04b4d77", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": ["tried to swim in lava", "was slain by Zombie", "was slain by Spider"], "end": "3 deaths, stopped after 114 min"},
+  {"id": "run-43", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body dc7a8e5", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": [], "end": "standstill after 77 min"}
 ]
