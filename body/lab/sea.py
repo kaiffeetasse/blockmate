@@ -28,7 +28,7 @@ def reset(lab) -> None:
     time.sleep(1)
 
 
-def dive(lab, bed: str = "gravel") -> dict:
+def dive(lab, bed: str = "gravel", hungry: bool = False) -> dict:
     reset(lab)
     w, (x, y, z) = WIDE + 1, ROOM
     lab.rc(f"fill -{w} -60 -{w} {w} -30 {w} minecraft:barrier", f"fill -{w} -29 -{w} {w} {TOP + 4} {w} minecraft:barrier",
@@ -39,20 +39,24 @@ def dive(lab, bed: str = "gravel") -> dict:
            f"fill {x - 1} {y} {z - 1} {x + 1} {y + 2} {z + 1} minecraft:air",
            f"tp {BOT} 0.5 {TOP} 0.5 0 0", "difficulty easy", *(f"give {BOT} minecraft:{item}" for item in KIT))
     time.sleep(1)
-    deaths, start, health, pos = lab.deaths(BOT), time.time(), 20.0, [0.5, TOP, 0.5]
+    deaths, start, health, pos, bites = lab.deaths(BOT), time.time(), 20.0, [0.5, TOP, 0.5], 0
     order(lab, f"goto {x} {y} {z}")
     there = False
     while time.time() - start < SECONDS and not there and lab.deaths(BOT) == deaths:
         time.sleep(0.5)
         health = min(health, lab.number(BOT, "Health"))
         pos = state(lab).get("pos") or pos
+        if hungry and pos[1] < TOP - 6:  # Werte aus run-45, auf dem Weg nach unten wird er hungrig
+            lab.rc(f"effect give {BOT} minecraft:hunger 3 250 true", f"damage {BOT} 4.4 minecraft:generic")
+            hungry = False
+        bites += BED < pos[1] < TOP - 6 and "cooked_beef" in lab.rc(f"data get entity {BOT} SelectedItem.id")[0]
         there = math.dist(pos, (x + 0.5, y, z + 0.5)) < 1.5
     seconds, died = round(time.time() - start, 1), lab.deaths(BOT) > deaths
     dry = "passed" in lab.rc(f"execute if block {x} {y} {z} minecraft:air")[0]
     reset(lab)
     lab.rc("gamerule doMobSpawning true")
-    return {"ok": there and dry and not died, "there": there, "dry": dry, "died": died, "health": round(health, 1),
-            "pos": [round(v, 1) for v in pos], "seconds": seconds}
+    return {"ok": there and dry and not died and health >= 10 and not bites, "there": there, "dry": dry, "died": died, "health": round(health, 1),
+            "bites": bites, "pos": [round(v, 1) for v in pos], "seconds": seconds}
 
 
 def ice(lab) -> dict:
@@ -60,4 +64,34 @@ def ice(lab) -> dict:
     return dive(lab, "packed_ice")
 
 
-SEA = {"Ziel unter dem Meeresgrund": dive, "Eis am Meeresgrund": ice}
+def hungry(lab) -> dict:
+    """Spielstand von run-45 nachgespielt: am Grund ass er 10 s lang, die Luft ging aus, er kam mit 2,9 Leben hoch."""
+    return dive(lab, hungry=True)
+
+
+def stubborn(lab) -> dict:
+    """Der Grund geht nicht auf, so wie in zwei Nachspielen von run-45: umkehren, bevor es knapp wird."""
+    reset(lab)
+    w = WIDE + 1
+    lab.rc(f"fill -{w} {BED} -{w} {w} {TOP + 4} {w} minecraft:barrier",
+           f"fill -{WIDE} {BED + 1} -{WIDE} {WIDE} {TOP} {WIDE} minecraft:water",
+           f"fill -{WIDE} {TOP + 1} -{WIDE} {WIDE} {TOP + 4} {WIDE} minecraft:air",
+           f"tp {BOT} 0.5 {TOP} 0.5 0 0", "difficulty easy", *(f"give {BOT} minecraft:{item}" for item in KIT),
+           f"damage {BOT} 4.4 minecraft:generic")
+    deaths, start, health, low, up = lab.deaths(BOT), time.time(), 20.0, 0.0, False
+    order(lab, f"goto {ROOM[0]} {ROOM[1]} {ROOM[2]}")
+    while time.time() - start < 60 and not up and lab.deaths(BOT) == deaths:
+        time.sleep(0.5)
+        health = min(health, lab.number(BOT, "Health"))
+        y = (state(lab).get("pos") or [0, TOP, 0])[1]
+        low = min(low, y)
+        up = low < BED + 3 and y > TOP - 1
+    seconds, died = round(time.time() - start, 1), lab.deaths(BOT) > deaths
+    reset(lab)
+    lab.rc("gamerule doMobSpawning true")
+    return {"ok": up and not died and health >= 5, "up": up, "died": died, "health": round(health, 1), "low": round(low, 1),
+            "seconds": seconds}
+
+
+SEA = {"Ziel unter dem Meeresgrund": dive, "Eis am Meeresgrund": ice, "Hungrig unter dem Meer": hungry,
+       "Grund geht nicht auf": stubborn}

@@ -954,9 +954,15 @@
     "note": "body/lab, scenarios: Wirrwald liegt hinter ihm"
   },
   "E8.6": {
-    "passed": 16,
-    "of": 16,
+    "passed": 32,
+    "of": 32,
     "date": "2027-01-01",
-    "note": "body/lab, scenarios: Ziel unter dem Meeresgrund, Eis am Meeresgrund"
+    "note": "body/lab, scenarios: Ziel unter dem Meeresgrund, Eis am Meeresgrund, Hungrig unter dem Meer, Grund geht nicht auf"
+  },
+  "E8.7": {
+    "passed": 1,
+    "of": 1,
+    "date": "2027-01-01",
+    "note": "body, BedsTest"
   }
 }

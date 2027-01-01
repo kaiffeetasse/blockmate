@@ -91,7 +91,8 @@ Points: **5.0 of 10**, reached in 0 of the last 5 runs (5 played)
 - ✅ `E8.3` T2 fill the portal and walk through (8 of 8, 2026-12-31)
 - ✅ `E8.4` T2 fast travel: walk through the self-built nether portal even if there was no space at the destination (8 of 8, 2026-12-16)
 - ✅ `E8.5` T1 beds for the dragon are optional: after 3 minutes without a new bed or wool go to the stronghold without them (1 of 1, 2026-12-23)
-- ✅ `E8.6` T2 stronghold under the deep sea: dive, dig in, close the hole and go on dry (16 of 16, 2027-01-01)
+- ✅ `E8.6` T2 stronghold under the deep sea: dive, dig in, close the hole and go on dry (32 of 32, 2027-01-01)
+- ✅ `E8.7` T1 no beds: no obsidian either, straight to the End portal (1 of 1, 2027-01-01)
 
 ### E9 Crystals
 

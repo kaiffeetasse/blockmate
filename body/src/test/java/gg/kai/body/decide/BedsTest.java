@@ -17,4 +17,12 @@ class BedsTest {
         assertTrue(Beds.giveUp(true, 600_000), "Run 24: zehn Minuten gehangen");
         assertFalse(Beds.giveUp(false, 600_000), "Betten sind da: nichts aufzugeben");
     }
+
+    @Test
+    @DisplayName("E8.7 Obsidian gehoert zum Bettentrick: ohne Bett geht es ohne Obsidian ins Portal")
+    void obsidianOnlyWithBeds() {
+        assertFalse(Beds.needsObsidian(false, false), "run-45: 42 Minuten Umweg fuer einen Block, den er nie gebraucht haette");
+        assertTrue(Beds.needsObsidian(true, false), "mit Betten wie bisher");
+        assertFalse(Beds.needsObsidian(true, true), "schon da");
+    }
 }

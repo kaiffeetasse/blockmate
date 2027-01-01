@@ -145,6 +145,12 @@ public class FoodChain extends SingleTaskChain {
             return Float.NEGATIVE_INFINITY;
         }
 
+        // E8.6: under water every bite costs air.
+        if (gg.kai.body.DiveTask.holdsBreath()) {
+            stopEat();
+            held = "diving";
+            return Float.NEGATIVE_INFINITY;
+        }
         // do NOT eat while in lava if we are escaping it (spaghetti code dependencies go brrrr)
         // U4.6: hopping out he is above the lava for moments. A bite started there slows him down in it.
         TaskChain current = mod.getTaskRunner().getCurrentTaskChain();

@@ -1758,7 +1758,7 @@ public class BeatMinecraftTask extends Task {
                 }
                 return new DoToClosestBlockTask(blockPos -> new GetToBlockTask(blockPos.up()), Blocks.END_PORTAL);
             } else {
-                if (!itemStorage.hasItem(Items.OBSIDIAN)) {
+                if (gg.kai.body.decide.Beds.needsObsidian(itemStorage.hasItem(ItemHelper.BED), itemStorage.hasItem(Items.OBSIDIAN))) {
                     if (mod.getBlockScanner().anyFoundWithinDistance(10, Blocks.OBSIDIAN) || mod.getEntityTracker().itemDropped(Items.OBSIDIAN)) {
                         if (!itemStorage.hasItem(Items.WATER_BUCKET)) {
                             return new CollectBucketLiquidTask.CollectWaterBucketTask(1);

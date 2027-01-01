@@ -79,6 +79,8 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Air refills at once when the head is out of the water; holding jump swims up.
 - Sneaking in water sinks. In the lab 28 blocks down, three blocks of digging and closing the hole cost no health with a diamond
   pickaxe (E8.6, `body/lab/sea.py`), January 2027. Once the hole is closed, the water left in it drains.
+- Measured 28 blocks down: sinking about 4.4 blocks per second, swimming up about 3.4. Down and up again take about 15 s, all
+  the air there is, so time lost at the bottom costs health on the way up (E8.6, January 2027).
 
 ## Fire
 

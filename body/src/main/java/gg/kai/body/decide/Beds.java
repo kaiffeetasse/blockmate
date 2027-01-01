@@ -20,4 +20,9 @@ public final class Beds {
     public static boolean giveUp(boolean stillNeedsBeds, long sinceLastProgressMs) {
         return stillNeedsBeds && sinceLastProgressMs >= GIVE_UP_MS;
     }
+
+    /** E8.7: Nur der Bettentrick setzt Obsidian neben den Drachenbrunnen. In run-45 kostete der Umweg 42 Minuten. */
+    public static boolean needsObsidian(boolean hasBed, boolean hasObsidian) {
+        return hasBed && !hasObsidian;
+    }
 }

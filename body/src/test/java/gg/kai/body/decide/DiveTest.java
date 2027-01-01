@@ -21,10 +21,20 @@ class DiveTest {
     }
 
     @Test
-    @DisplayName("E8.6 Luft leer und wenig Leben: auftauchen")
-    void surfaces() {
-        assertTrue(Dive.surface(11, true));
-        assertFalse(Dive.surface(20, true), "ein paar Sekunden ohne Luft haelt er aus");
-        assertFalse(Dive.surface(8, false), "noch Luft");
+    @DisplayName("E8.6 Graben haengt: loslassen, dann umkehren, solange die Luft fuer den Rueckweg reicht")
+    void turnsBack() {
+        assertFalse(Dive.regrip(1_000), "ein Block Stein dauert unter Wasser gut eine Sekunde");
+        assertTrue(Dive.regrip(2_000));
+        assertFalse(Dive.surface(3_000), "erst neu ansetzen");
+        assertTrue(Dive.surface(4_000), "Nachspiel von run-45: nach 10 s kam er mit 1,9 Leben oben an");
+        // Aus 28 Bloecken: 7 s hinunter, 4 s haengen, 8,4 s hinauf. Ohne Luft kostet jede Sekunde 2 Leben.
+        double withoutAir = 7 + Dive.SURFACE_MS / 1_000.0 + 28 * 0.3 - 15;
+        assertTrue(14 - 2 * withoutAir > 4, "auch mit 14 Leben gestartet kommt er sicher hoch");
+    }
+
+    @Test
+    @DisplayName("E8.6 zu tief fuer einen Atemzug: nicht tauchen")
+    void notTooDeep() {
+        assertFalse(Dive.start(60, 120, 0, 60_000, 20, true));
     }
 }

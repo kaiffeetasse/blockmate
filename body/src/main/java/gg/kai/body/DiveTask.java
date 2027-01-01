@@ -8,6 +8,7 @@ import baritone.api.utils.input.Input;
 import gg.kai.body.decide.Dive;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.util.math.BlockPos;
@@ -31,6 +32,9 @@ public class DiveTask extends Task {
     private long since;
     private long nextTry;
     private boolean finished;
+    private long progressAt;
+    private double bestProgress;
+    private int lowestY;
 
     /** Findet die Wegsuche zu einem Ziel unter dem Meeresgrund nichts? Jeden Tick fragen, sie misst die Zeit ohne Weg. */
     public static boolean needed(AltoClef mod, BlockPos goal) {
@@ -45,7 +49,8 @@ public class DiveTask extends Task {
         for (int down = 1; down <= 6; down++) {
             if (mod.getWorld().getFluidState(feet.down(water + down)).isIn(FluidTags.LAVA)) return false;
         }
-        return StorageHelper.getNumberOfThrowawayBlocks(mod) > 0
+        // Hungrig: erst oben essen. Unter Wasser kostet jeder Bissen Luft zum Graben.
+        return StorageHelper.getNumberOfThrowawayBlocks(mod) > 0 && !mod.getFoodChain().needsToEat()
                 && Dive.start(water, feet.getY() - goal.getY(), Math.hypot(feet.getX() - goal.getX(), feet.getZ() - goal.getZ()),
                 now - pathingAt, player.getHealth(), player.getAir() >= player.getMaxAir());
     }
@@ -81,6 +86,9 @@ public class DiveTask extends Task {
         column = mod.getPlayer().getBlockPos();
         since = System.currentTimeMillis();
         nextTry = 0;
+        progressAt = since;
+        bestProgress = 0;
+        lowestY = column.getY();
         mod.getClientBaritone().getPathingBehavior().forceCancel();
         mod.log("[dive] Kein Weg unter das Meer - taucht bei " + column.toShortString());
     }
@@ -91,10 +99,14 @@ public class DiveTask extends Task {
         ClientPlayerEntity player = mod.getPlayer();
         BlockPos feet = player.getBlockPos();
         long now = System.currentTimeMillis();
-        if (finished || !player.isTouchingWater() || now - since > MAX_MS || Dive.surface(player.getHealth(), player.getAir() <= 0)) {
+        if (finished || !player.isTouchingWater() || now - since > MAX_MS) {
             finished = true;
             return null;
         }
+        double progress = mod.getControllerExtras().getBreakingBlockProgress();
+        if (feet.getY() < lowestY || progress > bestProgress) progressAt = now;
+        bestProgress = feet.getY() < lowestY ? 0 : Math.max(bestProgress, progress);
+        lowestY = Math.min(lowestY, feet.getY());
         mod.getInputControls().release(Input.JUMP);
         BlockPos lid = feet.up(2);
         BlockState above = mod.getWorld().getBlockState(lid);
@@ -132,7 +144,17 @@ public class DiveTask extends Task {
             return null;
         }
         if (solid) LookHelper.lookAt(mod, Vec3d.ofCenter(below));
-        dig(mod, solid);
+        long stalled = solid ? now - progressAt : 0;
+        if (Dive.surface(stalled)) {
+            // Ursache offen (run-45 nachgespielt, kam mehrmals vor): die Zeile soll sie beim naechsten Mal zeigen.
+            mod.log("[dive] Graben haengt an " + mod.getWorld().getBlockState(below).getBlock() + " " + below.toShortString()
+                    + ", Hand " + player.getMainHandStack().getItem() + ", Blick " + MinecraftClient.getInstance().crosshairTarget.getPos()
+                    + ", benutzt " + player.isUsingItem() + ", Luft " + player.getAir() + " - taucht auf");
+            finished = true;
+            return null;
+        }
+        // Einen Tick in zehn loslassen reicht, damit er neu ansetzt.
+        dig(mod, solid && !(Dive.regrip(stalled) && player.age % 10 == 0));
         return null;
     }
 

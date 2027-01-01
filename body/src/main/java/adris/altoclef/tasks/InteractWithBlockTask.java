@@ -49,6 +49,7 @@ public class InteractWithBlockTask extends Task {
     private final boolean shiftClick;
     private final TimerGame clickTimer = new TimerGame(5);
     private final TimeoutWanderTask wanderTask = new TimeoutWanderTask(5, true);
+    private final gg.kai.body.DiveTask dive = new gg.kai.body.DiveTask();
     Block[] annoyingBlocks = new Block[]{
             Blocks.VINE,
             Blocks.NETHER_SPROUTS,
@@ -234,6 +235,13 @@ public class InteractWithBlockTask extends Task {
     @Override
     protected Task onTick() {
         AltoClef mod = AltoClef.getInstance();
+
+        // E8.6: Ziel tief unter dem Meer, etwa die Rahmen des Endportals.
+        if (dive.isActive() && !dive.isFinished() || gg.kai.body.DiveTask.needed(mod, target)) {
+            moveChecker.reset();
+            stuckCheck.reset();
+            return dive;
+        }
 
         if (mod.getClientBaritone().getPathingBehavior().isPathing()) {
             moveChecker.reset();

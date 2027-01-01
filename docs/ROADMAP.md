@@ -250,10 +250,18 @@ warped forest, no pearls.
 
 **Run-45 (113 min, E7, no death, standstill over the stronghold):** all eyes after 50 min, stronghold found after 68 min.
 - **The stronghold lay under 28 blocks of sea:** the path search only swims at the surface, so for 42 min no goal below the
-  sea floor had a path. Fixed (`E8.6`, old code 0 of 1, new 16 of 16): he sinks, digs three blocks in, closes the hole above
+  sea floor had a path. Fixed (`E8.6`, old code 0 of 1, new 32 of 32 over four scenes): he sinks, digs three blocks in, closes the hole above
   his head and goes on dry. In the saved world of this run he stood inside the stronghold after under 2 min (1 of 1).
+- **The first version of the dive was nearly fatal:** a 12 min replay of the saved world reached the End, but needed four
+  dives and came down to 2.9 health. Sometimes digging made no progress on the gravel for 10 s, he ate under water, and he
+  turned back only at 11 health with 28 blocks still to swim. Now he lets go after 2 s without progress, surfaces after 4 s,
+  does not eat while diving and does not start hungry. If the ground never gives way he comes up with 11 to 16 health (old
+  code: 5). Replay: twelve dives, none lost health. Ten got through, two were still digging when the measurement ended.
 - **Detour for obsidian:** most of that time he wanted to cast one obsidian block. It is only needed for the bed trick
-  against the dragon, and he had no beds.
+  against the dragon, and he had no beds. Fixed (`E8.7`): without beds he goes straight to the portal frames.
+- Open: why digging sometimes makes no progress. It did not come up again in the twelve dives. The log line
+  `[dive] Graben haengt` now says what he held and looked at.
+- Open: in that replay he stood on the arrival platform in the End for about 3 min before he started bridging.
 - Open: in an air pocket inside an iceberg (1324 52 -515) he still finds no way out. He drifted there from the stronghold.
 
 ### B14 Light up the area (done in tests)
