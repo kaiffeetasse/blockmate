@@ -63,3 +63,30 @@ def plant(sentence: str):
 
 
 PLANT = {"Deutsch": plant("pflanz einen baum"), "Englisch": plant("plant a tree")}
+
+
+def fell(lab) -> dict:
+    """E1.2: fällt einen ganzen Baum, oben bleibt kein Stammblock in der Luft haengen."""
+    kai = prepare(lab)
+    lab.rc("fill -20 -60 -20 20 -48 20 minecraft:air")
+    lab.rc("place feature minecraft:oak 4 -60 4")
+    time.sleep(1)
+    trunk = [y for y in range(-60, -46)
+             if "passed" in lab.rc(f"execute if block 4 {y} 4 minecraft:oak_log")[0]]
+    if not trunk:
+        return {"ok": False, "reason": "kein Baum gewachsen"}
+    start = time.time()
+    accepted = ask(kai, "fäll einen baum", "On it")
+    left = trunk
+    while time.time() - start < 120:
+        left = [y for y in trunk if "passed" in lab.rc(f"execute if block 4 {y} 4 minecraft:oak_log")[0]]
+        if not left:
+            break
+        time.sleep(1)
+    time.sleep(2)
+    got = amount(lab, BOT, "oak_log")
+    return {"ok": accepted is not None and not left and got >= 3, "accepted": accepted,
+            "trunk": len(trunk), "left": left, "logs": got, "seconds": round(time.time() - start, 1)}
+
+
+FELL = {"Baum faellen": fell}
