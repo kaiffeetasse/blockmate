@@ -940,5 +940,11 @@
     "of": 8,
     "date": "2027-01-01",
     "note": "body/lab, scenarios: Hungrig in Lava"
+  },
+  "U7.16": {
+    "passed": 1,
+    "of": 1,
+    "date": "2027-01-01",
+    "note": "body, WanderTest"
   }
 }

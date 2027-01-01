@@ -230,6 +230,15 @@ U7.14 were not reached in this run and are still unconfirmed there too.
 - **Open, death 3 (spider, skeleton):** on the way back to the death spot, 20 to 0 health with the stone sword.
 - `U6.5`, `U7.14` and `U7.15` were not reached and are still unconfirmed in a full run.
 
+**Run-43 (77 min, E6, no death, standstill in the Nether):** all blaze powder after 36 min, then 40 min without finding a
+warped forest, no pearls.
+- **Exploring found no path, 492 times at the same spot:** on a steep slope above the lava sea (-1162 63 -43, seed
+  5117317678397837755) the search for unexplored land gave up every 2 s for 18 min. A plain goal found a path from there
+  in all six directions tried. Fixed (`U7.16`, T1): after three failures he walks 40 blocks in a plain direction first,
+  another one each time. Replayed with the saved world: before 0 blocks in 100 s, now away within 16 s, four of four.
+- `U8.6`, `U4.6`, `U6.5`, `U7.14` and `U7.15` did not come up, still unconfirmed in a full run.
+- Open: the search for a warped forest has no plan B when there is none nearby.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

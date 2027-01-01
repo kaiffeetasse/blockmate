@@ -6,6 +6,7 @@ import adris.altoclef.multiversion.versionedfields.Blocks;
 import adris.altoclef.tasks.entity.KillEntitiesTask;
 import adris.altoclef.tasksystem.ITaskRequiresGrounded;
 import adris.altoclef.tasksystem.Task;
+import adris.altoclef.util.Dimension;
 import adris.altoclef.util.helpers.ItemHelper;
 import adris.altoclef.util.helpers.StorageHelper;
 import adris.altoclef.util.helpers.WorldHelper;
@@ -54,6 +55,11 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
     private Vec3d origin;
     // U7.4: wo baritones Suche ansetzt; laeuft mit, statt am Anfangspunkt liegen zu bleiben.
     private Vec3d exploreOrigin;
+    /** U7.16: Fehlversuche in Folge und der Ausweg geradeaus. Die Richtung zaehlt ueber alle Wanderungen weiter. */
+    private int failedSearches;
+    private static int detours;
+    private Task detour;
+    private final TimerGame detourTimer = new TimerGame(30);
     //private DistanceProgressChecker _distanceProgressChecker = new DistanceProgressChecker(10, 0.1f);
     private boolean _forceExplore;
     private Task _unstuckTask = null;
@@ -209,6 +215,14 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
             }
             stuckCheck.reset();
         }
+        if (detour != null) {
+            if (!detour.isFinished() && !detourTimer.elapsed()) {
+                setDebugState("Exploring found no way, walking somewhere else first.");
+                return detour;
+            }
+            detour = null;
+            exploreOrigin = null;
+        }
         setDebugState("Exploring.");
         switch (WorldHelper.getCurrentDimension()) {
             case END -> {
@@ -230,6 +244,15 @@ public class TimeoutWanderTask extends Task implements ITaskRequiresGrounded {
         if (firstSearch || gg.kai.body.decide.Wander.renew(
                 mod.getPlayer().getPos().distanceTo(exploreOrigin), searchFailed)) {
             exploreOrigin = mod.getPlayer().getPos();
+            failedSearches = searchFailed && !firstSearch ? failedSearches + 1 : 0;
+            if (gg.kai.body.decide.Wander.walkAway(failedSearches) && WorldHelper.getCurrentDimension() != Dimension.END) {
+                int[] step = gg.kai.body.decide.Wander.direction(detours++);
+                Debug.logMessage("[wander] Erkunden findet keinen Weg - geht erst " + step[0] + " " + step[1]);
+                failedSearches = 0;
+                detourTimer.reset();
+                detour = new GetToXZTask((int) exploreOrigin.getX() + step[0], (int) exploreOrigin.getZ() + step[1]);
+                return detour;
+            }
             if (searchFailed && !firstSearch) {
                 Debug.logMessage("[wander] neue Suche ab " + (int) exploreOrigin.getX() + " " + (int) exploreOrigin.getZ());
             }

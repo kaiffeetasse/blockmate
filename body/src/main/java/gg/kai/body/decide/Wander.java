@@ -20,4 +20,19 @@ public final class Wander {
     public static boolean renew(double distanceFromOrigin, boolean failed) {
         return failed || distanceFromOrigin > KEEP_NEAR;
     }
+
+    /** U7.16: so weit weg liegen andere Erkundungsziele naeher. */
+    public static final int DETOUR = 40;
+
+    /** U7.16 (run-43): Am Lavameer scheiterte das Erkunden 492-mal an derselben Stelle, ein gewoehnliches Ziel fand
+     *  von dort in jede Richtung einen Weg. */
+    public static boolean walkAway(int failedInARow) {
+        return failedInARow >= 3;
+    }
+
+    /** @return dx, dz. Aufeinanderfolgende Versuche liegen 135 Grad auseinander, acht verschiedene Richtungen. */
+    public static int[] direction(int attempt) {
+        double angle = Math.toRadians(135.0 * attempt);
+        return new int[]{(int) Math.round(DETOUR * Math.cos(angle)), (int) Math.round(DETOUR * Math.sin(angle))};
+    }
 }
