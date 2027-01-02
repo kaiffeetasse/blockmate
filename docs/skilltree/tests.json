@@ -988,5 +988,11 @@
     "of": 16,
     "date": "2027-01-02",
     "note": "body/lab, scenarios: Truhe mit Erde darauf, Truhe frei"
+  },
+  "E1.3": {
+    "passed": 8,
+    "of": 8,
+    "date": "2027-01-02",
+    "note": "body/lab, scenarios: Aus Baumstaemmen"
   }
 }

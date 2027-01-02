@@ -5,4 +5,3 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| E1.3 (craft planks, sticks, crafting table and wooden pickaxe) | Hermes | 2027-01-02 |

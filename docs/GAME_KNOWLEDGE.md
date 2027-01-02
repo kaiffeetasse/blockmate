@@ -135,6 +135,13 @@ stronghold, crystals, dragon.
 - The breath cloud stays on the ground like a lingering potion: walk out of it and stay outside (E10.3).
 - Lab: `/summon ender_dragon 0 -40 0 {DragonPhase:3}` lands the dragon in the flat overworld at the map center (no fountain needed); it cycles phases 6, 7, 5 (scanning, attacking, breath) and is hittable. `DragonPhase` ids: 0 flying, 2 approach, 3 landing, 5-7 sitting, 10 hover.
 
+## Crafting
+
+- 1 log gives 4 planks (shapeless, 2x2 inventory grid). 2 planks in a column give 4 sticks. 4 planks (2x2) give
+  1 crafting table. 3 planks above 2 sticks give 1 wooden pickaxe (3x3, crafting table needed). 3 oak logs
+  therefore carry a wooden pickaxe with 3 planks and 2 sticks left over.
+  (1.21.1 game data, `data/minecraft/recipe/{oak_planks,stick,crafting_table,wooden_pickaxe}.json`)
+
 ## Enchanting, brewing, trading
 
 - 15 bookshelves with one block of air between them and the table give level 30.

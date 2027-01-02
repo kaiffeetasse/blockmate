@@ -14,7 +14,7 @@ Points: **9.9 of 10**, reached in 5 of the last 5 runs (5 played)
 
 - ✅ `E1.1` T1 choose the next reachable tree (1 of 1, 2026-12-16)
 - ✅ `E1.2` T2 fell a whole tree, nothing left floating (8 of 8, 2027-01-01)
-- ⬜ `E1.3` T2 craft planks, sticks, crafting table and wooden pickaxe
+- ✅ `E1.3` T2 craft planks, sticks, crafting table and wooden pickaxe (8 of 8, 2027-01-02)
 - ✅ `E1.4` T2 chop down a tree on request without asking for a count (16 of 16, 2026-12-19)
 
 ### E2 Stone
