@@ -44,5 +44,6 @@
   {"id": "run-43", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body dc7a8e5", "reached": ["E1", "E2", "E3", "E4", "E5", "E6"], "xray": true, "deaths": [], "end": "standstill after 77 min"},
   {"id": "run-44", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body 57b793f", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": [], "end": "standstill after 74 min"},
   {"id": "run-45", "date": "2027-01-01", "kind": "drache", "version": "1.21.1, body f73c92f", "reached": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"], "xray": true, "deaths": [], "end": "standstill after 113 min"},
-  {"id": "run-46", "date": "2027-01-02", "kind": "drache", "version": "1.21.1, body 7aaf3af", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Zombified Piglin", "was shot by Skeleton"], "end": "standstill after 102 min"}
+  {"id": "run-46", "date": "2027-01-02", "kind": "drache", "version": "1.21.1, body 7aaf3af", "reached": ["E1", "E2", "E3", "E4", "E5"], "xray": true, "deaths": ["was slain by Zombified Piglin", "was shot by Skeleton"], "end": "standstill after 102 min"},
+  {"id": "run-47", "date": "2027-01-02", "kind": "drache", "version": "1.21.1, body 9f66787", "reached": ["E1", "E2", "E3", "E4"], "xray": true, "deaths": [], "end": "standstill after 33 min"}
 ]

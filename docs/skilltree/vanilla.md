@@ -53,7 +53,7 @@ Points: **9.7 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: Enter dimension the_nether
 
-Points: **9.7 of 10**, reached in 5 of the last 5 runs (5 played)
+Points: **8.7 of 10**, reached in 4 of the last 5 runs (5 played)
 
 - ⬜ `E5.1` T2 collect lava and water with the bucket
 - ⬜ `E5.2` T2 pour lava and water into a portal and light it
@@ -64,7 +64,7 @@ Points: **9.7 of 10**, reached in 5 of the last 5 runs (5 played)
 
 Proof in real game: 6 blaze rods collected, enough for 12 eyes of ender
 
-Points: **7.7 of 10**, reached in 3 of the last 5 runs (5 played)
+Points: **6.7 of 10**, reached in 2 of the last 5 runs (5 played)
 
 - ⬜ `E6.1` T1 choose a search direction for the nether fortress
 - ⬜ `E6.2` T2 defeat a blaze without burning
@@ -339,3 +339,4 @@ Points: **0.0 of 10**, reached in 0 of the last 5 runs (0 played)
 | run-44 | 2027-01-01 | 1.21.1, body 57b793f | E1, E2, E3, E4, E5 | none | yes | standstill after 74 min |
 | run-45 | 2027-01-01 | 1.21.1, body f73c92f | E1, E2, E3, E4, E5, E6, E7 | none | yes | standstill after 113 min |
 | run-46 | 2027-01-02 | 1.21.1, body 7aaf3af | E1, E2, E3, E4, E5 | was slain by Zombified Piglin; was shot by Skeleton | yes | standstill after 102 min |
+| run-47 | 2027-01-02 | 1.21.1, body 9f66787 | E1, E2, E3, E4 | none | yes | standstill after 33 min |
