@@ -982,5 +982,11 @@
     "of": 16,
     "date": "2027-01-02",
     "note": "body/lab, scenarios: Gewitter am Tag ohne Bett, Gewitter am Morgen"
+  },
+  "U7.18": {
+    "passed": 16,
+    "of": 16,
+    "date": "2027-01-02",
+    "note": "body/lab, scenarios: Truhe mit Erde darauf, Truhe frei"
   }
 }

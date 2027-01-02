@@ -274,7 +274,8 @@ warped forest, no pearls.
   up to 20 blocks, and once they are further away he goes on.
 - **A thunderstorm at dawn kept him in his night wall** until the 10 min standstill limit ended the run. Fixed (`U9.5`, old
   code 0 of 2, new 16 of 16): without a bed he walls himself in only at night, not for a storm by day.
-- Open: about 18 min at a jungle temple chest with a dirt block on top. Such a chest does not open.
+- **About 18 min at a jungle temple chest with a dirt block on top,** probably his own. Such a chest does not open, and he kept
+  clicking. Fixed (`U7.18`, old code 0 of 1, new 16 of 16): he clears the block off first.
 - Open: the nights without a bed, about 20 min walled in.
 - Open: in the scene of `U2.5` the wall is not always complete (4 of 7 runs), he still got out every time.
 - Open: what made the piglins angry. He had killed two, there was no damage before the attack.

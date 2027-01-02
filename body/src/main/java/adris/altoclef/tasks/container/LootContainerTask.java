@@ -2,6 +2,7 @@ package adris.altoclef.tasks.container;
 
 import adris.altoclef.AltoClef;
 import adris.altoclef.tasks.InteractWithBlockTask;
+import adris.altoclef.tasks.construction.DestroyBlockTask;
 import adris.altoclef.tasks.slot.EnsureFreeInventorySlotTask;
 import adris.altoclef.tasksystem.Task;
 import adris.altoclef.trackers.storage.ContainerType;
@@ -52,6 +53,12 @@ public class LootContainerTask extends Task {
     @Override
     protected Task onTick() {
         if (!ContainerType.screenHandlerMatches(ContainerType.CHEST)) {
+            // U7.18: a solid block on top keeps a chest shut, no matter how often he clicks.
+            BlockPos top = chest.up();
+            if (AltoClef.getInstance().getWorld().getBlockState(top).isSolidBlock(AltoClef.getInstance().getWorld(), top)) {
+                setDebugState("Clearing the top of the chest");
+                return new DestroyBlockTask(top);
+            }
             setDebugState("Interact with container");
             return new InteractWithBlockTask(chest);
         }
