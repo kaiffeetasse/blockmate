@@ -82,6 +82,11 @@ Anything marked (?) should first be tested in the lab. More at `python3 scripts/
 - Measured 28 blocks down: sinking about 4.4 blocks per second, swimming up about 3.4. Down and up again take about 15 s, all
   the air there is, so time lost at the bottom costs health on the way up (E8.6, January 2027).
 
+## Swarms
+
+- Zombies and piglins without a crossbow only hit at their own height: three blocks up they cannot reach the player. In the lab
+  16 zombified piglins cost diamond armor with a gold helmet about 3 health per second (U2.6, January 2027).
+
 ## Fire
 
 - Standing in a fire block deals contact damage but does not set the player on fire (`Fire` stays 0);

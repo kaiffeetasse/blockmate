@@ -264,6 +264,13 @@ warped forest, no pearls.
 - Open: in that replay he stood on the arrival platform in the End for about 3 min before he started bridging.
 - Open: in an air pocket inside an iceberg (1324 52 -515) he still finds no way out. He drifted there from the stronghold.
 
+**Run-46 (102 min, E5, two deaths, counted as a standstill):** pearls 6 of 14, no stronghold, so the dive was not tested.
+- **A swarm of zombified piglins killed him with full diamond gear and 95 cobblestone left.** While he walled himself in, the
+  rules for sword and shield kept taking the blocks out of his hand, and where a piglin stood the wall kept a hole. Fixed
+  (`U2.6`, 16 piglins: old code 0 of 3, new 8 of 8, lowest health 6 to 11): in a melee swarm he builds three blocks up, where
+  they cannot reach him, eats and fights from there. With 6 piglins he also wins on the ground.
+- Open: what made the piglins angry. He had killed two, there was no damage before the attack.
+
 ### B14 Light up the area (done in tests)
 
 `B14.1` (T1) is green: as few torches as possible for an area. `B14.2` (T2) is green: find dark spots and light

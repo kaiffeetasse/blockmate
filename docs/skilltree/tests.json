@@ -964,5 +964,11 @@
     "of": 1,
     "date": "2027-01-01",
     "note": "body, BedsTest"
+  },
+  "U2.6": {
+    "passed": 8,
+    "of": 8,
+    "date": "2027-01-02",
+    "note": "body/lab, scenarios: Schwarm Zombified Piglins"
   }
 }

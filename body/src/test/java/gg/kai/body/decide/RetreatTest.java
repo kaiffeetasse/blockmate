@@ -70,4 +70,14 @@ class RetreatTest {
         assertFalse(Retreat.now(3f, 0, true, true), "brennt, aber kein Gegner: keine Uebermacht");
         assertTrue(Retreat.now(5f, 1, true, true), "brennt mit einem Gegner: drei Herzen");
     }
+
+    @Test
+    @DisplayName("U2.6 Nahkampf-Schwarm: drei hoch bauen, nicht mauern")
+    void up() {
+        assertTrue(Retreat.up(16, 0, 4, 10), "run-46: 18 s im Schwarm, mit 95 Pflastersteinen gestorben");
+        assertFalse(Retreat.up(2, 0, 4, 10), "zwei sind kein Schwarm");
+        assertFalse(Retreat.up(16, 1, 4, 10), "ein Skelett schiesst ihn oben ab, eine Spinne klettert");
+        assertFalse(Retreat.up(16, 0, 2, 10), "zu wenige Bloecke");
+        assertFalse(Retreat.up(16, 0, 4, 4), "Decke zu niedrig");
+    }
 }

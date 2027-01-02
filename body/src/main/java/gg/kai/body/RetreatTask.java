@@ -7,6 +7,7 @@ import adris.altoclef.tasksystem.Task;
 import adris.altoclef.util.helpers.LookHelper;
 import adris.altoclef.util.helpers.StorageHelper;
 import adris.altoclef.util.slots.Slot;
+import baritone.api.utils.input.Input;
 import gg.kai.body.decide.Lava;
 import gg.kai.body.decide.Retreat;
 import java.util.ArrayList;
@@ -16,10 +17,18 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.AbstractPiglinEntity;
+import net.minecraft.entity.mob.DrownedEntity;
+import net.minecraft.entity.mob.HoglinEntity;
+import net.minecraft.entity.mob.WitherSkeletonEntity;
+import net.minecraft.entity.mob.ZoglinEntity;
+import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -27,9 +36,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 
-/** U2.2: erst weg von den Gegnern, dann einmauern, heilen und wieder heraus. */
+/** U2.2: erst weg von den Gegnern, dann einmauern, heilen und wieder heraus. U2.6: im Nahkampf-Schwarm hoch statt mauern. */
 public class RetreatTask extends Task {
-    private enum Phase { FLEE, WALL, HEAL, OUT, DONE }
+    private enum Phase { FLEE, UP, TOP, WALL, HEAL, OUT, DONE }
 
     private static final double SAFE = 16;      // so weit weg, dass Zeit zum Mauern bleibt
     private static final float HEALED = 12;     // ueber LOW (10), mit Abstand
@@ -46,6 +55,10 @@ public class RetreatTask extends Task {
     private long healSince;
     private long nextTry;
     private boolean finished;
+    private static final long UP_MS = 10_000;   // drei Spruenge dauern 2 s, Treffer werfen ihn herunter
+    private static final long TOP_MS = 60_000;
+    private long upSince;
+    private double ground;
 
     @Override
     protected void onStart() {
@@ -59,6 +72,44 @@ public class RetreatTask extends Task {
             best = Math.min(best, mob.squaredDistanceTo(mod.getPlayer()));
         }
         return best;
+    }
+
+    /** Schlaegt nur zu, wer auf gleicher Hoehe steht? Spinnen klettern, Schleime springen, Endermen sind zu gross. */
+    private static boolean melee(LivingEntity mob) {
+        return mob instanceof ZombieEntity && !(mob instanceof DrownedEntity) || mob instanceof WitherSkeletonEntity
+                || mob instanceof HoglinEntity || mob instanceof ZoglinEntity
+                || mob instanceof AbstractPiglinEntity && !mob.getMainHandStack().isOf(Items.CROSSBOW);
+    }
+
+    private static List<LivingEntity> close(AltoClef mod) {
+        return mod.getEntityTracker().getHostiles().stream()
+                .filter(mob -> mob != null && mob.isAlive() && mob.distanceTo(mod.getPlayer()) <= Retreat.NEAR).toList();
+    }
+
+    private static boolean shouldGoUp(AltoClef mod) {
+        List<LivingEntity> close = close(mod);
+        int melee = (int) close.stream().filter(RetreatTask::melee).count();
+        BlockPos feet = mod.getPlayer().getBlockPos();
+        int room = 0;
+        while (room < Retreat.HEIGHT + 2 && mod.getWorld().getBlockState(feet.up(room)).isAir()) room++;
+        return Retreat.up(melee, close.size() - melee, StorageHelper.getNumberOfThrowawayBlocks(mod), room);
+    }
+
+    /** Springen und unter sich bauen, bis ihn keiner mehr erreicht. */
+    private void climb(AltoClef mod) {
+        ClientPlayerEntity player = mod.getPlayer();
+        mod.getInputControls().hold(Input.JUMP);
+        if (player.isOnGround()) {
+            ground = player.getY();
+            BlockPos feet = player.getBlockPos();
+            player.setPosition(feet.getX() + 0.5, player.getY(), feet.getZ() + 0.5);
+        } else if (player.getY() >= ground + 1) {
+            placeAt(mod, BlockPos.ofFloored(player.getX(), ground, player.getZ()));
+        }
+    }
+
+    private static double above(AltoClef mod) {
+        return mod.getPlayer().getY() - close(mod).stream().mapToDouble(LivingEntity::getY).max().orElse(Double.NEGATIVE_INFINITY);
     }
 
     private void computeWall(AltoClef mod) {
@@ -128,6 +179,14 @@ public class RetreatTask extends Task {
                     finished = true;
                     yield null;
                 }
+                if (upSince == 0 && shouldGoUp(mod)) {
+                    upSince = System.currentTimeMillis();
+                    ground = mod.getPlayer().getY();
+                    mod.getClientBaritone().getPathingBehavior().forceCancel();
+                    mod.log("[retreat] Schwarm - baut sich hoch");
+                    phase = Phase.UP;
+                    yield null;
+                }
                 double nearest = Math.sqrt(nearest(mod));
                 boolean land = Lava.mayFlee(landDirection(mod));
                 if (canWall && (nearest > SAFE || !land || Retreat.wallNow(mod.getPlayer().getHealth(), nearest,
@@ -153,6 +212,30 @@ public class RetreatTask extends Task {
                 }
                 setDebugState("Weg von den Gegnern");
                 yield new RunAwayFromHostilesTask(SAFE + 8, true);
+            }
+            case UP -> {
+                setDebugState("Hoch ueber den Schwarm");
+                if (mod.getPlayer().isOnGround() && above(mod) >= Retreat.HEIGHT) {
+                    mod.getInputControls().release(Input.JUMP);
+                    healSince = System.currentTimeMillis();
+                    phase = Phase.TOP;
+                } else if (System.currentTimeMillis() - upSince > UP_MS) {
+                    mod.getInputControls().release(Input.JUMP);
+                    phase = Phase.FLEE;
+                } else {
+                    climb(mod);
+                }
+                yield null;
+            }
+            case TOP -> {
+                setDebugState("Oben, Leben " + mod.getPlayer().getHealth());
+                boolean quiet = close(mod).isEmpty() && mod.getPlayer().getHealth() >= HEALED;
+                if (quiet || System.currentTimeMillis() - healSince > TOP_MS) finished = true;
+                else if (above(mod) < Retreat.HEIGHT - 1) {
+                    upSince = 0;
+                    phase = Phase.FLEE;
+                }
+                yield null;
             }
             case WALL -> {
                 if (!mod.getPlayer().getBlockPos().equals(center)) computeWall(mod);
@@ -214,6 +297,7 @@ public class RetreatTask extends Task {
 
     @Override
     protected void onStop(Task interruptTask) {
+        if (phase == Phase.UP) AltoClef.getInstance().getInputControls().release(Input.JUMP);
     }
 
     @Override
@@ -226,7 +310,12 @@ public class RetreatTask extends Task {
      * und das Essen wuerde sonst auf das Ende des Rueckzugs warten.
      */
     public boolean isWalled() {
-        return phase == Phase.HEAL || phase == Phase.OUT;
+        return phase == Phase.HEAL || phase == Phase.OUT || phase == Phase.TOP;
+    }
+
+    /** U2.6: Er baut gerade: die Hand gehoert den Bloecken, nicht Schwert und Schild. */
+    public boolean isBuilding() {
+        return phase == Phase.UP || phase == Phase.WALL;
     }
 
     @Override

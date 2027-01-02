@@ -57,6 +57,20 @@ public final class Retreat {
         return fleeingMs >= FLEE_MS;                   // Flucht bringt keinen Abstand
     }
 
+    /** U2.6: So hoch ueber ihnen trifft ihn kein Zombie und kein Piglin mehr. */
+    public static final int HEIGHT = 3;
+
+    /**
+     * U2.6: Im Nahkampf-Schwarm hoch statt mauern. In einer Mauer bleibt ein Loch, wo einer von ihnen steht.
+     *
+     * @param melee  Gegner in der Naehe, die nur am Boden zuschlagen
+     * @param others Gegner in der Naehe, die schiessen, klettern oder springen
+     * @param room   freie Bloecke ab den Fuessen nach oben
+     */
+    public static boolean up(int melee, int others, int blocks, int room) {
+        return melee >= SWARM && others == 0 && blocks > HEIGHT && room >= HEIGHT + 2;
+    }
+
     /**
      * U2.2: Geheilt baut er die Mauer ab. Trifft ihn dabei wieder jemand, ist dieser Rueckzug vorbei und er entscheidet
      * neu (essen oder wieder weg). Sonst graebt er weiter, bis er tot ist, trotz Essen im Inventar.

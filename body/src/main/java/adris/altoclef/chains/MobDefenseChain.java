@@ -302,6 +302,14 @@ public class MobDefenseChain extends SingleTaskChain {
             return Float.NEGATIVE_INFINITY;
         }
 
+        // U2.6: Schwert und Schild rissen ihm in run-46 die Bloecke aus der Hand.
+        if (retreating && retreatTask.isBuilding()) {
+            killAura.stopShielding(mod);
+            stopShielding(mod);
+            setTask(retreatTask);
+            return 72;
+        }
+
         // Force field
         doForceField(mod);
 

@@ -87,6 +87,7 @@ import stronghold
 import stuck
 import survive
 import swamp
+import swarm
 import swing
 import talk
 import tree
@@ -98,7 +99,7 @@ import wounded
 import water
 from world import BODY, DEFAULT_PORT, Lab, LabError
 
-CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.5": retreat.OUT, "U2.3": wounded.SCENES, "E8.4": portal.SCENES, "U12.4": armor.SCENES, "U13.2": enderman.SCENES, "U13.3": enderman.ROOF,
+CHECKS = {"U1.2": eat.SCENES, "U2.2": retreat.SCENES, "U2.5": retreat.OUT, "U2.6": swarm.SWARM, "U2.3": wounded.SCENES, "E8.4": portal.SCENES, "U12.4": armor.SCENES, "U13.2": enderman.SCENES, "U13.3": enderman.ROOF,
           "U8.2": provisions.SCENES, "U3.2": fight.SCENES,
           "M1.2": bow.SCENES, "M1.3": bow.MOVING,
           "E9.3": crystal.SHOOT, "E9.4": crystal.CLIMB,

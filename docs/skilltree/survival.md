@@ -22,6 +22,7 @@ Why: Run 1: stood around for 90 seconds at 8.5 health, then died
 - ✅ `U2.3` T2 continue while hurt as long as no enemy is in sight (24 of 24, 2026-12-30)
 - ✅ `U2.4` T1 burning counts as one more enemy: retreat at 7 hearts when on fire in the Nether (no fire resistance) (1 of 1, 2026-12-23)
 - ✅ `U2.5` T2 shot at while walling in: get out of the own wall again once the archers are gone (8 of 8, 2026-12-30)
+- ✅ `U2.6` T2 swarm of melee mobs: build up out of reach instead of walling in (8 of 8, 2027-01-02)
 
 ### U3 Defend yourself even when eating
 
