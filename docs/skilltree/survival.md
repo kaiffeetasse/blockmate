@@ -22,7 +22,8 @@ Why: Run 1: stood around for 90 seconds at 8.5 health, then died
 - ✅ `U2.3` T2 continue while hurt as long as no enemy is in sight (24 of 24, 2026-12-30)
 - ✅ `U2.4` T1 burning counts as one more enemy: retreat at 7 hearts when on fire in the Nether (no fire resistance) (1 of 1, 2026-12-23)
 - ✅ `U2.5` T2 shot at while walling in: get out of the own wall again once the archers are gone (8 of 8, 2026-12-30)
-- ✅ `U2.6` T2 swarm of melee mobs: build up out of reach instead of walling in (8 of 8, 2027-01-02)
+- ⬜ `U2.6` T2 swarm of melee mobs: build up out of reach instead of walling in (7 of 8, 2027-01-02)
+- ✅ `U2.7` T2 hurt without blocks or food, the enemy far away: go on instead of fleeing on the spot (8 of 8, 2027-01-02)
 
 ### U3 Defend yourself even when eating
 
@@ -104,6 +105,7 @@ Why: almost all monsters come at night
 - ✅ `U9.2` T2 one night outdoors without damage (8 of 8, 2026-12-25)
 - ✅ `U9.3` T2 sleep on request in a nearby bed or one it places (16 of 16, 2026-12-19)
 - ✅ `U9.4` T2 a nearby bed does not hold it up: thunderstorm by day, bed out of reach (16 of 16, 2026-12-30)
+- ✅ `U9.5` T2 thunderstorm by day without a bed: keep working (16 of 16, 2027-01-02)
 
 ### U10 Keep distance from creepers
 

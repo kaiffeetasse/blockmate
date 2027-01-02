@@ -51,4 +51,12 @@ class NightTest {
         assertEquals(Night.Choice.KEEP_WORKING, Night.choose(18000, false, true, false, true));
         assertEquals(Night.Choice.SLEEP, Night.choose(18000, false, true, true, true));
     }
+
+    @Test
+    @DisplayName("U9.5 Gewitter am Tag ohne Bett: weiterarbeiten")
+    void stormByDay() {
+        assertEquals(Night.Choice.KEEP_WORKING, Night.choose(2208, true, false, false, true), "run-46: bis zum Ende eingemauert");
+        assertEquals(Night.Choice.WALL_IN, Night.choose(18000, true, false, false, true));
+        assertEquals(Night.Choice.SLEEP, Night.choose(6000, true, false, true, true));
+    }
 }

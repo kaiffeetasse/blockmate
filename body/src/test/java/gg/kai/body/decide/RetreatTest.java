@@ -76,6 +76,8 @@ class RetreatTest {
     void up() {
         assertTrue(Retreat.up(16, 0, 4, 10), "run-46: 18 s im Schwarm, mit 95 Pflastersteinen gestorben");
         assertFalse(Retreat.up(2, 0, 4, 10), "zwei sind kein Schwarm");
+        assertTrue(Retreat.crowd(10), "mit 10 verlor er im Labor einmal von dreimal: sofort hoch, nicht erst verletzt");
+        assertFalse(Retreat.crowd(6), "mit 6 gewinnt er am Boden");
         assertFalse(Retreat.up(16, 1, 4, 10), "ein Skelett schiesst ihn oben ab, eine Spinne klettert");
         assertFalse(Retreat.up(16, 0, 2, 10), "zu wenige Bloecke");
         assertFalse(Retreat.up(16, 0, 4, 4), "Decke zu niedrig");

@@ -344,8 +344,8 @@ public class MobDefenseChain extends SingleTaskChain {
             }
             retreatTask = null;
         }
-        if (!protecting && Retreat.now(mod.getPlayer().getHealth(),
-                mod.getEntityTracker().getHostiles().size(), mod.getFoodChain().hasFood(), isBurningInNether(mod))
+        if (!protecting && (RetreatTask.crowd(mod) || Retreat.now(mod.getPlayer().getHealth(),
+                enemiesNear(mod), mod.getFoodChain().hasFood(), isBurningInNether(mod)))
                 && !mod.getEntityTracker().entityFound(WitchEntity.class)
                 && !escapeDragonBreath(mod) && !mod.getFoodChain().isShouldStop()) {
             retreatTask = new RetreatTask();
@@ -720,11 +720,17 @@ public class MobDefenseChain extends SingleTaskChain {
                 && mod.getWorld().getDimension().ultrawarm();
     }
 
+    /** U2.7: Der Tracker zaehlt bis 26 Bloecke, die Flucht endet bei 24. Dazwischen floh er neun Minuten auf der Stelle. */
+    private static int enemiesNear(AltoClef mod) {
+        return (int) mod.getEntityTracker().getHostiles().stream()
+                .filter(mob -> mob.distanceTo(mod.getPlayer()) <= Retreat.FAR).count();
+    }
+
     private boolean isInDanger(AltoClef mod) {
         boolean witchNearby = mod.getEntityTracker().entityFound(WitchEntity.class);
 
         float health = mod.getPlayer().getHealth();
-        int enemies = mod.getEntityTracker().getHostiles().size();
+        int enemies = enemiesNear(mod);
         if (Retreat.now(health, enemies, mod.getFoodChain().hasFood(), isBurningInNether(mod)) && !witchNearby) {
             return true;
         }

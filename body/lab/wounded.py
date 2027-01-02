@@ -52,7 +52,30 @@ def scene(damage: int, shield: bool, setup: tuple[str, ...] = ()):
     return play
 
 
+def far_enemy(lab) -> dict:
+    """U2.7: run-46 floh neun Minuten vor einem Skelett, das weit weg war und nicht naeher kam."""
+    send(lab, "@stop")
+    lab.rc("difficulty peaceful", "kill @e[type=!player]", "time set day", f"clear {BOT}", f"effect clear {BOT}",
+           "fill -45 -60 -5 30 -56 5 minecraft:air", f"tp {BOT} 0.5 -60 0.5 -90 0",
+           f"effect give {BOT} minecraft:instant_health 1 10 true")
+    time.sleep(2)
+    lab.rc("difficulty easy", "gamerule naturalRegeneration false", f"damage {BOT} 16.5 minecraft:generic",
+           "summon minecraft:skeleton 25.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],"
+           'ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}')
+    time.sleep(2)
+    start, x = time.time(), 0.0
+    send(lab, "@goto -40 -60 0")
+    while time.time() - start < TIMEOUT and x > -38:
+        time.sleep(0.5)
+        x = lab.number(BOT, "Pos[0]")
+    send(lab, "@stop")
+    lab.rc("gamerule naturalRegeneration true", "difficulty peaceful", "kill @e[type=skeleton]",
+           f"effect give {BOT} minecraft:instant_health 1 10 true")
+    return {"ok": x <= -38, "x": round(x, 1), "seconds": round(time.time() - start, 1)}
+
+
 SCENES = {"ohne Schild": scene(14, shield=False), "mit Schild": scene(14, shield=True),
           "Zombie hinter Mauern": scene(14, shield=False, setup=BOX)}
 # Gegenprobe, zählt nicht und muss "moved" über 10 zeigen: gesund lief er schon immer los.
 CONTROL = {"gesund": scene(0, shield=False)}
+FAR = {"Gegner weit weg": far_enemy}

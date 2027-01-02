@@ -966,9 +966,21 @@
     "note": "body, BedsTest"
   },
   "U2.6": {
-    "passed": 8,
+    "passed": 7,
     "of": 8,
     "date": "2027-01-02",
     "note": "body/lab, scenarios: Schwarm Zombified Piglins"
+  },
+  "U2.7": {
+    "passed": 8,
+    "of": 8,
+    "date": "2027-01-02",
+    "note": "body/lab, scenarios: Gegner weit weg"
+  },
+  "U9.5": {
+    "passed": 16,
+    "of": 16,
+    "date": "2027-01-02",
+    "note": "body/lab, scenarios: Gewitter am Tag ohne Bett, Gewitter am Morgen"
   }
 }

@@ -39,7 +39,8 @@ public final class Night {
         if (!isNight(timeOfDay, storm)) return Choice.KEEP_WORKING;
         if (bed) return Choice.SLEEP;
         if (underground) return Choice.KEEP_WORKING;
-        if (blocks) return Choice.WALL_IN;
+        // U9.5: Ein Gewitter am Tag kann laenger dauern als eine Nacht, dafuer mauert er sich nicht ein.
+        if (blocks && isNight(timeOfDay, false)) return Choice.WALL_IN;
         return Choice.KEEP_WORKING;
     }
 

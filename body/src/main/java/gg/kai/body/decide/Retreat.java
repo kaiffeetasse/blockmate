@@ -8,6 +8,8 @@ public final class Retreat {
     public static final double NEAR = 8;
     /** Ab hier ist genug Abstand zum Mauern (wie RetreatTask.SAFE). */
     public static final double SAFE = 16;
+    /** U2.7: Weiter weg zaehlt keiner mehr. Muss kleiner sein als die Strecke, die er flieht (24). */
+    public static final double FAR = 20;
     /** So nah ist ein Gegner schon am Koerper: Mauern statt weiterlaufen. */
     public static final double ON_TOP = 4;
     /** Ab so vielen Gegnern in der Naehe zaehlt Uebermacht statt der normalen fuenf Herzen. */
@@ -59,6 +61,11 @@ public final class Retreat {
 
     /** U2.6: So hoch ueber ihnen trifft ihn kein Zombie und kein Piglin mehr. */
     public static final int HEIGHT = 3;
+
+    /** U2.6: So viele besiegt er am Boden nicht sicher, auch nicht mit vollem Leben. */
+    public static boolean crowd(int melee) {
+        return melee >= 8;
+    }
 
     /**
      * U2.6: Im Nahkampf-Schwarm hoch statt mauern. In einer Mauer bleibt ein Loch, wo einer von ihnen steht.

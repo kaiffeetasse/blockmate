@@ -53,7 +53,7 @@ public class NightShelterTask extends Task {
     }
 
     private static boolean day(AltoClef mod) {
-        return !Night.isNight(mod.getWorld().getTimeOfDay(), mod.getWorld().isThundering());
+        return !Night.isNight(mod.getWorld().getTimeOfDay(), false);
     }
 
     @Override

@@ -86,6 +86,11 @@ public class RetreatTask extends Task {
                 .filter(mob -> mob != null && mob.isAlive() && mob.distanceTo(mod.getPlayer()) <= Retreat.NEAR).toList();
     }
 
+    /** Ein so grosser Schwarm, dass er sofort hoch muss, auch unverletzt. */
+    public static boolean crowd(AltoClef mod) {
+        return Retreat.crowd((int) close(mod).stream().filter(RetreatTask::melee).count()) && shouldGoUp(mod);
+    }
+
     private static boolean shouldGoUp(AltoClef mod) {
         List<LivingEntity> close = close(mod);
         int melee = (int) close.stream().filter(RetreatTask::melee).count();
@@ -188,6 +193,11 @@ public class RetreatTask extends Task {
                     yield null;
                 }
                 double nearest = Math.sqrt(nearest(mod));
+                if (!canWall && nearest > Retreat.FAR) {
+                    // U2.7: weit genug weg und nichts zum Mauern: weitermachen statt auf der Stelle fliehen.
+                    finished = true;
+                    yield null;
+                }
                 boolean land = Lava.mayFlee(landDirection(mod));
                 if (canWall && (nearest > SAFE || !land || Retreat.wallNow(mod.getPlayer().getHealth(), nearest,
                         System.currentTimeMillis() - since))) {

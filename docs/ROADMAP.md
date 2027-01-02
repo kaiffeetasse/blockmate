@@ -267,8 +267,16 @@ warped forest, no pearls.
 **Run-46 (102 min, E5, two deaths, counted as a standstill):** pearls 6 of 14, no stronghold, so the dive was not tested.
 - **A swarm of zombified piglins killed him with full diamond gear and 95 cobblestone left.** While he walled himself in, the
   rules for sword and shield kept taking the blocks out of his hand, and where a piglin stood the wall kept a hole. Fixed
-  (`U2.6`, 16 piglins: old code 0 of 3, new 8 of 8, lowest health 6 to 11): in a melee swarm he builds three blocks up, where
-  they cannot reach him, eats and fights from there. With 6 piglins he also wins on the ground.
+  (`U2.6`, 16 piglins: old code 0 of 3, new 8 of 8): in a melee swarm he builds three blocks up, where they cannot reach
+  him, eats and fights from there. With 8 or more he goes up at once; waiting until he was hurt left him at 2 to 11 health.
+- **At 3.3 health he fled on the spot for 9 min** until a skeleton shot him. Enemies counted up to 26 blocks away, the flight
+  ended at 24, and without blocks he could not wall himself in. Fixed (`U2.7`, old code 0 of 1, new 8 of 8): enemies count
+  up to 20 blocks, and once they are further away he goes on.
+- **A thunderstorm at dawn kept him in his night wall** until the 10 min standstill limit ended the run. Fixed (`U9.5`, old
+  code 0 of 2, new 16 of 16): without a bed he walls himself in only at night, not for a storm by day.
+- Open: about 18 min at a jungle temple chest with a dirt block on top. Such a chest does not open.
+- Open: the nights without a bed, about 20 min walled in.
+- Open: in the scene of `U2.5` the wall is not always complete (4 of 7 runs), he still got out every time.
 - Open: what made the piglins angry. He had killed two, there was no damage before the attack.
 
 ### B14 Light up the area (done in tests)

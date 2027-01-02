@@ -71,6 +71,7 @@ On the right is the test from the [skilltree](skilltree/survival.md) that guards
 | A bug between two goals usually has a mirror image. `U7.13` was fixed for one direction only, run 44 ended on the other | `U7.17` |
 | Baritone swims at the surface and never dives. A goal under the sea floor has no path, no matter how long it searches: sink, dig in, close the hole above the head | `E8.6` |
 | A wall with a mob standing in one cell stays open there, and eating behind it is deadly. Against melee mobs go up, three blocks are enough | `U2.6` |
+| Two distances for the same thing need a gap in the right direction: he counted enemies up to 26 blocks but fled only 24, and stood between them for 9 min | `U2.7` |
 | Turning back by health is too late when the way back costs health too. Turn back by the time lost, while the air still lasts | `E8.6` |
 | Before calling a replay "stuck", check that it was not just cut off: the first path search took a minute of a 75 s window | `E8.6` |
 | Calculate how many pickaxes digging needs before starting. A stone one lasts 131 blocks | `U12.3` |

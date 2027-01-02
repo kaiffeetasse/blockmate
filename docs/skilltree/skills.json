@@ -353,7 +353,8 @@
     "U2.3": "T2 continue while hurt as long as no enemy is in sight",
     "U2.4": "T1 burning counts as one more enemy: retreat at 7 hearts when on fire in the Nether (no fire resistance)",
     "U2.5": "T2 shot at while walling in: get out of the own wall again once the archers are gone",
-    "U2.6": "T2 swarm of melee mobs: build up out of reach instead of walling in"
+    "U2.6": "T2 swarm of melee mobs: build up out of reach instead of walling in",
+    "U2.7": "T2 hurt without blocks or food, the enemy far away: go on instead of fleeing on the spot"
    }
   },
   {
@@ -462,7 +463,8 @@
     "U9.1": "T1 sleep, wall in or keep working underground?",
     "U9.2": "T2 one night outdoors without damage",
     "U9.3": "T2 sleep on request in a nearby bed or one it places",
-    "U9.4": "T2 a nearby bed does not hold it up: thunderstorm by day, bed out of reach"
+    "U9.4": "T2 a nearby bed does not hold it up: thunderstorm by day, bed out of reach",
+    "U9.5": "T2 thunderstorm by day without a bed: keep working"
    }
   },
   {

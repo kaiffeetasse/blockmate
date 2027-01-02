@@ -5,5 +5,4 @@ Finished or abandoned: delete the line again. A line older than 2 days is no lon
 
 | Number | Who | Since |
 |---|---|---|
-| U2.7 (fled far enough without blocks or food: go on instead of waiting, run-46) | Claude Code | 2027-01-02 |
-| U9.5 (thunderstorm by day without a bed: keep working, run-46) | Claude Code | 2027-01-02 |
+| U7.18 (chest with a block on top: clear it first, run-46) | Claude Code | 2027-01-02 |
